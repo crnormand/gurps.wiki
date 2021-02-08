@@ -1,0 +1,5 @@
+* [GURPS Foundry-VTT Discord](https://discord.gg/hWHbuvF)   
+* [Release Manifest](https://raw.githubusercontent.com/crnormand/gurps/release/system.json) 
+* [ZIP file containing export scripts](https://drive.google.com/file/d/1vbDb9WtYQiZI78Pwa_TlEvYpJnR_S67B/view?usp=sharing)  
+* [Playlist of “How to” videos](https://youtube.com/playlist?list=PLqckpAfDuMM_ohn1EzZHdeKf7FXxLFUpD)
+* [Playlist of release videos](https://www.youtube.com/playlist?list=PLqckpAfDuMM_aPwcgfADVTlgUrlF_AD5t)
