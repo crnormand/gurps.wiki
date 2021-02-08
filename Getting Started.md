@@ -6,9 +6,7 @@ The game system has some editing functions, but due to the complexity of GURPS, 
 
 To use your characters into Foundry, it is best if you first create them in GCS or GCA, and then export them to Foundry.
 
-<div id="videos"></div>
-
-## Turorial Videos
+## Tutorial Videos
 
 **For GMs:**
 
