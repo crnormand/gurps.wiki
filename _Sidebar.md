@@ -2,5 +2,5 @@
 
 1. [Home](https://github.com/crnormand/gurps/wiki)
 2. [Getting Started](https://github.com/crnormand/gurps/wiki/Getting-Started)
-  1. [Tutorial Videos](https://github.com/crnormand/gurps/wiki/Getting-Started#videos)
-  2. [Installation](https://github.com/crnormand/gurps/wiki/Getting-Started#installing)
+  - [Tutorial Videos](https://github.com/crnormand/gurps/wiki/Getting-Started#videos)
+  - [Installation](https://github.com/crnormand/gurps/wiki/Getting-Started#installing)
