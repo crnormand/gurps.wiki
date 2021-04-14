@@ -178,7 +178,7 @@ This requires the alias to be set as it is used in the Apply Damage Dialog. In a
 
 ![Shield on Sheet](./images/Tracker-shield-slot.png)
 
-With this setup, you can drag a damage chat onto this character, and when the ADD pops up, select Apply To: "Shield". You'd have to override the DR to be the DR of the shield, and select the Injury Tolerance: Homogenous, then Apply Injury to damage the shield.
+With this setup, you can drag a damage chat onto this character, and when the ADD pops up, select Apply To: "Large Shield". You'd have to override the DR to be the DR of the shield, and select the Injury Tolerance: Homogenous, then Apply Injury to damage the shield.
 
 ![Shield Damage on ADD](./images/Tracker-shield-ADD.png)
 
