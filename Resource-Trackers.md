@@ -46,7 +46,7 @@ Clicking the Edit Tracker button opens the Resource Tracker Editor in its own wi
 
 [image]
 
-**Most Used Fields**
+#### Most Used Fields
 
 _Resource Name_: The only required configuration in a tracker is its name. This changes the name of the Resource Tracker on the character sheet and sets the titlebar color to black, showing that this Resource Tracker "slot" is in use.
 
@@ -56,7 +56,7 @@ _Minimum_: The minimum value of the resource. At the moment this is informationa
 
 _Maximum_: The maximum value of the resource. It is potentially used in determining the Status Text and color. However, the resource value is not restricted from exceeding this value.
 
-**Other Fields**
+#### Other Fields
 
 _Alias_: A short name used to refer to this resource. It is required if you want the resource to show up in the Apply Damage Dialog as a target of damage.
 
@@ -68,7 +68,24 @@ _Damage Tracker_: The assumption is that most resources start at a maximum value
 
 #### Thresholds
 
-Thresholds are used to set up ranges of values that correlate to a specific status of the resource.
+Thresholds are used to set up ranges of values that correlate to a specific status of the resource. This is how you can customize the Status Text and its color in the tracker, and have it update automatically as the resource value increases and decreases.
+
+You need to create one threshold for each status you want to display. The current resource status is determined by comparing the current value to its maximum value. 
+
+Clicking the '+' button will create a new threshold. 
+
+[image]
+
+For each threshold, you need to define the following information:
+
+_Comparison_: This is the type of comparison to do between the current value and threshold value (which is defined by the next two fields, _Operator_ and _Value_). Possible values are:
+
+ - \[>\] - Greater Than
+ - \[≥\] - Greater Than or Equal To
+ - \[<\] - Less Than
+ - \[≤\] - Less Than or Equal To
+
+_Operator_: A mathematical operator to apply to the resource's maximum value to get the threshold value. 
 
 ***
 
