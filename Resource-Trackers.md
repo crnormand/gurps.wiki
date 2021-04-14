@@ -29,3 +29,45 @@ _Status Text_: You'll also see text like 'Normal' below the input buttons and fi
 The simplest use of the Resource Tracker requires very little setup. It involves naming the resource and optionally setting its maximum value, and some 'thresholds' that serve as rules the tracker uses to display the Status Text and its color.
 
 To edit a tracker, click on its titlebar. The pencil icon is a hint that the editor is accessible through that mechanism.
+
+Once you click the titlebar, it opens a dialog that asks you what you want to do:
+
+[image]
+
+_Edit Tracker_: This will open the Tracker Editor, allowing you to change the configuration of this tracker.
+
+_Delete Tracker_: This clears all configuration in the Resource Tracker, making it unassigned.
+
+_Copy Template_: This allows you to copy the Resource Tracker configuration from a template defined for this game world. This makes it easy for the GM to define a standard resource that many or all characters should have. Clicking this button will copy the template named in the "Resource Tracker Templates" dropdown list into this specific Resource Tracker. This _overwrites_ any current configuration of the selected Resource Tracker.
+
+### Edit Tracker
+
+Clicking the Edit Tracker button opens the Resource Tracker Editor in its own window.
+
+[image]
+
+**Most Used Fields**
+
+_Resource Name_: The only required configuration in a tracker is its name. This changes the name of the Resource Tracker on the character sheet and sets the titlebar color to black, showing that this Resource Tracker "slot" is in use.
+
+_Current_: A number to use as the initial tracker value.
+
+_Minimum_: The minimum value of the resource. At the moment this is informational only; it doesn't affect the tracker in any way. E.g., it does not prevent the resource from going below this value.
+
+_Maximum_: The maximum value of the resource. It is potentially used in determining the Status Text and color. However, the resource value is not restricted from exceeding this value.
+
+**Other Fields**
+
+_Alias_: A short name used to refer to this resource. It is required if you want the resource to show up in the Apply Damage Dialog as a target of damage.
+
+_Reference_: A GURPS PDF page reference, used by PDFoundry to open the appropriate PDF inside Foundry. If entered, the bottom-left corner of the tracker will contain a link to open the PDF to the indicated page.
+
+_Use as Damage Type_: If checked, this allows the resource to be used in the Apply Damage Dialog as a target of damage.
+
+_Damage Tracker_: The assumption is that most resources start at a maximum value, and "damage" is represented by _subtracting_ the value by some amount. That reflects how HP and FP work. To get that behavior, leave _Damage Tracker_ unchecked. If this checkbox is checked, then "damage" is _added_ to the current value (instead of subtracted).
+
+
+***
+
+## Typical Uses
+
