@@ -146,4 +146,4 @@ With this setup, you can drag a damage chat onto this character, and when the AD
 
 ## Advanced Usage
 
-
+(Coming Soon)
