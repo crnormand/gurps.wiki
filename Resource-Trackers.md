@@ -85,7 +85,12 @@ _Comparison_: This is the type of comparison to do between the current value and
  - \[<\] - Less Than
  - \[≤\] - Less Than or Equal To
 
-_Operator_: A mathematical operator to apply to the resource's maximum value to get the threshold value. 
+_Operator_: A mathematical operator to apply to the resource's maximum value to get the threshold value. Possible values:
+
+ - [MAX ×] - The resource maximum value _times_ (or multiplied by) the next value
+ - [MAX ÷] - The resource maximum value _divided by_ the next value
+ - [MAX +] - The resource maximum value _plus_ the next value
+ - [MAX –] - The resource maximum value _minus_ the next value
 
 ***
 
