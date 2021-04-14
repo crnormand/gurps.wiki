@@ -102,7 +102,48 @@ The trashcan icon is used to delete this threshold.
 
 To determine the current status of a resource, the current value is compared to -- using the _Comparison_ value -- to the threshold value. The threshold value is calculated by applying the _Operator_ to the Maximum value and the _Value_.
 
+The current resource status is determined by applying that value to each threshold in the order they appear on this window, from top-to-bottom. The first threshold calculation that returns "true" is used.
+
+Here's an example that copies the logic behind Fatigue. I hope this makes it easier to understand how to set thresholds to drive the correct Status Text and color.
+
+For FP, the possible statuses are (see page B426):
+ 
+ - Normal: The current FP value is higher than or equal to 1/3 your basic FP.
+ - Very Tired: The current FP value is less than 1/3 of your basic FP but higher than zero (0).
+ - Verge of Collapse: The current FP is less than or equal to zero (0) and greater than -1 × basic FP.
+ - Unconscious: The current FP is less than or equal to -1 × basic FP.
+
+You could make a Resource Tracker duplicate these thresholds like this:
+
+[image]
+
 ***
 
 ## Typical Uses
+
+Here are some examples that you can copy to get some basic Resource Tracker functionality:
+
+### Ammunition
+
+Use a resource tracker to track the bullets in a clip. In this example, the clip contains 22 bullets. You want to show the Status Text as "OK" with a green highlight while there are more than 6 bullets in the clip; as "Running Low" with a yellow highlight if there are 1-6 bullets, and "Empty" with red highlight if the clip is empty.
+
+[image]
+
+### Shield Damage
+
+Use a resource tracker to track the HP of a shield and have the ability to apply normal damage to the shield instead of the character.
+
+[image]
+
+This requires the alias to be set as it is used in the Apply Damage Dialog. In addition, the "Use as Damage Type" box must be checked.
+
+With this setup, you can drag a damage chat onto this character, and when the ADD pops up, select Apply To: "Shield". You'd have to override the DR to be the DR of the shield, and select the Injury Tolerance: Homogenous, then Apply Injury to damage the shield.
+
+[image]
+
+
+***
+
+## Advanced Usage
+
 
