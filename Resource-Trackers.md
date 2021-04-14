@@ -92,6 +92,16 @@ _Operator_: A mathematical operator to apply to the resource's maximum value to 
  - [MAX +] - The resource maximum value _plus_ the next value
  - [MAX –] - The resource maximum value _minus_ the next value
 
+_Value_: The value to use in the calculation of the threshold value.
+
+_Condition_: The name of the status.
+
+_Color_: The color you want to assign to the status.
+
+The trashcan icon is used to delete this threshold.
+
+To determine the current status of a resource, the current value is compared to -- using the _Comparison_ value -- to the threshold value. The threshold value is calculated by applying the _Operator_ to the Maximum value and the _Value_.
+
 ***
 
 ## Typical Uses
