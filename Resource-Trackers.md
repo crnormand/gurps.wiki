@@ -172,7 +172,7 @@ Use a resource tracker to track the HP of a shield and have the ability to apply
 
 **Destroyed**: At less than or equal to -10×HP the shield is totally physically destroyed and falls off the wearer.
 
-![Shield Example](./images/Tracker-shield-example1.png)
+![Shield Example](./images/Tracker-shield-example.png)
 
 This requires the alias to be set as it is used in the Apply Damage Dialog. In addition, the "Use as Damage Type" box must be checked.
 
