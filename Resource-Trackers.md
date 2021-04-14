@@ -1,6 +1,6 @@
 The Full (GCS) character sheet and the Combat sheet both contain four "resource trackers" -- widgets whose job it is to view and manage quantities that increase or decrease with use. This is meant as a generic way to track resources important to the character.
 
-These resources could be physical objects, such as crossbow bolts, bullets, or magic beans, or abstract quantities like control points (from [Fantastic Dungeon Grappling](https://gamingballistic.com/product/fantastic-dungeon-grappling-pdf-dfrpg/)), Quintessence (The Fifth Attribute, [Pyramid 3/120](http://www.warehouse23.com/products/pyramid-number-3-slash-120-alternate-gurps-v)), or Destiny Points ([Monster Hunters](http://www.sjgames.com/gurps/books/monsterhunters/)).
+These resources could be physical objects, such as crossbow bolts, bullets, or magic beans, or abstract quantities like control points (from [Fantastic Dungeon Grappling](https://gamingballistic.com/product/fantastic-dungeon-grappling-pdf-dfrpg/)), Quintessence ("The Fifth Attribute", [Pyramid 3/120](http://www.warehouse23.com/products/pyramid-number-3-slash-120-alternate-gurps-v)), or Destiny Points ([Monster Hunters](http://www.sjgames.com/gurps/books/monsterhunters/)).
 
 ## User Interface
 
@@ -66,6 +66,9 @@ _Use as Damage Type_: If checked, this allows the resource to be used in the App
 
 _Damage Tracker_: The assumption is that most resources start at a maximum value, and "damage" is represented by _subtracting_ the value by some amount. That reflects how HP and FP work. To get that behavior, leave _Damage Tracker_ unchecked. If this checkbox is checked, then "damage" is _added_ to the current value (instead of subtracted).
 
+#### Thresholds
+
+Thresholds are used to set up ranges of values that correlate to a specific status of the resource.
 
 ***
 
