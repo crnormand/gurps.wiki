@@ -6,7 +6,7 @@ These resources could be physical objects, such as crossbow bolts, bullets, or m
 
 This is what the Resource Trackers look like on the character sheet:
 
-[image]
+[image]![](./resourcetracker/ResourceTracker1.png)
 
 This example shows one 'used' Resource Tracker (Crossbow Bolts) and three trackers currently unassigned to any value. (The darker background on the title bar shows that a specific tracker is currently in use.)
 
