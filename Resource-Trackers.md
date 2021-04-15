@@ -110,7 +110,7 @@ _Threshold Value_: The threshold value is calculated by applying the _Operator_ 
 
 For example, suppose we have a Resource whose maximum value is 15. If the _Operator_ is [MAX +] and the _Value_ is 5, then the _Threshold Value_ is (15 + 5), or 20.
 
-_Resource Status_: To determine the current status of a resource, the current value is compared, one-by-one, to each _Threshold Value_ starting from the top of the list and moving towards the bottom. The first calculation that is 'true' is used as the _Resource Status_.
+_Resource Status_: To determine the current status of a resource, **the current value is compared, one-by-one, to each _Threshold Value_ starting from the top of the list and moving towards the bottom**. The first calculation that is 'true' is used as the _Resource Status_.
 
 For example, assume we have the following list of thresholds:
 
