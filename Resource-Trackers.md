@@ -121,19 +121,19 @@ Also assume that the resource maximum is 18.
 What is the _Resource Status_ for a current value of:
 
 - 20?
-  - Is 20 greater than MAX × 1 (18)? _Yes. The status is **Over**._
+  - Is 20 greater than 18 (MAX × 1)? _Yes. The status is **Over**._
 - 18?
-  - Is 18 greater than MAX × 1 (18)? _No._
-  - Is 18 greater than MAX ÷ 2 (9)? _Yes. The status is **Normal**._
+  - Is 18 greater than 18 (MAX × 1)? _No._
+  - Is 18 greater than 9 (MAX ÷ 2)? _Yes. The status is **Normal**._
 - 3?
-  - Is 3 greater than MAX × 1 (18)? _No._
-  - Is 3 greater than MAX ÷ 2 (9)? _No._
-  - Is 3 greater than MAX × 0 (zero)? _Yes. The status is **Low**._
+  - Is 3 greater than 18 (MAX × 1)? _No._
+  - Is 3 greater than 9 (MAX ÷ 2)? _No._
+  - Is 3 greater than 0 (MAX × 0)? _Yes. The status is **Low**._
 - 0?
-  - Is 0 greater than MAX × 1 (18)? _No._
-  - Is 0 greater than MAX ÷ 2 (9)? _No._
-  - Is 0 greater than MAX × 0 (zero)? _No._
-  - Is 0 less than or equal to MAX × 0 (zero)? _Yes. The status is **Under**._
+  - Is 0 greater than 18 (MAX × 1)? _No._
+  - Is 0 greater than 9 (MAX ÷ 2)? _No._
+  - Is 0 greater than 0 (MAX × 0)? _No._
+  - Is 0 less than or equal to 0 (MAX × 0)? _Yes. The status is **Under**._
 
 Here's another example that copies the logic behind Fatigue. I hope this makes it easier to understand how to set thresholds to drive the correct Status Text and color.
 
