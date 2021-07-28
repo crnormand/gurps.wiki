@@ -4,6 +4,6 @@
 2. [Getting Started](https://github.com/crnormand/gurps/wiki/Getting-Started)
    1. [Tutorial Videos](https://github.com/crnormand/gurps/wiki/Getting-Started#tutorial-videos)
    2. [Installation](https://github.com/crnormand/gurps/wiki/Getting-Started#installing-game-aid-manually)
-3. [Cool Macros]
+3. [Cool Macros](Cool-Macros)
 3. [Advanced Features]
    1. [Resource Trackers](https://github.com/crnormand/gurps/wiki/Resource-Trackers)
