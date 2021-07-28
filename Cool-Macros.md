@@ -1,7 +1,8 @@
 Use this page to share any cool macros you've created for NaN's GURPS 4th Ed. Game Aid for Foundry.
 
 ## Clear all Active Effects:
-Clears all effects on the selected token.
+Type: Script
+Description: Clears all effects on the selected token.
 ```js
 let effect = async function() {
   const effect = _token.actor.effects.contents;
