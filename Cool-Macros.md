@@ -21,3 +21,14 @@ let effect = async function() {
 
 effect();
 ```
+
+## Last Targeted Roll demo (and Margin of Success)
+Type: Script
+
+Description: Shows the use of the `GURPS.lastTargetedRoll` variable and how to get information such as margin of success from it.
+
+```js
+let actor = game.actors.getName("Arne Arneson");
+let data = GURPS.lastTargetedRoll[actor.id];
+console.log(`check: [${data.thing}], modified target: [${data.finaltarget}], roll total: [${data.rtotal}], margin of success: [${data.margin}]`)
+```
