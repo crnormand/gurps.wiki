@@ -55,16 +55,7 @@ let doIt = async function() {
   await GURPS.executeOTF(`[/sel ${token.id}]`)
 
   // execute the Fright Check
-  await GURPS.executeOTF(`[!Fright Check]`)
-
-  // get the margin of success
-  let actor = token.actor.id
-  let mos = GURPS.lastTargetedRoll[actor].margin
-
-  // if failed, set to mentally stunned
-  if (mos < 0) {
-    await GURPS.executeOTF(`[/st + stun]`)
-  }
+  await GURPS.executeOTF(`[/if ![Fright Check] [/st + stun]]`)
 
   // reset the modifiers 
   for (let mod of modifiers) {
