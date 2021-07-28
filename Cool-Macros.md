@@ -60,11 +60,9 @@ let doIt = async function() {
   // get the margin of success
   let actor = token.actor.id
   let mos = GURPS.lastTargetedRoll[actor].margin
-  console.log(`Margin of Success = ${mos}`)
 
   // if failed, set to mentally stunned
   if (mos < 0) {
-    console.log('failed')
     await GURPS.executeOTF(`[/st + stun]`)
   }
 
