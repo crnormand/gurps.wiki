@@ -2,7 +2,9 @@ Use this page to share any cool macros you've created for NaN's GURPS 4th Ed. Ga
 
 ## Clear all Active Effects:
 Type: Script
+
 Description: Clears all effects on the selected token.
+
 ```js
 let effect = async function() {
   const effect = _token.actor.effects.contents;
