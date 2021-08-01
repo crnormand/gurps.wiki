@@ -1,6 +1,6 @@
 Use this page to share any cool macros you've created for NaN's GURPS 4th Ed. Game Aid for Foundry.
 
-## Clear all Active Effects:
+## Clear all Active Effects
 Type: Script
 
 Description: Clears all effects on the selected token.
@@ -68,4 +68,26 @@ let doIt = async function() {
 }
 
 doIt()
+```
+
+## Fireball Damage
+Type: Script
+
+Description: Prompts the user for how much energy he is putting into the Fireball, then generates and rolls the OTF for damage. For example, if the user enters '5' into the dialog, the following OTF is rolled: `/r [5d burn]`.
+
+```js
+function fireballDamage(energy) {
+ GURPS.executeOTF(`/r [${energy}d burn]`)
+}
+
+new Dialog({
+  title: `Fireball Damage`,
+  content: `<div><label for="energy">Energy</label><input id="energy" type="text" /></div>`,
+  buttons: {
+    confirm: {
+      label: "Confirm",
+      callback: async (html) => fireballDamage(html.find('#energy').val())
+    }
+  }
+}).render(true);
 ```
