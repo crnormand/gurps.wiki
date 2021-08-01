@@ -79,7 +79,7 @@ Description: Prompts the user for how much energy he is putting into the Firebal
 
 ```js
 function fireballDamage(energy) {
- GURPS.executeOTF(`/r [${energy}d burn]`)
+ GURPS.executeOTF(`/r [${energy}d burn] *Costs ${energy}FP`)
 }
 
 new Dialog({
