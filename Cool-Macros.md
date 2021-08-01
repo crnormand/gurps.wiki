@@ -75,7 +75,7 @@ doIt()
 ## Fireball Damage
 Type: Script
 
-Description: Prompts the user for how much energy he is putting into the Fireball, then generates and rolls the OTF for damage. For example, if the user enters '5' into the dialog, the following OTF is rolled: `/r [5d burn]`.
+Description: Prompts the user for how much energy he is putting into the Fireball, then generates and rolls the OTF for damage. For example, if the user enters '5' into the dialog, the following OTF is rolled: `/r [5d burn *Costs 5FP]`.
 
 ```js
 function fireballDamage(energy) {
