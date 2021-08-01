@@ -23,6 +23,8 @@ effect();
 ```
 
 ## Last Targeted Roll demo (and Margin of Success)
+Note: The 'lastTargetedRoll' is not yet implemented in the released versions of GGA. I'll update this to remove this note when it is available.
+
 Type: Script
 
 Description: Shows the use of the `GURPS.lastTargetedRoll` variable and how to get information such as margin of success from it.
