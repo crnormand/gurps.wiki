@@ -18,8 +18,16 @@ To use your characters into Foundry, it is best if you first create them in GCS 
 
 ## Installing Game Aid Manually
 
-Until we can be listed again on the Foundry website (and we are talking to Steve Jackson Games about this), you must manually install our code. Fortunately, Foundry has made this rather simple. From the main screen, click on the “Game Systems” tab, and then click on the “Install System” button at the bottom. In the “Install System” dialog, enter in our Release Manifest (`https://raw.githubusercontent.com/crnormand/gurps/release/system.json`) in the “Manifest URL” input field, and press “Install”.
+From the main screen, click on the “Game Systems” tab, and then click on the “Install System” button at the bottom. 
 
-![Screenshot of install process](./install_example.png)
+<img src="https://imgur.com/Rvlr2Yq.png" width="800" title='open "Install System" dialog'/>
+
+In the “Filter Packages” input field, type “GURPS”, and you will see our Game Aid. Click the “Install” button and you are good to go!
+
+<img src="https://imgur.com/odGt9Sl.png" width="600" title='Install System'/>
+
+Alternatively you can paste the mainifest URL `https://raw.githubusercontent.com/crnormand/gurps/release/system.json` in the field on the bottom and click install on the bottom right:
+
+<img src="https://github.com/crnormand/gurps/wiki/install_example.png" width="600" title='Install System through manifest'/>
 
 And that is it. You will be notified if we release newer versions, and you can automatically upgrade from the “Game Systems” tab, without having to reinstall.
