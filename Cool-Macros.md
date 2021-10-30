@@ -41,7 +41,7 @@ Type: script
 Description: Make a Fright Check for every selected token, using the current Modifier Bucket modifier. If there is a failure, set the token to have the "Stunned" status effect.
 
 ```js
-let doIt = async function() {
+async function check() {
  // Add Rule of 14 modifier
  await GURPS.executeOTF("[+0 Rule of 14 *Max:13]")
 
@@ -50,11 +50,14 @@ let doIt = async function() {
 
  // get a list of all selected tokens
  let selected = canvas.tokens.controlled
+ 
+ //save the original actor
+ const originalActor = GURPS.LastActor
 
  // for each token
  for (let token of selected) {
   // select the current token
-  await GURPS.executeOTF(`[/sel ${token.id}]`)
+  GURPS.SetLastActor(token.actor)
 
   // execute the Fright Check
   await GURPS.executeOTF(`[/if ![Fright Check] [/st + stun]]`)
@@ -67,9 +70,12 @@ let doIt = async function() {
 
  // clear the modifier bucket
  GURPS.ModifierBucket.clear()
+ 
+ //restore last actor
+ GURPS.SetLastActor(originalActor)
 }
 
-doIt()
+check()
 ```
 
 ## Fireball Damage
