@@ -51,7 +51,7 @@ async function check() {
  // get a list of all selected tokens
  let selected = canvas.tokens.controlled
  
- //save the original actor
+ // save the original actor
  const originalActor = GURPS.LastActor
 
  // for each token
