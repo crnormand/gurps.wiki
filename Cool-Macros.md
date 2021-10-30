@@ -104,3 +104,19 @@ Description: It scales all the lights' dim and bright values by dividing them by
 ```js
 canvas.lighting.updateAll(light => ({bright: light.data.bright / 3, dim: light.data.dim / 3 }))
 ```
+
+## Quick Combat
+Type: Script
+
+Contributor: danielrab (Discord)
+
+Description: add selected tokens to the combat, roll initiative for each of them, then start the combat.
+
+```js
+async function quickCombat() {
+    await _token.toggleCombat();
+    await game.combat.rollAll();
+    await game.combat.startCombat();
+}
+quickCombat();
+```
