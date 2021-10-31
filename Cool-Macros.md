@@ -126,3 +126,31 @@ async function quickCombat() {
 }
 quickCombat();
 ```
+
+## Manual Damage
+Type: Script
+
+Contributor: danielrab (Discord)
+
+Description: opens a dialog that asks for damage value (for example 2d6+2) and damage type (for example cr) and rolls the damage.
+
+```js
+function manualDamage(damage, type) {
+  GURPS.executeOTF(`/r [${damage} ${type}]`);
+}
+new Dialog({
+  title: `Manual Damage`,
+  content: `<div><label for="damageAmount">damage</label><input id="damageAmount" type="text" /></div>
+<div><label for="damageType">type</label><input id="damageType" type="text" /></div>`,
+  buttons: {
+    confirm: {
+      label: "Confirm",
+      callback: async (html) => {
+        manualDamage(html.find('#damageAmount').val(), html.find('#damageType').val());
+      }
+    }
+  }
+}, {
+  width: 400
+}).render(true);
+```
