@@ -154,3 +154,39 @@ new Dialog({
   width: 400
 }).render(true);
 ```
+## Quick-Draw and Shoot
+Type: Script
+
+Contributor: Nick Coffin, PI
+
+Description: Roll for a Quick Draw and if successful, roll a ranged attack applying the current Modifier Bucket modifiers. 
+
+```js
+async function fastDrawAndShoot() {
+  // Save the current list of modifiers.
+  let modifiers = GURPS.ModifierBucket.modifierStack.modifierList
+
+  // Clear the Modifier Bucket.
+  GURPS.ModifierBucket.clear()
+
+  // Execute the fast-draw portion and give the user feedback.
+  await GURPS.executeOTF(`[S:Fast*Draw*Arrow ? "You rapidly draw an arrow and shoot!", "You fiddle with the bow for a second."]`)
+
+  // Get success or failure of the Fast-Draw roll.
+  let roll = GURPS.lastTargetedRolls[GURPS.LastActor.id]
+
+  // If Fast-Draw roll is successful:
+  if (!roll.failure) {
+    
+    // Restore the list of modifiers to the Modifier Bucket.
+    for (let mod of modifiers) {
+      GURPS.ModifierBucket.addModifier(mod.modint, mod.desc)
+    }
+
+    // Roll the attack.
+    await GURPS.executeOTF(`[A:Longbow*-1]`)
+  }
+}
+
+fastDrawAndShoot()
+```
