@@ -184,7 +184,7 @@ async function fastDrawAndShoot() {
     }
 
     // Roll the attack.
-    await GURPS.executeOTF(`[A:Longbow*-1]`)
+    await GURPS.executeOTF(`[A:Longbow*]`)
   }
 }
 
