@@ -154,6 +154,7 @@ new Dialog({
   width: 400
 }).render(true);
 ```
+
 ## Quick-Draw and Shoot
 Type: Script
 
@@ -189,4 +190,23 @@ async function fastDrawAndShoot() {
 }
 
 fastDrawAndShoot()
+```
+
+## Toggle Reeling (or Exhausted)
+Type: Script
+
+Contributor: Nick Coffin, PI
+
+Description: For all selected tokens, flip the status of Reeling -- i.e., if reeling is currently on, turn it off; if off, turn it on.
+
+```js
+let effect = 'reeling' // change 'reeling' to 'exhausted' if needed
+
+// for each selected token
+for (let token of canvas.tokens.controlled) {
+ let flag = token.actor.data.data.conditions[effect]
+
+ // flip the effect
+ token.actor.toggleEffectByName(effect, !flag)
+}
 ```
