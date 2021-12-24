@@ -192,6 +192,7 @@ fastDrawAndShoot()
 
 ## Toggle Reeling (or Exhausted)
 **Deprecated** -- just select the tokens and run the appropriate chat command: `/st t reeling` or `/st t exhausted`.
+
 Type: Script
 
 Contributor: Nick Coffin, PI
