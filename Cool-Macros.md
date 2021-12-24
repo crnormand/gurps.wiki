@@ -193,6 +193,7 @@ fastDrawAndShoot()
 ```
 
 ## Toggle Reeling (or Exhausted)
+**Deprecated** -- just select the tokens and run the appropriate chat command: `/st t reeling` or `/st t exhausted`.
 Type: Script
 
 Contributor: Nick Coffin, PI
@@ -208,5 +209,32 @@ for (let token of canvas.tokens.controlled) {
 
  // flip the effect
  token.actor.toggleEffectByName(effect, !flag)
+}
+```
+
+## Roll an Attack and Automatically Roll on Critical Hit Table
+Type: Script
+
+Contributor: Nick Coffin, PI (for Nose)
+
+Description: Just what the title says.
+
+```js
+// Attack with Rapier
+GURPS.executeOTF('A:Rapier')
+
+// if the attack roll was a Critical Success...
+if (GURPS.lastTargetedRoll.isCritSuccess) {
+
+  // Find a roll table with name 'Critical Hit'
+  let tname = 'Critical Hit'
+  let tables = game.tables.contents.filter(t => t.name.match(tname))
+
+  // if found, roll on the table and display to the chat
+  if (tables.length == 1) {
+    let table = tables[0]
+    let r = await table.roll()
+    table.draw(r)
+  }
 }
 ```
