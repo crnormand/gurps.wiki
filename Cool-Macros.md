@@ -237,3 +237,33 @@ if (GURPS.lastTargetedRoll.isCritSuccess) {
   }
 }
 ```
+
+## Create and Toggle an Active Effect
+Type: Script
+
+Contributor: Nick Coffin, PI (for Nose)
+
+Description: Demonstrates creating a new Active Effect and applying it to selected tokens. This example only adds effect modifiers. Toggling turns the effect on if it is currently off, or turning it off if currently on.
+
+```js
+// get selected tokens
+let tokens = canvas.tokens.controlled
+
+if (tokens && tokens.length > 0) {
+ // create a new effect
+ let effect = {
+  icon: 'systems/gurps/icons/statuses/number-3.webp',
+  id: 'distraction',
+  label: 'Distraction',
+  changes: [{
+    key: 'data.conditions.target.modifiers',
+    value: '-3 for Distraction',
+    mode: 2 // ADD
+   }]
+ }
+
+ // toggle the effect for all selected tokens
+ for (let token of tokens) {
+  token.toggleEffect(effect)
+ }
+}```
