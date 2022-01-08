@@ -266,4 +266,4 @@ if (tokens && tokens.length > 0) {
  for (let token of tokens) {
   token.toggleEffect(effect)
  }
-}```
+}``
