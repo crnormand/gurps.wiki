@@ -266,4 +266,86 @@ if (tokens && tokens.length > 0) {
  for (let token of tokens) {
   token.toggleEffect(effect)
  }
-}``
+}
+```
+
+
+## Spell Damage
+Type: Script
+
+Contributor: Nick Coffin, PI
+
+Description: GURPS Magic (the standard system) usually handles damaging spells by making the dice of damage directly proportional to the amount of mana/energy that the mage puts into it -- Fireballs doing 1d burn per point of energy is an example. This macro is intended to be used with the Advanced Macros module in Foundry to generically handle this type of spell. Import this macro, but don't call it directly -- instead create another macro or OTF to call this one with the necessary parameters filled in. Look below this macro's source code for examples of how to call it from OTF.
+
+Calling the macro pops up a dialog asking the player where the energy should come from, FP or another source (in this case, a resource tracker named 'EnergyReserve'). To add a different source, find where 'Energy Reserve' and 'EnergyReserve' are used in the macro and change accordingly.
+
+```js
+// Usage: SpellDamage <title> <dice> <adds> <type> <adjust>
+//   Title - name to display on dialog
+//   Dice - dice of damage per energy point; may be a fraction
+//   Adds - modifier to each die of damage, zero if none
+//   Type - Damage type (cr, cut, burn, etc...)
+//   Adjust - Adjust the energy cost by this number
+// Examples:
+//   Fireball 1 1 burn 0 -- 1d+1 burn damage per energy point
+//   Concussion 0.5 0 cr -1 -- 1d cr per 2 points of energy; reduce total cost by 1
+
+console.log(args[0])
+let title = args[0][1]
+let dice = parseFloat(args[0][2])
+let adds = args[0].length > 3 ? parseInt(args[0][3]) : 0
+let type = args[0].length > 4 ? args[0][4] : 'dmg'
+let adjust = args[0].length > 5 ? parseInt(args[0][5]) : 0
+console.log(`title:${title}; dice:${dice}; adds:${adds}; type:${type}; adjust:${adjust}`)
+
+function damage(energy, source) {
+ let cost = `${energy + adjust}FP`
+ if (source === 'HP') cost = `${energy + adjust}HP`
+ if (source === 'Energy Reserve') cost = `${energy + adjust} tr(EnergyReserve)`
+
+ let d = dice * energy
+ let a = adds * energy
+ if (a === 0) a = ''
+ else if (a > 0) a = `+${a}`
+
+ let formula = `[${d}d${a} ${type} *Costs ${cost}]`
+ console.log(formula)
+ GURPS.executeOTF(`/r ` + formula)
+}
+
+new Dialog({
+ title: title,
+ content: `
+<div style='padding: 4px;'>
+ <label for="energy">Energy</label>
+ <input id="energy" type="text" />
+</div>
+<div style='padding: 4px;'>
+ <label for="source">Source</label>
+ <select id="source">
+  <option value='Energy Reserve'>Energy&nbsp;Reserve</option>
+  <option value='FP'>FP</option>
+  <option value='HP' style='color: darkred;'>HP</option>
+ </select>
+</div>
+`,
+ buttons: {
+  confirm: {
+   label: "Confirm",
+   callback: async (html) => damage(
+      parseInt(html.find('#energy').val()), 
+      html.find('#source').val())
+  }
+ }
+}).render(true)
+```
+
+Example of use:
+
+```
+["Damage" /:SpellDamage Fireball 1 0 burn -1]
+["Damage" /:SpellDamage Concussion 0.5 0 cr]
+```
+The first one creates an OTF button that does 1d burn per point of energy, and costs the caster 1 energy point less -- i.e., a 1d burn fireball would not subtract any energy from the caster's reserves, while a 2d burn would cost the caster 1 point.
+
+The second creates an OTF button that does 1d cr damage per 2 points of energy.
