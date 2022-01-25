@@ -279,6 +279,7 @@ Description: GURPS Magic (the standard system) usually handles damaging spells b
 
 Calling the macro pops up a dialog asking the player where the energy should come from, FP or another source (in this case, a resource tracker named 'EnergyReserve'). To add a different source, find where 'Energy Reserve' and 'EnergyReserve' are used in the macro and change accordingly.
 
+![](https://raw.githubusercontent.com/mjeffw/media_assets/main/Fireball.png)
 
 ```js
 // Usage: SpellDamage <title> <dice> <adds> <type> <adjust>
