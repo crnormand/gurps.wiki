@@ -26,8 +26,18 @@ A GM might want to roll a check of some kind on all of the player characters.
 
 >Roll vs Acrobatics, if successful, roll Dodge +2, otherwise roll Dodge -2.
 
-## Roll for Physical Stun
+## Roll for Stun
 `["Check for Stun"!/if ! [?AD:High Pain Threshold] {/if [?AD:Low Pain Threshold] [HT-4] /else [HT]}]`
 
 `["Check for Stun"!/if ! [?AD:High Pain Threshold] {/if [?AD:Low Pain Threshold] {[HT-4]} {[HT]}}]`
 >Check to see if the character does NOT have 'High Pain Threshold', and if not, check to see if they have 'Low Pain Threshold'.  If they do, roll HT -4, othersize roll HT
+
+## Drink a Healing potion (1d)
+`["Drink me"!/if [/qty -1] [/hp +1d]]`
+>This OTF will only work on the equipment item itself.   It first checks to see if there is at least one left, and if so, it will subtract 1 from the quantity, and then heal the character for 1d point.
+
+`["Drink me"!/if [/qty -1 Healing Potion] [/hp +1d]]`
+>This OTF will work anywhere on the character sheet, since the /qty command identifies the equipment item.
+
+`["Give drink to someone else"!/if [/qty -1] {/if ! [/hp +1d @target] [/qty +1]}]`
+>This will check the quantity, as above, but then it will check to see if it was able to execute the `/hp +1d @target` command.  If no target was selected, it will add one back to the quantity (since it was not really used)
