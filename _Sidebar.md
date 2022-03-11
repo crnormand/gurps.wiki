@@ -7,3 +7,4 @@
 3. [Cool Macros](Cool-Macros)
 3. [Advanced Features]
    1. [Resource Trackers](https://github.com/crnormand/gurps/wiki/Resource-Trackers)
+4. [Useful OTFs]
