@@ -21,6 +21,9 @@ A GM might want to roll a check of some kind on all of the player characters.
 
 ## Acrobatic Dodge
 `["Acrobatic Dodge"!/if [SK:Acrobatics] [Dodge +2] /else [Dodge -2]]`
+
+`["Acrobatic Dodge"!/if [SK:Acrobatics] {[Dodge +2]} {[Dodge -2]}]`
+
 >Roll vs Acrobatics, if successful, roll Dodge +2, otherwise roll Dodge -2.
 
 ## Roll for Physical Stun
