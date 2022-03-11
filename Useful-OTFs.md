@@ -30,7 +30,7 @@ A GM might want to roll a check of some kind on all of the player characters.
 `["Check for Stun"!/if ! [?AD:High Pain Threshold] {/if [?AD:Low Pain Threshold] [HT-4] /else [HT]}]`
 
 `["Check for Stun"!/if ! [?AD:High Pain Threshold] {/if [?AD:Low Pain Threshold] {[HT-4]} {[HT]}}]`
->Check to see if the character does NOT have 'High Pain Threshold', and if not, check to see if they have 'Low Pain Threshold'.  If they do, roll HT -4, othersize roll HT
+>Check to see if the character does NOT have 'High Pain Threshold', and if not, check to see if they have 'Low Pain Threshold'.  If they do, roll HT -4, otherwise roll HT.
 
 ## Drink a Healing potion (1d)
 `["Drink me"!/if [/qty -1] [/hp +1d]]`
@@ -40,4 +40,8 @@ A GM might want to roll a check of some kind on all of the player characters.
 >This OTF will work anywhere on the character sheet, since the /qty command identifies the equipment item.
 
 `["Give drink to someone else"!/if [/qty -1] {/if ! [/hp +1d @target] [/qty +1]}]`
->This will check the quantity, as above, but then it will check to see if it was able to execute the `/hp +1d @target` command.  If no target was selected, it will add one back to the quantity (since it was not really used)
+>This will check the quantity, as above, but then it will check to see if it was able to execute the `/hp +1d @target` command.  If no target was selected, it will add one back to the quantity (since it was not really used).
+
+## Roll for Stun V2 (requires v0.13.14)
+`["Check for Stun"!/if ! [?AD:High Pain Threshold] {/if [?AD:Low Pain Threshold] {[HT-4]} {[HT]}}\\/if ! [@margin] {/st + prone}]`
+>Check to see if the character does NOT have 'High Pain Threshold', and if not, check to see if they have 'Low Pain Threshold'.  If they do, roll HT -4, otherwise roll HT.   If they fail the Health roll, apply the "prone" status to the selected actor.
