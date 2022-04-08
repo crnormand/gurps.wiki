@@ -106,7 +106,7 @@ Contributor: Iconat20 (Discord)
 Description: It scales all the lights' dim and bright values by dividing them by three. Which is the factor needed when you change the grid size from 140 to 84 and grid units from 5ft to 1yd. Specific I know but it's useful when downloading pre-made foundry scenes from someone who made it for D&D.
 
 ```js
-canvas.lighting.updateAll(light => ({bright: light.data.bright / 3, dim: light.data.dim / 3 }))
+canvas.lighting.updateAll(light => ({"config.bright": light.data.config.bright / 3, "config.dim": light.data.config.dim / 3 }))
 ```
 
 ## Quick Combat
