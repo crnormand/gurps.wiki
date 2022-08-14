@@ -51,14 +51,17 @@ A GM might want to roll a check of some kind on all of the player characters.
 
 `["Mighty Hammer Smash"/if [A:"Warhammer (Swung)"] {/r [+2 damage bonus *Cost 1FP] \\/r [D:"Warhammer" (Swung)]}]`
 
-## Attack with a spell, roll to hit target, and roll damage all at once
-Uses /:spellDamage macro from Cool Macros page to prompt for energy source used.
-`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {[/:SpellDamage Lightning 1 -1 burn 0]} }]`
-Alternate hardcore version also makes the player lose 1FP if the Ranged attack part fails.
-`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {[/:SpellDamage Lightning 1 -1 burn 0]} {/r [/fp -1]}}]`
-
 `["Hammer Thrown"/if [R:"Warhammer (Thrown)"] {/r [D:"Warhammer" (Thrown)]}]`
 
 `["Mighty Hammer Thrown"/if [R:"Warhammer (Thrown)"] {/r [+2 damage bonus *Cost 1FP] \\/r [D:"Warhammer" (Thrown)]}]`
 
 Includes examples for doing the same with Mighty Blow.
+
+## Attack with a spell, roll to hit target, and roll damage all at once
+Uses /:spellDamage macro from Cool Macros page to prompt for energy source used.
+
+`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {[/:SpellDamage Lightning 1 -1 burn 0]} }]`
+
+Alternate hardcore version also makes the player lose 1FP if the Ranged attack part fails:
+
+`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {[/:SpellDamage Lightning 1 -1 burn 0]} {/r [/fp -1]}}]`
