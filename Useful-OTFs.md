@@ -45,3 +45,10 @@ A GM might want to roll a check of some kind on all of the player characters.
 ## Roll for Stun V2 (requires v0.13.14)
 `["Check for Stun"!/if ! [?AD:High Pain Threshold] {/if [?AD:Low Pain Threshold] {[HT-4]} {[HT]}}\\/if ! [@margin] {/st + prone}]`
 >Check to see if the character does NOT have 'High Pain Threshold', and if not, check to see if they have 'Low Pain Threshold'.  If they do, roll HT -4, otherwise roll HT.   If they fail the Health roll, apply the "prone" status to the selected actor.
+
+## Attack with a weapon and roll damage all at once
+Includes examples for doing the same with Mighty Blow
+`["Hammer Smash"/if [A:"Warhammer (Swung)"] {/r [D:"Warhammer" (Swung)]}]
+["Mighty Hammer Smash"/if [A:"Warhammer (Swung)"] {/r [+2 damage bonus *Cost 1FP] \\/r [D:"Warhammer" (Swung)]}]
+["Hammer Thrown"/if [R:"Warhammer (Thrown)"] {/r [D:"Warhammer" (Thrown)]}]
+["Mighty Hammer Thrown"/if [R:"Warhammer (Thrown)"] {/r [+2 damage bonus *Cost 1FP] \\/r [D:"Warhammer" (Thrown)]}]`
