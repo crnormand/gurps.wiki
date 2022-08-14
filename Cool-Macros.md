@@ -351,3 +351,26 @@ Example of use:
 The first one creates an OTF button that does 1d burn per point of energy, and costs the caster 1 energy point less -- i.e., a 1d burn fireball would not subtract any energy from the caster's reserves, while a 2d burn would cost the caster 1 point.
 
 The second creates an OTF button that does 1d cr damage per 2 points of energy.
+
+## Major Healing
+OtF to trigger it: ["Major Healing"/:majorHealing]
+```js
+// invoke with /:majorHealing
+
+function majorHealing(fatigue) {
+    let heal=fatigue*2;
+    console.log('[/if [Sp:"Major Healing"] {/hp +'+heal+'} @target \\\\/fp -'+fatigue+' }]');
+    GURPS.executeOTF('[/if [Sp:"Major Healing"] {/hp +'+heal+' @target \\\\/fp -'+fatigue+' }]')
+ }
+ 
+ new Dialog({
+   title: `Major Healing`,
+   content: `<div><label for="fatigue">Fatigue</label><input id="fatigue" type="text" /></div>`,
+   buttons: {
+     confirm: {
+       label: "Confirm",
+       callback: async (html) => majorHealing(html.find('#fatigue').val())
+     }
+   }
+ }).render(true);
+```
