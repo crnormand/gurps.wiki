@@ -64,4 +64,4 @@ Uses /:spellDamage macro from Cool Macros page to prompt for energy source used.
 
 Alternate hardcore version also makes the player lose 1FP if the Ranged attack part fails:
 
-`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {[/:SpellDamage Lightning 1 -1 burn 0]} {/r [/fp -1]}}]`
+`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {[/:SpellDamage Lightning 1 -1 burn 0]} {/fp -1}}]`
