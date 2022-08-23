@@ -353,8 +353,14 @@ The first one creates an OTF button that does 1d burn per point of energy, and c
 The second creates an OTF button that does 1d cr damage per 2 points of energy.
 
 ## Major Healing
+
+Type: Script
+
+Contributor: devakm
+
 OtF to trigger it: ["Major Healing"/:majorHealing]
-This takes inspiration from SpellDamage to let you specify the energy source. It also handles crits, which don't cost any energy, and gives a bonus on the heal when you crit. You can alter the crit bonus formula and change which animation to play, or set it to do nothing.
+
+This takes inspiration from SpellDamage to let you specify the energy source. It also handles crits, which don't cost any energy, and gives a bonus on the heal when you crit. You can easily alter the crit bonus formula by editing *critHeal*. You can change which animation to play by altering *anim*, or remove the animation altogether by changing *anim*=''.
 ```js
 // Usage: /:majorHealing
 
