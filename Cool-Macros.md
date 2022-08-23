@@ -354,23 +354,45 @@ The second creates an OTF button that does 1d cr damage per 2 points of energy.
 
 ## Major Healing
 OtF to trigger it: ["Major Healing"/:majorHealing]
+This takes inspiration from SpellDamage to let you specify the energy source. It also handles crits, which don't cost any energy, and gives a bonus on the heal when you crit. You can alter the crit bonus formula and change which animation to play, or set it to do nothing.
 ```js
-// invoke with /:majorHealing
+// Usage: /:majorHealing
 
-function majorHealing(fatigue) {
-    let heal=fatigue*2;
-    console.log('[/if [Sp:"Major Healing"] {/hp +'+heal+'} @target \\\\/fp -'+fatigue+' }]');
-    GURPS.executeOTF('[/if [Sp:"Major Healing"] {/hp +'+heal+' @target \\\\/fp -'+fatigue+' }]')
+function majorHealing(energy, source) {
+	let cost = `/fp -${energy}`;
+	if (source === 'HP') cost = `/hp -${energy}`;
+	if (source === 'EnergyReserve') cost = `/tr(EnergyReserve) -${energy}`;
+	let heal=energy*2;
+	let critHeal=(energy*2)+cost;
+	let anim = '\\\\!/anim HealingAbility*Blue*webm c *0.2';
+	let OtF = '[/if [Sp:"Major Healing"] crit:{/hp +'+critHeal+' @target '+anim+'} {/hp +'+heal+' @target} '+anim+' \\\\'+cost+' }]'; 
+	console.log(OtF);
+	GURPS.executeOTF(OtF);
  }
  
- new Dialog({
-   title: `Major Healing`,
-   content: `<div><label for="fatigue">Fatigue</label><input id="fatigue" type="text" /></div>`,
-   buttons: {
-     confirm: {
-       label: "Confirm",
-       callback: async (html) => majorHealing(html.find('#fatigue').val())
-     }
-   }
- }).render(true);
+new Dialog({
+ title: `Major Healing`,
+ content: `
+<div style='padding: 4px;'>
+ <label for="energy">Energy</label>
+ <input id="energy" type="text" />
+</div>
+<div style='padding: 4px;'>
+ <label for="source">Source</label>
+ <select id="source">
+  <option value='FP'>FP</option>
+  <option value='EnergyReserve'>Energy&nbsp;Reserve</option>
+  <option value='HP' style='color: darkred;'>HP</option>
+ </select>
+</div>
+`,
+ buttons: {
+  confirm: {
+   label: "Confirm",
+   callback: async (html) => majorHealing(
+      parseInt(html.find('#energy').val()), 
+      html.find('#source').val())
+  }
+ }
+}).render(true)
 ```
