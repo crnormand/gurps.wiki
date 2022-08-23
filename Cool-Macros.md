@@ -371,7 +371,7 @@ function majorHealing(energy, source) {
 	let heal=energy*2;
 	let critHeal=(energy*2)+energy;
 	let anim = '\\\\!/anim HealingAbility*Blue*webm c *0.2';
-	let OtF = '[/if [Sp:"Major Healing"] crit:{/hp +'+critHeal+' @target '+anim+'} {/hp +'+heal+' @target} '+anim+' \\\\'+cost+' }]'; 
+	let OtF = '[/if [Sp:"Major Healing"] cs:{/hp +'+critHeal+' @target '+anim+'} s:{/hp +'+heal+' @target '+anim+' \\\\'+cost+' }]'; 
 	console.log(OtF);
 	GURPS.executeOTF(OtF);
  }
