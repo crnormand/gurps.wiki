@@ -369,7 +369,7 @@ function majorHealing(energy, source) {
 	if (source === 'HP') cost = `/hp -${energy}`;
 	if (source === 'EnergyReserve') cost = `/tr(EnergyReserve) -${energy}`;
 	let heal=energy*2;
-	let critHeal=(energy*2)+cost;
+	let critHeal=(energy*2)+energy;
 	let anim = '\\\\!/anim HealingAbility*Blue*webm c *0.2';
 	let OtF = '[/if [Sp:"Major Healing"] crit:{/hp +'+critHeal+' @target '+anim+'} {/hp +'+heal+' @target} '+anim+' \\\\'+cost+' }]'; 
 	console.log(OtF);
