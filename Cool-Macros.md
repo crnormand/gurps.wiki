@@ -414,7 +414,7 @@ The objective for this macro is to provide a template for reducing complex OtF c
 OtF to trigger it: ["Fireball"/:fireball]
 
 ```js
-* Usage: /:fireball
+/* Usage: /:fireball
  * copy this macro and rename it to match other spells, then reference it in an OtF like this: [/:spellname]
  * then fill in the values below to match the name of the spell, the ranged attack, the animations, and outcomes.
  * the example success formulas use the SpellDamage macro
