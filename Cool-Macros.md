@@ -402,3 +402,44 @@ new Dialog({
  }
 }).render(true)
 ```
+
+## Spell Handler Template
+
+Type: Script
+
+Contributor: devakm
+
+The objective for this macro is to provide a template for reducing complex OtF commands into easy-to-use macros, such as /:fireball
+
+OtF to trigger it: ["Fireball"/:fireball]
+
+```js
+* Usage: /:fireball
+ * copy this macro and rename it to match other spells, then reference it in an OtF like this: [/:spellname]
+ * then fill in the values below to match the name of the spell, the ranged attack, the animations, and outcomes.
+ * the example success formulas use the SpellDamage macro
+*/
+
+// OtF action setup:
+let SpellName ='Fireball'; //  Spell Name, i.e. [Sp:Fireball]
+let RangedAttackName ='Fireball'; //  Ranged Attack Name, i.e. [R:Fireball]
+let PrimaryCheck = '[Sp:'+SpellName+']'; // alter the OtF type used for primary check
+let SecondaryCheck = '[R:'+RangedAttackName+']'; // alter the OtF type used for secondary check
+
+// Outcomes for critical success, critical failure, regular success, and regular failure
+// each of these settings can be tested individually as an OtF or chat command.
+// outcome animations:
+let sanim = '!/anim FireBolt*Regular_Orange*webm *0.8 -0.3 +1.5'; // success animation 
+let csanim = '!/anim FireBolt*Regular_Orange*webm *1.2 -0.3 +1.5'; // critical success animation 
+let fanim = '!/anim FireBolt*Regular_Orange*webm *0.2 -0.3 -3'; // failure animation 
+let cfanim = '!/anim FireballExplosion*Orange*.webm c *0.1 @self'; // critical failure animation 
+// outcome formulas:
+let csformula ='/:SpellDamage Fireball 1 +2 burn -4'; // critical success formula 
+let cfformula ='/hp -1d-3!'; // critical failure formula 
+let sformula ='/:SpellDamage Fireball 1 0 burn 0'; //success formula 
+let fformula ='/fp -1'; // failure formula 
+
+let OtF = '[/if '+PrimaryCheck+' cs:{/if '+SecondaryCheck+' {'+csanim+' \\\\'+csformula+' }} cf:{'+cfanim+' \\\\'+cfformula+'} s:{/if '+SecondaryCheck+' {'+sanim+' \\\\'+sformula+'}} f:{'+fanim+' \\\\'+fformula+'} ]'; 
+console.log(OtF);
+GURPS.executeOTF(OtF);
+```
