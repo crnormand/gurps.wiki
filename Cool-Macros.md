@@ -301,6 +301,8 @@ let adjust = args[0].length > 5 ? parseInt(args[0][5]) : 0
 console.log(`title:${title}; dice:${dice}; adds:${adds}; type:${type}; adjust:${adjust}`)
 
 function damage(energy, source) {
+ let limit = 0 - energy; // cost cannot be less than 0
+ if (adjust < 0 && adjust < limit ) adjust = 0 - energy;
  let cost = `${energy + adjust}FP`
  if (source === 'HP') cost = `${energy + adjust}HP`
  if (source === 'Energy Reserve') cost = `${energy + adjust} tr(EnergyReserve)`
