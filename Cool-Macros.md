@@ -431,10 +431,10 @@ let SecondaryCheck = '[R:'+RangedAttackName+']'; // alter the OtF type used for 
 // Outcomes for critical success, critical failure, regular success, and regular failure
 // each of these settings can be tested individually as an OtF or chat command.
 // outcome animations:
-let sanim = '!/anim FireBolt*Regular_Orange*webm *0.8 -0.3 +1.5'; // success animation 
-let csanim = '!/anim FireBolt*Regular_Orange*webm *1.2 -0.3 +1.5'; // critical success animation 
-let fanim = '!/anim FireBolt*Regular_Orange*webm *0.2 -0.3 -3'; // failure animation 
-let cfanim = '!/anim FireballExplosion*Orange*.webm c *0.1 @self'; // critical failure animation 
+let sanim = '!/anim FireBolt*Regular_Orange -0.3 +1.5'; // success animation 
+let csanim = '!/anim FireBolt*Regular_Orange -0.3 +1.5'; // critical success animation 
+let fanim = '!/anim FireBolt*Regular_Orange -0.3 -3'; // failure animation 
+let cfanim = '!/anim FireballExplosion*Orange c *0.1 @self'; // critical failure animation 
 // outcome formulas:
 let csformula ='/:SpellDamage Fireball 1 +2 burn -4'; // critical success formula 
 let cfformula ='/hp -1d-3!'; // critical failure formula 
