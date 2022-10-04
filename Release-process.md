@@ -29,6 +29,8 @@ This is the process I go through to create a release, once the 'main' branch is 
 9. Paste the changelog section into the description
 10. Click the Publish release button.
 
+**And finally, I go to the main branch https://github.com/crnormand/gurps, and it should notify you that the "release" branch has a commit that can be merged, so I merge it. **
+
 Current users will be notified of the version update, since all of our releases are using the same manifest:
 `"manifest": "https://github.com/crnormand/gurps/releases/latest/download/system.json",`
 
