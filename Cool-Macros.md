@@ -29,7 +29,7 @@ Description: Shows the use of the `GURPS.lastTargetedRoll` variable and how to g
 
 ```js
 let lastactor = GURPS.LastActor;
-let data = GURPS.lastTargetedRoll[lastactor.id];
+let data = GURPS.lastTargetedRolls[lastactor.id];
 console.log(`check: [${data.thing}], modified target: [${data.finaltarget}], roll total: [${data.rtotal}], margin of success: [${data.margin}]`)
 ```
 
