@@ -487,3 +487,46 @@ let OtF = '[/if '+PrimaryCheck+' cs:{/if '+SecondaryCheck+' {'+csanim+' \\\\'+cs
 console.log(OtF);
 GURPS.executeOTF(OtF);
 ```
+
+## Alternate Form
+Type: Script
+
+Contributor: LordHelmet (Discord)
+
+Description: Replaces a selected Token completely with a different Token, from different Actors, while playing an animation. Suitable for characters with Alternate Form, such as werewolves or superheroes who transform from Normals to Supers (such as DC's Shazam).
+
+```
+const {x,y} = token.document;
+
+// in the quotes the path for the animation to be played, easy to get via Sequencer Database
+// const file = "modules/jb2a_patreon/Library/Generic/Particles/ParticlesSwirl01_01_Regular_Blue_400x400.webm";
+
+// in the quotes the ID of the actor that should be there at the end of the transformation.
+// get it in the console via "game.actors.getName('name of the actor').id
+const tokenData = await game.actors.get("ID of the actor").getTokenDocument({x,y});
+
+await new Sequence()
+    .effect()
+        .file("path for the first animation")
+        .atLocation(token)
+        .scale(0.3, 0.3)
+        .playbackRate(2)
+        .waitUntilFinished(-1000)
+    .effect()
+        .file("path for the second animation")
+        .atLocation(token)
+        .scale(0.6, 0.6)
+        .scaleIn(0.2, 2000)
+        .randomRotation()
+        .fadeIn(2000)
+        .scaleOut(3, 1500, { ease: "easeInExpo", delay: -400})
+        .fadeOut(1500)
+    .wait(2000)
+    
+    .thenDo(async function(){
+        await canvas.scene.createEmbeddedDocuments("Token", [tokenData]);
+        token.document.delete();
+    })
+
+    .play()
+```
