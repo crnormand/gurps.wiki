@@ -495,7 +495,7 @@ Contributor: LordHelmet (Discord)
 
 Description: Replaces a selected Token completely with a different Token, from different Actors, while playing an animation. Suitable for characters with Alternate Form, such as werewolves or superheroes who transform from Normals to Supers (such as DC's Shazam).
 
-```
+```js
 const {x,y} = token.document;
 
 // in the quotes the path for the animation to be played, easy to get via Sequencer Database
