@@ -275,7 +275,7 @@ Type: Script
 
 Contributor: Nick Coffin, PI
 
-Description: GURPS Magic (the standard system) usually handles damaging spells by making the dice of damage directly proportional to the amount of mana/energy that the mage puts into it -- Fireballs doing 1d burn per point of energy is an example. This macro is intended to be used with the Advanced Macros module in Foundry to generically handle this type of spell. Import this macro, but don't call it directly -- instead create another macro or OTF to call this one with the necessary parameters filled in. Look below this macro's source code for examples of how to call it from OTF.
+Description: GURPS Magic (the standard system) usually handles damaging spells by making the dice of damage directly proportional to the amount of mana/energy that the mage puts into it -- Fireballs doing 1d burn per point of energy is an example. Import this macro, but don't call it directly -- instead create another macro or OTF to call this one with the necessary parameters filled in. Look below this macro's source code for examples of how to call it from OTF.
 
 Calling the macro pops up a dialog asking the player where the energy should come from, FP or another source (in this case, a resource tracker named 'EnergyReserve'). To add a different source, find where 'Energy Reserve' and 'EnergyReserve' are used in the macro and change accordingly.
 
@@ -359,6 +359,7 @@ The second creates an OTF button that does 1d cr damage per 2 points of energy.
 =============
 
 **ORIGINAL Version of the Spell Damage macro. Does not work with later Foundry v12 updates.**
+This version of the macro is intended to be used with the Advanced Macros module in Foundry to generically handle passing arguments to script macros. 
 ```js
 // Usage: SpellDamage <title> <dice> <adds> <type> <adjust>
 //   Title - name to display on dialog
