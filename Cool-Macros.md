@@ -281,6 +281,84 @@ Calling the macro pops up a dialog asking the player where the energy should com
 
 ![](https://raw.githubusercontent.com/mjeffw/media_assets/main/Fireball.png)
 
+**NEW VERSION: Since Foundry v12 updated the way macros work, this script had to be updated. The original version appears below this updated one.**
+```js
+// Usage: SpellDamage title=<title> dice=<dice> adds=<adds> type=<type> adjust=<adjust>
+//   Title - name to display on dialog
+//   Dice - dice of damage per energy point; may be a fraction
+//   Adds - modifier to each die of damage, zero if none
+//   Type - Damage type (cr, cut, burn, etc...)
+//   Adjust - Adjust the energy cost by this number
+// Examples:
+//   title=Fireball dice=1 adds=1 type=burn -- 1d+1 burn damage per energy point
+//   title=Concussion dice=0.5 type=cr adjust=-1 -- 1d cr per 2 points of energy; reduce total cost by 1
+
+console.log(scope)
+let title = scope.title
+let dice = scope.dice ? parseFloat(scope.dice) : undefined
+let adds = scope.adds ? parseInt(scope.adds) : 0
+let type = scope.type ?? 'dmg'
+let adjust = scope.adjust ? parseInt(scope.adjust) : 0
+console.log(`title:${title}; dice:${dice}; adds:${adds}; type:${type}; adjust:${adjust}`)
+
+function damage(energy, source) {
+ let limit = 0 - energy; // cost cannot be less than 0
+ if (adjust < 0 && adjust < limit ) adjust = 0 - energy;
+ let cost = `${energy + adjust}FP`
+ if (source === 'HP') cost = `${energy + adjust}HP`
+ if (source === 'Energy Reserve') cost = `${energy + adjust} tr(EnergyReserve)`
+
+ let d = dice * energy
+ let a = adds * energy
+ if (a === 0) a = ''
+ else if (a > 0) a = `+${a}`
+
+ let formula = `[${d}d${a} ${type} *Costs ${cost}]`
+ console.log(formula)
+ GURPS.executeOTF(`/r ` + formula)
+}
+
+new Dialog({
+ title: title,
+ content: `
+<div style='padding: 4px;'>
+ <label for="energy">Energy</label>
+ <input id="energy" type="text" />
+</div>
+<div style='padding: 4px;'>
+ <label for="source">Source</label>
+ <select id="source">
+  <option value='Energy Reserve'>Energy&nbsp;Reserve</option>
+  <option value='FP'>FP</option>
+  <option value='HP' style='color: darkred;'>HP</option>
+ </select>
+</div>
+`,
+ buttons: {
+  confirm: {
+   label: "Confirm",
+   callback: async (html) => damage(
+      parseInt(html.find('#energy').val()), 
+      html.find('#source').val())
+  }
+ }
+}).render(true)
+```
+
+Example of use:
+
+```
+["Fireball Damage" /:SpellDamage title=Fireball dice=1 type=burn adjust=-1]
+["Concussion Damage" /:SpellDamage title=Concussion dice=0.5 type=cr]
+```
+The first one creates an OTF button that does 1d burn per point of energy, and costs the caster 1 energy point less -- i.e., a 1d burn fireball would not subtract any energy from the caster's reserves, while a 2d burn would cost the caster 1 point.
+
+The second creates an OTF button that does 1d cr damage per 2 points of energy.
+
+=============
+=============
+
+** ORIGINAL Version of the Spell Damage macro. Does not work with later Foundry v12 updates.**
 ```js
 // Usage: SpellDamage <title> <dice> <adds> <type> <adjust>
 //   Title - name to display on dialog
