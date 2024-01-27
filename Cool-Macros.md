@@ -355,7 +355,7 @@ The first one creates an OTF button that does 1d burn per point of energy, and c
 
 The second creates an OTF button that does 1d cr damage per 2 points of energy.
 
-=============
+
 =============
 
 ** ORIGINAL Version of the Spell Damage macro. Does not work with later Foundry v12 updates.**
