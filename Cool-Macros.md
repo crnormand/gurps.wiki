@@ -281,7 +281,7 @@ Calling the macro pops up a dialog asking the player where the energy should com
 
 ![](https://raw.githubusercontent.com/mjeffw/media_assets/main/Fireball.png)
 
-**NEW VERSION: Since Foundry v12 updated the way macros work, this script had to be updated. The original version appears below this updated one.**
+**NEW VERSION: Since Foundry v11 updated the way macros work, this script had to be updated. The original version appears below this updated one.**
 ```js
 // Usage: SpellDamage title=<title> dice=<dice> adds=<adds> type=<type> adjust=<adjust>
 //   Title - name to display on dialog
