@@ -358,7 +358,7 @@ The second creates an OTF button that does 1d cr damage per 2 points of energy.
 
 =============
 
-**ORIGINAL Version of the Spell Damage macro. Does not work with later Foundry v12 updates.**
+**ORIGINAL Version of the Spell Damage macro. Does not work with later Foundry v11 updates.**
 This version of the macro is intended to be used with the Advanced Macros module in Foundry to generically handle passing arguments to script macros. 
 ```js
 // Usage: SpellDamage <title> <dice> <adds> <type> <adjust>
