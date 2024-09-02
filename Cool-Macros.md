@@ -43,39 +43,46 @@ Type: script
 
 Description: Make a Fright Check for every selected token, using the current Modifier Bucket modifier. If there is a failure, set the token to have the "Stunned" status effect.
 
+Notes: Updated to be correct. The original script set *every* token to "Stunned" if *any* token failed its Fright Check roll.
+
 ```js
 async function check() {
- // Add Rule of 14 modifier
- await GURPS.executeOTF("[+0 Rule of 14 *Max:13]")
+  // Add Rule of 14 modifier
+  await GURPS.executeOTF('[+0 Rule of 14 *Max:13]')
 
- // save the list of modifiers (including Rule of 14)
- let modifiers = GURPS.ModifierBucket.modifierStack.modifierList
+  // save the list of modifiers (including Rule of 14)
+  let modifiers = GURPS.ModifierBucket.modifierStack.modifierList
 
- // get a list of all selected tokens
- let selected = canvas.tokens.controlled
- 
- // save the original actor
- const originalActor = GURPS.LastActor
+  // get a list of all selected tokens
+  let selected = canvas.tokens.controlled
 
- // for each token
- for (let token of selected) {
-  // select the current token
-  GURPS.SetLastActor(token.actor)
+  // save the original actor
+  const originalActor = GURPS.LastActor
 
-  // execute the Fright Check
-  await GURPS.executeOTF(`[/if ![Fright Check] [/st + stun]]`)
+  const failedTokens = []
 
-  // reset the modifiers 
-  for (let mod of modifiers) {
-   GURPS.ModifierBucket.addModifier(mod.modint, mod.desc)
+  // for each token
+  for (let token of selected) {
+    // select the current token
+    GURPS.SetLastActor(token.actor)
+
+    // execute the Fright Check
+    if (!(await GURPS.executeOTF(`[Fright Check]`))) failedTokens.push(token)
+
+    // reset the modifiers
+    for (let mod of modifiers) {
+      GURPS.ModifierBucket.addModifier(mod.modint, mod.desc)
+    }
   }
- }
 
- // clear the modifier bucket
- GURPS.ModifierBucket.clear()
- 
- //restore last actor
- GURPS.SetLastActor(originalActor)
+  console.log("failedTokens", failedTokens)
+  failedTokens.forEach(async it => await GURPS.executeOTF(`[/st + stun :${it.id}]`))
+
+  // clear the modifier bucket
+  GURPS.ModifierBucket.clear()
+
+  //restore last actor
+  GURPS.SetLastActor(originalActor)
 }
 
 check()
@@ -224,23 +231,30 @@ Contributor: Nick Coffin, PI (for Nose)
 Description: Just what the title says.
 
 ```js
-// Attack with Rapier
-GURPS.executeOTF('A:Rapier')
+const roll = async function () {
+  // Attack with Great Axe
+  await GURPS.executeOTF('A:Great*Axe')
 
-// if the attack roll was a Critical Success...
-if (GURPS.lastTargetedRoll.isCritSuccess) {
+  // if the attack roll was a Critical Success...
+  console.log('LastTargetedRoll', GURPS.lastTargetedRoll)
+  if (GURPS.lastTargetedRoll.isCritSuccess) {
+    // Find a roll table with name 'Critical Hit'
+    let tname = 'Critical Hit'
+    let tables = game.tables.contents.filter(t => t.name.match(tname))
 
-  // Find a roll table with name 'Critical Hit'
-  let tname = 'Critical Hit'
-  let tables = game.tables.contents.filter(t => t.name.match(tname))
+    console.log('tables', game.tables)
+    console.log('crit table', tables)
 
-  // if found, roll on the table and display to the chat
-  if (tables.length == 1) {
-    let table = tables[0]
-    let r = await table.roll()
-    table.draw(r)
+    // if found, roll on the table and display to the chat
+    if (tables.length == 1) {
+      let table = tables[0]
+      let r = await table.roll()
+      table.draw(r)
+    }
   }
 }
+
+roll()
 ```
 
 ## Create and Toggle an Active Effect
@@ -249,6 +263,8 @@ Type: Script
 Contributor: Nick Coffin, PI (for Nose)
 
 Description: Demonstrates creating a new Active Effect and applying it to selected tokens. This example only adds effect modifiers. Toggling turns the effect on if it is currently off, or turning it off if currently on.
+
+Notes: Needs to be updated for Foundry V12.
 
 ```js
 // get selected tokens
