@@ -646,3 +646,73 @@ await new Sequence()
 
     .play()
 ```
+
+## Quick Contest between a single Actor and any number of other actors.
+
+Type: Script
+
+Contributor: Nick Coffin, PI
+
+Requires one actor selected -- this is the attacker -- and any number of other tokens "targeted".
+
+The attacker rolls a Will check; then each other targeted token rolls a Will check and the results are interpreted as a Quick Contest. The margin of success of the attacker is modified by the range in yards between the attacker and a target.
+
+```js
+async function quickContest() {
+  // Find the last actor ... assume this is the originator of the effect.
+  const original = GURPS.LastActor
+
+  // Quit if no last actor.
+  if (!original) {
+    ui.notifications.warn('No actor selected!')
+    return
+  }
+
+  // Find the list of targeted tokens.
+  const targets = Array.from(game.user.targets)
+
+  // Quit if no targets.
+  if (targets.length === 0) {
+    ui.notifications.warn('No targets selected!')
+    return
+  }
+
+  // Get the selected token... this assumes that the controlled (selected) token is the
+  // token for the GURPS.LastActor.
+  const selected = canvas.tokens.controlled[0]
+
+  // Perform Will check on original actor and get the roll result and margin of success.
+  await GURPS.executeOTF(`[Will]`)
+  const margin = GURPS.lastTargetedRoll.margin
+
+  // For each target...
+  for (const target of targets) {
+    // Get the actor of the target.
+    const actor = target.actor
+
+    if (actor) {
+      // Get the distance between this token and the original.
+      const distance = Math.floor(canvas.grid.measureDistance(selected.center, target.center) + 0.5)
+
+      // Set effective target number to margin - distance.
+      const targetNumber = margin - distance
+
+      console.log(`Actor name: ${actor.name}, distance ${distance}`)
+
+      GURPS.LastActor = actor
+      await GURPS.executeOTF(`[Will]`)
+      const thisMargin = GURPS.lastTargetedRoll.margin
+
+      if (thisMargin >= margin) {
+        // Defender wins.
+      } else {
+        // Originator wins. Do something bad to the actor.
+        await GURPS.executeOTF(`/fp -2`)
+      }
+    }
+  }
+
+  // Reset Last Actor
+  GURPS.LastActor = original
+}
+```
