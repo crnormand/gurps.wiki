@@ -715,4 +715,6 @@ async function quickContest() {
   // Reset Last Actor
   GURPS.LastActor = original
 }
+
+quickContest()
 ```
