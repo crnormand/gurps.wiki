@@ -120,7 +120,10 @@ Description: It scales all the lights' dim and bright values by dividing them by
 ```js
 canvas.lighting.updateAll(light => ({"config.bright": light.data.config.bright / 3, "config.dim": light.data.config.dim / 3 }))
 ```
-
+Updated for V12:
+```js
+canvas.lighting.updateAll(light => ({"config.bright": light.document.config.bright / 3, "config.dim": light.document.config.dim / 3 }))
+```
 ## Quick Combat
 Type: Script
 
