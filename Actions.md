@@ -45,3 +45,21 @@ For example, with `Actions per Turn: 1`:
 ### How can I reset my current action count?
 * Everytime you change the actor's maneuver, system will reset the count.
 * A "reset" functionality will be implement on Combat Tracker.
+
+### Max Actions Check and Confirmation Roll Dialog
+You can change the settings for Max Actions here:
+
+![image](https://github.com/user-attachments/assets/8070b808-b63b-4dee-b785-dedfe046f8c1)
+
+The available options for this feature are:
+* `Allow`: Just allow rolls, no messages. This is the default value.
+* `Warn`: Allow the roll, but warn the user.
+* `Forbid`: Forbid the roll and warn the user.
+
+When Confirmation Roll dialog is enabled, and Max Actions is set to `Warn` you will see:
+
+### For "free" actions - a green badge:
+![image](https://github.com/user-attachments/assets/58eb397a-b5db-4ad7-8a92-89e40ee2282b)
+
+### For traits which consume action - a red badge:
+![image](https://github.com/user-attachments/assets/8e2745c4-08d6-4bb2-9544-8b997fbc299b)
