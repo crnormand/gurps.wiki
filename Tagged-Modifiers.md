@@ -17,7 +17,7 @@ Click on the Actor, you will see on the Effect Modifiers Popout:
 
 ![image](https://github.com/user-attachments/assets/4b2b40e1-d110-478e-9356-1ba6393b33cb)
 
-Click to roll `Camouflage`. On the Modifier Bucket you will see the modifier automaticated selected:
+Click to roll `Camouflage`. On the Modifier Bucket you will see the modifier automatically selected:
 
 ![image](https://github.com/user-attachments/assets/28bc4cc7-937f-445d-90ef-72e2f53becc5)
 
