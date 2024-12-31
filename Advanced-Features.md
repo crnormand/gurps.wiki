@@ -6,7 +6,7 @@ Type: Script
 
 Author: devakm
 
-Description: Determine whether effective skill is 12 or more and execute a Deceptive Attack if it is.
+Description: Determine whether effective skill is 12 or more and execute a Deceptive Attack if it is. This macro illustrates advanced usage of several GGA APIs such as GURPS.ModifierBucket, GURPS.findAttack, and GURPS.executeOTF.
 
 Note: Foundry v12+.
 
