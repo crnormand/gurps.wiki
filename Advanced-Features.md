@@ -1,9 +1,13 @@
 Use this page to document and share Advanced Features of GGA such as complex macros and API details.
 
 ## Deceptive Attack Macro
+
 Type: Script
+
 Author: devakm
+
 Description: Determine whether effective skill is 12 or more and execute a Deceptive Attack if it is.
+
 Note: Foundry v12+.
 
 ```js
