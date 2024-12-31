@@ -1,5 +1,3 @@
-Part of improvements suggested on #2013 and #1969
-
 The purpose of this improvement is to add a decision-making logic to the system so that it can automatically add modifiers before rolls.
 
 ## How do tags work?
