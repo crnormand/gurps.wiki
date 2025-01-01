@@ -6,9 +6,34 @@ Type: Script
 
 Author: devakm
 
-Description: Determine whether effective skill is 12 or more and execute a Deceptive Attack if it is. This macro illustrates advanced usage of several GGA APIs such as GURPS.ModifierBucket, GURPS.findAttack, and GURPS.executeOTF.
+Description: Execute a Deceptive Attack if effective skill is 12 or more; otherwise, execute a regular attack. This macro illustrates advanced usage of several GGA APIs such as GURPS.ModifierBucket, GURPS.findAttack, and GURPS.executeOTF.
 
 Note: Foundry v12+.
+
+Details: 
+GGA includes a very powerful feature called On-the-Fly formulas (OtFs), and Macros can be extremely effective when invoked using this. General OtF rules spelled out in the Guide and this wiki apply here as well. 
+
+Deceptive Attack is only allowed if effective skill is 12 or more and you may not reduce your final effective skill below 10. The first few lines of this script include configuration options such as whether to enable a higher minimum skill or not, and if enabled, what the higher minimum should be.
+
+For every -2 you accept to your own skill, your foe suffers a -1 penalty on his active defenses against this attack (B369-370). To help facilitate this, the script will auto-whisper the GM to apply the correct defensive penalty to the target based on how large of a Deceptive Attack penalty you chose to take. This will let you easily stack up a larger Deceptive Attack penalty in your Modifier Bucket first and be sure the GM has the correct penalty modifier available to apply before making a defense roll for your foe.
+
+The basic use for this macro is to add an automatic Deceptive Attack if you haven't already done so yourself. It does this by using the standard GGA modifier `[-2 to hit (Deceptive Attack)]`. It looks at your current Modifier Bucket and if it sees any modifiers including "Deceptive Attack", then it will use them. If it doesn't find any, and you have skill to spare, it will add the modifier `[-2 to hit (Deceptive Attack)]` and whisper the GM with the corresponding active defense penalty.
+
+Because it pays attention to what's already in your Modifier Bucket, you can use it to make even stronger Deceptive Attacks, as long as you don't go below minimum skill. This means you can now use the modifier bucket to stack up several `[-2 to hit (Deceptive Attack)]` before running the macro. Let's say you click `[-2 to hit (Deceptive Attack)]` in the modifier bucket three times, giving a total `[-6 to hit (Deceptive Attack)]`, then it will whisper GM to add `[-3 to defense (Deceptive Attack)]` when rolling a defense for your foe.
+
+The script also supports Deceptive Attack with any melee attack mode, depending on how you reference it in chat or in an OtF using the /:Macro format. This lets you easily create several simple OtF commands to invoke different attacks modes and place these in the GCS attack mode Notes field so they show up in your character sheet Melee Attacks section and in Token Action HUD Classic. For example:
+
+["Shortsword Slash Deceptive Attack"/:DeceptiveAttack attack=Fine*Short*Swung]
+or
+["Shortsword Slash Deceptive Attack"/:DeceptiveAttack attack="Fine Shortsword (Swung)"] 
+
+The * wildcard format can be used to skip spaces and other strings in the attack/mode. The quoted string version requires GGA 17.17. A future version this script will add support for Tagged Modifiers to make it work even smoother once GGA 17.17 is released.
+
+Note that the wildcard format has to include the start and end of the name/mode, and this name/mode combo must be unique, i.e. doesn't match any other name/mode.
+
+Alternately, you can rename the Macro to be less generic, like ShortswordDeceptiveAttack then alter the AttackName line at the start of the script to specify an attack name with spaces or wildcards. If you do this, you'll need to duplicate and rename the macro for each attack/mode you want to support, which makes it a lot more annoying to maintain, but simplifies the invocation OtF since you no longer need to pass the attack name/mode as an argument. The OtF command would then look something like: `["Shortsword Thrust Deceptive Attack"/:ShortswordDeceptiveAttack]`
+ 
+The last option is to invoke it using standard Foundry chat macro reference `/m` format, like:  `["Deceptive Attack"/m DeceptiveAttack attack=Shortsword (Thrust)]`. The `/m` macro method handles spaces in the arg=value without any quotes or wildcards.
 
 ```js
 /* Usage: /:DeceptiveAttack attack=<AttackName>
