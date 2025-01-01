@@ -19,13 +19,14 @@ For every -2 you accept to your own skill, your foe suffers a -1 penalty on his 
 
 The basic use for this macro is to add an automatic Deceptive Attack if you haven't already done so yourself. It does this by using the standard GGA modifier `[-2 to hit (Deceptive Attack)]`. It looks at your current Modifier Bucket and if it sees any modifiers including "Deceptive Attack", then it will use them. If it doesn't find any, and you have skill to spare, it will add the modifier `[-2 to hit (Deceptive Attack)]` and whisper the GM with the corresponding active defense penalty.
 
-Because it pays attention to what's already in your Modifier Bucket, you can use it to make even stronger Deceptive Attacks, as long as you don't go below minimum skill. This means you can now use the modifier bucket to stack up several `[-2 to hit (Deceptive Attack)]` before running the macro. Let's say you click `[-2 to hit (Deceptive Attack)]` in the modifier bucket three times, giving a total `[-6 to hit (Deceptive Attack)]`, then it will whisper GM to add `[-3 to defense (Deceptive Attack)]` when rolling a defense for your foe.
+Because it pays attention to what's already in your Modifier Bucket, you can use it to make even stronger Deceptive Attacks, as long as you don't go below minimum skill. This means you can now use the modifier bucket to stack up several `[-2 to hit (Deceptive Attack)]` before running the macro. 
+
+Let's say you click `[-2 to hit (Deceptive Attack)]` in the modifier bucket three times, giving a total `[-6 to hit (Deceptive Attack)]`, then it will whisper GM to add `[-3 to defense (Deceptive Attack)]` when rolling a defense for your foe.
 
 The script also supports Deceptive Attack with any melee attack mode, depending on how you reference it in chat or in an OtF using the /:Macro format. This lets you easily create several simple OtF commands to invoke different attacks modes and place these in the GCS attack mode Notes field so they show up in your character sheet Melee Attacks section and in Token Action HUD Classic. For example:
 
-["Shortsword Slash Deceptive Attack"/:DeceptiveAttack attack=Fine*Short*Swung]
-or
-["Shortsword Slash Deceptive Attack"/:DeceptiveAttack attack="Fine Shortsword (Swung)"] 
+- `["Shortsword Slash Deceptive Attack"/:DeceptiveAttack attack=Fine*Short*Swung]`
+- `["Shortsword Slash Deceptive Attack"/:DeceptiveAttack attack="Fine Shortsword (Swung)"]` 
 
 The * wildcard format can be used to skip spaces and other strings in the attack/mode. The quoted string version requires GGA 17.17. A future version this script will add support for Tagged Modifiers to make it work even smoother once GGA 17.17 is released.
 
@@ -33,7 +34,11 @@ Note that the wildcard format has to include the start and end of the name/mode,
 
 Alternately, you can rename the Macro to be less generic, like ShortswordDeceptiveAttack then alter the AttackName line at the start of the script to specify an attack name with spaces or wildcards. If you do this, you'll need to duplicate and rename the macro for each attack/mode you want to support, which makes it a lot more annoying to maintain, but simplifies the invocation OtF since you no longer need to pass the attack name/mode as an argument. The OtF command would then look something like: `["Shortsword Thrust Deceptive Attack"/:ShortswordDeceptiveAttack]`
  
-The last option is to invoke it using standard Foundry chat macro reference `/m` format, like:  `["Deceptive Attack"/m DeceptiveAttack attack=Shortsword (Thrust)]`. The `/m` macro method handles spaces in the arg=value without any quotes or wildcards.
+The last option is to invoke it using standard Foundry chat macro reference `/m` format, like:  
+
+- `["Deceptive Attack"/m DeceptiveAttack attack=Shortsword (Thrust)]`
+
+The `/m` macro method handles spaces in the arg=value without any quotes or wildcards.
 
 ```js
 /* Usage: /:DeceptiveAttack attack=<AttackName>
