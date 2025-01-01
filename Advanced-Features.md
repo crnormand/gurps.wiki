@@ -40,6 +40,7 @@ The last option is to invoke it using standard Foundry chat macro reference `/m`
 
 The `/m` macro method handles spaces in the arg=value without any quotes or wildcards.
 
+The following code is heavily commented, so it may be worth reading if you're hoping to learn more about how to script with GGA. It also includes a lot of console.log statements so you can track what it's doing by hitting F12 in your browser to examine the console after you run it.
 ```js
 /* Usage: /:DeceptiveAttack attack=<AttackName>
 For example: ["Rapier Attack"/:DeceptiveAttack attack=Rapier*Thrust]
