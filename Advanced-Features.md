@@ -23,7 +23,7 @@ Because it pays attention to what's already in your Modifier Bucket, you can use
 
 Let's say you click `[-2 to hit (Deceptive Attack)]` in the modifier bucket three times, giving a total `[-6 to hit (Deceptive Attack)]`, then it will whisper GM to add `[-3 to defense (Deceptive Attack)]` when rolling a defense for your foe.
 
-The script also supports Deceptive Attack with any melee attack mode, depending on how you reference it in chat or in an OtF using the /:Macro format. This lets you easily create several simple OtF commands to invoke different attacks modes and place these in the GCS attack mode Notes field so they show up in your character sheet Melee Attacks section and in Token Action HUD Classic. For example:
+The script also supports Deceptive Attack with any melee attack mode, depending on how you reference it in chat or in an OtF using the /:Macro format. This lets you easily create several simple OtF commands to invoke different attack modes and place these in the GCS attack mode Notes field so they show up in your character sheet Melee Attacks section and in Token Action HUD Classic. For example:
 
 - `["Shortsword Slash Deceptive Attack"/:DeceptiveAttack attack=Fine*Short*Swung]`
 - `["Shortsword Slash Deceptive Attack"/:DeceptiveAttack attack="Fine Shortsword (Swung)"]` 
