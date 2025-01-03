@@ -721,3 +721,32 @@ async function quickContest() {
 
 quickContest()
 ```
+
+# Open/Close Helmet Visor
+
+Type: Script
+
+Contributor: devakm
+
+Notes: Foundry V12+ 
+
+If you use the GURPS Arc of Vision rules (B74), you can roughly approximate this in Foundry as sight angle 240. This prevents that token from seeing anything in the blue hexes here:
+
+![image](https://github.com/user-attachments/assets/b44d5aeb-792c-4faa-9711-88c987706565)
+
+Those who wear helmets with full-face protection such as a Greathelm, however, suffer the **No Peripheral Vision** disadvantage (B151), which means they also can't see the melee side red hexes (Example A). This is roughly sight angle 120 in Foundry.
+
+If the helm has a visor, or you take it off and need to put it back on again for battle, then changing the angle setting on those tokens becomes very tedious. This script toggles between the two modes: 240 and 120.
+
+```js
+let tokenId = _token.id;
+let token = canvas.tokens.get(tokenId); // Get the token object
+let tokenDoc = await token.document; // wake up lazy document
+if (token.document.sight.angle === 120) {
+    console.log(`Visor is closed; opening it; face unprotected`);
+    await tokenDoc.update({"sight.angle": 240});
+} else {
+    console.log(`Visor is open; closing it; face protected`);
+    await tokenDoc.update({"sight.angle": 120});
+}
+```
