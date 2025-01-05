@@ -6,6 +6,7 @@
    2. [Installation](https://github.com/crnormand/gurps/wiki/Getting-Started#installing-game-aid-manually)
 3. [Cool Macros](Cool-Macros)
    * [Clear All Active Effects](Cool-Macros#clear-all-active-effects)
+   * [Last Targeted Roll demo and margin of success](Cool-Macros#last-targeted-roll-demo-and-margin-of-success)
 4. [Advanced Features](Advanced-Features)
    1. [Resource Trackers](https://github.com/crnormand/gurps/wiki/Resource-Trackers)
    2. [Tagged Modifiers](Tagged-Modifiers)
