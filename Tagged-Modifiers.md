@@ -91,7 +91,7 @@ Some examples:
 ### Under the hood: the modifier source
 If you debug the modifiers you will see something like this `+1 to hit #hit @custom`. The `@xxxx` is a reserved tag on the system to indicate the modifier origin. Some examples are `@man:aoa_double` (the modifier origin is from the AoA Double maneuver), `@combatmod` (the modifier origin is from combat), @custom (the modifier is user created), and many others.
 
-Please do not change the `@tags` using macros ou Active Effects, they are intended for internal use only. We will do not support bugs or macros which change these reserved tags.
+Please do not change the `@tags` using macros ou Active Effects, they are intended for internal use only. We will do not support bugs or macros which change these internal tags.
 
 ## The `Effect Modifiers` popup
 Use this window to create custom modifiers and to see the list of Actor modifiers. **Only the modifiers listed here** will be searched for the roll and be added automatically if they have the correct tags.
