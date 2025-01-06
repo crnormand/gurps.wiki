@@ -323,7 +323,7 @@ You can run this script on one or more selected tokens, or trigger it automatica
 
 ![image](https://github.com/user-attachments/assets/f6b53641-8eeb-4c54-a1b6-6c35dbdfab72)
 
-The script applies an Active Effect with two effects: one with tag #attack so it applies -2 to attack rolls and one with tag #defense so it applies a penalty of -1 to defense rolls. Feel free to adjust these numbers for even worse footing scenarios.
+The script applies an Active Effect with two effects: one with tag #hit so it applies -2 to attack rolls and one with tag #defense so it applies a penalty of -1 to defense rolls. Feel free to adjust these numbers for even worse footing scenarios.
 
 ```js
 /* Usage: /:StatusBadFooting 
@@ -345,9 +345,9 @@ if (tokens && tokens.length > 0) {
         label: `${effectName}`,
         changes: [
             {
-            key: 'system.conditions.self.modifiers',
-            value: `${effectPenalty} ${effectDescription} #attack`,
-            mode: CONST.ACTIVE_EFFECT_MODES.ADD,
+                key: 'system.conditions.self.modifiers',
+                value: `${effectPenalty} ${effectDescription} #hit`,
+                mode: CONST.ACTIVE_EFFECT_MODES.ADD,
             },
             {
                 key: 'system.conditions.self.modifiers',
