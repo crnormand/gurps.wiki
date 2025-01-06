@@ -309,6 +309,72 @@ if (tokens && tokens.length > 0) {
 }
 ```
 
+## Bad Footing Active Effect
+Type: Script
+
+Contributor: devakm
+Notes: Foundry V12+ and GGA 17.17+
+Description:
+You can run this script on one or more selected tokens, or trigger it automatically using Monk's Active Tile Triggers when a player enters difficult terrain. A typical MATT config might look like this, where StatusBadFooting is the name of the macro:
+
+![image](https://github.com/user-attachments/assets/f6b53641-8eeb-4c54-a1b6-6c35dbdfab72)
+
+The script applies an Active Effect with two effects: one with tag #attack so it applies -2 to attack rolls and one with tag #defense so it applies a penalty of -1 to defense rolls. Feel free to adjust these numbers for even worse footing scenarios.
+
+```js
+/* Usage: /:StatusBadFooting 
+*/
+// setup: 
+let effectName ='BadFooting'; //   effect name, i.e. [M:BadFooting]
+let effectDescription = 'Bad Footing'; // Text description of the effect
+let effectPenalty = -2;
+let secondaryEffectPenalty = -1;
+
+let tokens = canvas.tokens.controlled
+
+// If any tokens are selected ...
+if (tokens && tokens.length > 0) {
+    // create a new effect
+    let effect = {
+        icon: `systems/gurps/icons/statuses/BAD${effectPenalty}.webp`,
+        id: 'badfooting',
+        label: `${effectName}`,
+        changes: [
+            {
+            key: 'system.conditions.self.modifiers',
+            value: `${effectPenalty} ${effectDescription} #attack`,
+            mode: CONST.ACTIVE_EFFECT_MODES.ADD,
+            },
+            {
+                key: 'system.conditions.self.modifiers',
+                value: `${secondaryEffectPenalty} ${effectDescription} #defense`,
+                mode: CONST.ACTIVE_EFFECT_MODES.ADD,
+            },
+        ],
+        duration: {
+            // If a non-zero duration, show the icon on the token.
+            rounds: Number.MAX_VALUE
+        },
+    }
+
+    // toggle the effect for all selected tokens
+    for (let t of tokens) {
+        const existing = t.actor.effects.contents.filter(e => e.name === effect.label)
+
+        if (existing && existing.length) {
+        console.log("★ delete effects")
+        existing.forEach(async e => t.actor.deleteEmbeddedDocuments('ActiveEffect', [e.id]))
+        } else { 
+        console.log("✪ create effects")
+        t.actor.createEmbeddedDocuments('ActiveEffect', [effect])
+        }
+    }
+
+} else {
+    console.log("No tokens selected");
+    ui.notifications.warn("No tokens selected");
+}
+```
 
 ## Spell Damage
 Type: Script
