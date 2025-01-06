@@ -313,7 +313,7 @@ if (tokens && tokens.length > 0) {
 
 Type: Script
 
-Contributor: devakm
+Contributor: devakm (based heavily on Nick's example above)
 
 Notes: Foundry V12+ and GGA 17.17+
 
