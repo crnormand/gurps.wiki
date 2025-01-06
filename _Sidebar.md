@@ -16,6 +16,7 @@
    * [Toggle Reeling or Exhausted](Cool-Macros#toggle-reeling-or-exhausted)
    * [Roll Attack and Critical Hit](Cool-Macros#roll-an-attack-and-automatically-roll-on-critical-hit-table)
    * [Create and Toggle Active Effect](Cool-Macros#create-and-toggle-an-active-effect)
+   * [Bad Footing Active Effect](Cool-Macros#bad-footing-active-effect)
    * [Spell Damage](Cool-Macros#spell-damage)
    * [Major Healing](Cool-Macros#major-healing)
    * [Spell Handler](Cool-Macros#spell-handler-template)
