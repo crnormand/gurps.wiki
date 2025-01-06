@@ -310,11 +310,15 @@ if (tokens && tokens.length > 0) {
 ```
 
 ## Bad Footing Active Effect
+
 Type: Script
 
 Contributor: devakm
+
 Notes: Foundry V12+ and GGA 17.17+
+
 Description:
+
 You can run this script on one or more selected tokens, or trigger it automatically using Monk's Active Tile Triggers when a player enters difficult terrain. A typical MATT config might look like this, where StatusBadFooting is the name of the macro:
 
 ![image](https://github.com/user-attachments/assets/f6b53641-8eeb-4c54-a1b6-6c35dbdfab72)
