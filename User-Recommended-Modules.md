@@ -129,7 +129,7 @@ Tidy   UI - Game Settings | https://foundryvtt.com/packages/tidy-ui_game-setting
 Token Action HUD Classic | https://foundryvtt.com/packages/token-action-hud/ |  
 Token   Aura Ring | https://foundryvtt.com/packages/token-aura-ring |  
 Token Magic FX | https://foundryvtt.com/packages/tokenmagic/ |  
-Token   Tooltip Alt | https://github.com/zardoru/token-tooltip-alt/releases/tag/3.3.3 | You need to manually install this via   Manifest URL from the link provided and then follow the instructions on page   62 at   <a href="https://docs.google.com/document/d/1NMBPt9KhA9aGG1_kZxyk8ncuOKhz9Z6o7vPS8JcjdWc/edit)">GGA Guide</a>.  The download link for the ZIP file with the   settings is mentioned on page 64 and the direct link is at   <a href="https://drive.google.com/file/d/1vbDb9WtYQiZI78Pwa_TlEvYpJnR_S67B/view?usp=sharing)">GGA Guide</a>   but please read the Guide first.
+Token   Tooltip Alt | https://github.com/zardoru/token-tooltip-alt/releases/tag/3.3.3 | You need to manually install this via   Manifest URL from the link provided and then follow the instructions on page   62 at   <a href="https://docs.google.com/document/d/1NMBPt9KhA9aGG1_kZxyk8ncuOKhz9Z6o7vPS8JcjdWc/edit">GGA Guide</a>.  The download link for the ZIP file with the   settings is mentioned on page 64 and the direct link is at   <a href="https://drive.google.com/file/d/1vbDb9WtYQiZI78Pwa_TlEvYpJnR_S67B/view?usp=sharing)">ZIP File Download</a>   but please read the Guide first.
 Tokenizer | https://foundryvtt.com/packages/vtta-tokenizer/ |  
 Tools   for gridless GURPS | https://foundryvtt.com/packages/gurps-gridless |  
 Turn Alert | https://foundryvtt.com/packages/turnAlert/ |  
