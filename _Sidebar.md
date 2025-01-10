@@ -29,3 +29,4 @@
    2. [Resource Trackers](https://github.com/crnormand/gurps/wiki/Resource-Trackers)
    3. [Tagged Modifiers](Tagged-Modifiers)
 5. [Useful OTFs](https://github.com/crnormand/gurps/wiki/Useful-OTFs)
+6. [User Recommended Modules](https://github.com/crnormand/gurps/wiki/User-Recommended-Modules)
