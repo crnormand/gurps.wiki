@@ -112,5 +112,5 @@ Modifiers with a "**custom**" origin are those created by the user.
 * To delete a saved modifier, on right-click, system will open the Item or the Sheet (for actor components)
 * To delete all modifiers, use the delete button. Note that if you click the `refresh` button, all modifiers saved on the player's sheet will be added again.
 
-
+Note: Modifiers added by Active Effects cannot be deleted via the Effect Modifiers popup. The Active Effect must be disabled or deleted from the character. You can always remove any modifier regardless of where it came from via the Modifier Bucket window.
 
