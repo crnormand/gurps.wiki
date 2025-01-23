@@ -20,7 +20,7 @@
    * [Bad Footing Active Effect](Cool-Macros#bad-footing-active-effect)
    * [Spell Damage](Cool-Macros#spell-damage)
    * [Major Healing](Cool-Macros#major-healing)
-   * [Spell Handler](Cool-Macros#spell-handler-template)
+   * [Missile Spell Handler Template](Cool-Macros#spell-handler-template)
    * [Melee Spell Strike Handler Template](Cool-Macros#melee-spell-strike-handler-template)
    * [Alternate Form](Cool-Macros#alternate-form)
    * [Multiple Quick Contests](Cool-Macros#quick-contest-between-a-single-actor-and-any-number-of-other-actors)
