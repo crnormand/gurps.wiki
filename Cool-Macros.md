@@ -594,7 +594,7 @@ new Dialog({
 }).render(true)
 ```
 
-## Spell Handler Template
+## Missile Spell Handler Template
 
 Type: Script
 
