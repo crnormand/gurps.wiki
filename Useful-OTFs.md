@@ -26,6 +26,10 @@ A GM might want to roll a check of some kind on all of the player characters.
 
 >Roll vs Acrobatics, if successful, roll Dodge +2, otherwise roll Dodge -2.
 
+## Acrobatic Stand
+`["Acrobatic Stand!" /if [Sk:Acrobatics -6] s:{Your stunt works! You Change Posture to stand in a single turn. \\\\/status off prone} f:{Your stunt fails. You Change Posture to sitting. \\\\/status off prone \\\\/status on sit} cs:{Your stunt works so well that it only counts as a Step. You can attack this turn! \\\\/status off prone} cf:{Your stunt goes horribly wrong. You fall face-down! \\\\/status on prone} ]`
+>Roll Acrobatics at -6 to change posture from prone to standing in a single turn, per **Acrobatic Stand** (MA98).
+
 ## Roll for Stun
 `["Check for Stun"!/if ! [?AD:High Pain Threshold] {/if [?AD:Low Pain Threshold] [HT-4] /else [HT]}]`
 
