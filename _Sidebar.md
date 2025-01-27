@@ -32,6 +32,7 @@
 5. [Useful OTFs](https://github.com/crnormand/gurps/wiki/Useful-OTFs)
    * [Rolling Skills](https://github.com/crnormand/gurps/wiki/Useful-OTFs#rolling-for-everyones-skills)
    * [Acrobatic Dodge](https://github.com/crnormand/gurps/wiki/Useful-OTFs#acrobatic-dodge)
+   * [Acrobatic Stand](https://github.com/crnormand/gurps/wiki/Useful-OTFs#acrobatic-stand)
    * [Roll for Stun](https://github.com/crnormand/gurps/wiki/Useful-OTFs#roll-for-stun)
    * [Drink a Healing Potion](https://github.com/crnormand/gurps/wiki/Useful-OTFs#drink-a-healing-potion-1d)
    * [Attack with a weapon and roll damage](https://github.com/crnormand/gurps/wiki/Useful-OTFs#attack-with-a-weapon-and-roll-damage-all-at-once)
