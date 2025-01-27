@@ -69,3 +69,12 @@ Alternate hardcore version also makes the player lose 1FP if the Ranged attack p
 With animation added:
 
 `["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {!/anim ChainLightning_01_Regular_Blue_30ft_Primary_1600x400.webm \\/:SpellDamage Lightning 1 0 burn 0} {[/fp -1]}}]`
+
+## Light control examples
+
+The chat command `/li 3 1` creates the equivalent of candle light on the selected token. With an OtF, you can easily make this depend on whether the character has some quantity of the required item in Equipment.
+- `["Use Candle"/if [/qty -1 Candle, Tallow] [/li 3 1 360 #21170d flame]]`
+- `["Use Torch"/if [/qty -1 Torch] [/li 6 2 360 #21170d flame]]`
+- `["Use Lantern"/if [/qty -1 Oil, Lantern, 1 Pint] [/li 6 2 360 #21170d flame]]`
+- `["Use Bull's Eye Lantern"/if [/qty -1 Oil, Lantern, 1 Pint] [/li 3 10 15 #21170d flame]]`
+- `["Lights Off"/li off]`
