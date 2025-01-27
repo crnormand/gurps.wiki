@@ -53,8 +53,6 @@ A GM might want to roll a check of some kind on all of the player characters.
 
 `["Hammer Thrown"/if [R:"Warhammer (Thrown)"] {/r [D:"Warhammer" (Thrown)]}]`
 
-`["Mighty Hammer Thrown"/if [R:"Warhammer (Thrown)"] {/r [+2 damage bonus *Cost 1FP] \\/r [D:"Warhammer" (Thrown)]}]`
-
 Includes examples for doing the same with Mighty Blow.
 
 ## Attack with a spell, roll to hit target, and roll damage all at once
