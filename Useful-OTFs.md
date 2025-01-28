@@ -56,21 +56,20 @@ A GM might want to roll a check of some kind on all of the player characters.
 `["Mighty Hammer Smash"/if [A:"Warhammer (Swung)"] {/r [+2 damage bonus *Cost 1FP] \\/r [D:"Warhammer" (Swung)]}]`
 
 `["Hammer Thrown"/if [R:"Warhammer (Thrown)"] {/r [D:"Warhammer" (Thrown)]}]`
-
-Includes examples for doing the same with Mighty Blow.
+>Includes examples for doing the same with Mighty Blow.
 
 ## Attack with a spell, roll to hit target, and roll damage all at once
 Uses /:spellDamage macro from Cool Macros page to prompt for energy source used.
 
-`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {[/:SpellDamage Lightning 1 -1 burn 0]} }]`
+`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {[/:SpellDamage title=Lightning dice=1 adds=-1 type=burn adjust=0]} }]`
 
 Alternate hardcore version also makes the player lose 1FP if the Ranged attack part fails:
 
-`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {[/:SpellDamage Lightning 1 -1 burn 0]} {/fp -1}}]`
+`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {[/:SpellDamage title=Lightning dice=1 adds=-1 type=burn adjust=0]} {/fp -1}}]`
 
 With animation added:
 
-`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {!/anim ChainLightning_01_Regular_Blue_30ft_Primary_1600x400.webm \\/:SpellDamage Lightning 1 0 burn 0} {[/fp -1]}}]`
+`["Lightning"/if [Sp:Lightning] {/if [R:Lightning] {!/anim ChainLightning_01_Regular_Blue_30ft_Primary_1600x400 \\/:SpellDamage title=Lightning dice=1 adds=0 type=burn adjust=0} {[/fp -1]}}]`
 
 ## Light control examples
 
@@ -80,3 +79,15 @@ The chat command `/li 3 1` creates the equivalent of candle light on the selecte
 - `["Use Lantern"/if [/qty -1 Oil, Lantern, 1 Pint] [/li 6 2 360 #21170d flame]]`
 - `["Use Bull's Eye Lantern"/if [/qty -1 Oil, Lantern, 1 Pint] [/li 3 10 15 #21170d flame]]`
 - `["Lights Off"/li off]`
+
+## Skill Defaults for Rogue
+
+Check the best skill you have for a given action, including examples where you need to roll DX-based instead of IQ-based, etc.
+- `["Active Search: Detect Traps (Blind Roll)" !Sk:IQ -5 | !Sk:Lockpicking -3 (Based:Per) | !Sk:Traps (Based:Per)] * ["Passive Search: Detect Traps (Blind Roll)" !Sk:IQ -10 | !Sk:Lockpicking -8 (Based:Per) | !Sk:Traps -5 (Based:Per) ]`
+- `["Disarm Traps" Sk:DX -5 | Sk:Lockpicking -3 | Sk:Traps (Based:DX) ]`
+- `["Find Secret Doors (Blind Roll)" !Sk:Vision -5 | !Sk:Observation | !Sk:Traps (Based:Per) ]`
+- `["Search Area (Blind Roll)" !Sk:Vision -5 | !Sk:Observation | !Sk:Traps (Based:Per) ]`
+- `["Search Person (Blind Roll)" !Sk:Per-5 | !Sk:"Search"]`
+- `["Traps: Pick Trapped Lock" DX -5 | Sk:Traps (Based:DX) ]`
+- `["Lockpicking: Pick Trapped Lock" DX -5 | Sk:Lockpicking ]`
+- `["Pick Trapped Lock with mechanism inside" DX-10 | Sk:Traps -5 (Based:DX)]`
