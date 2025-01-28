@@ -38,4 +38,5 @@
    * [Attack with a weapon and roll damage](https://github.com/crnormand/gurps/wiki/Useful-OTFs#attack-with-a-weapon-and-roll-damage-all-at-once)
    * [Cast spell, roll to hit, and roll damage](https://github.com/crnormand/gurps/wiki/Useful-OTFs#attack-with-a-spell-roll-to-hit-target-and-roll-damage-all-at-once)
    * [Light with equipment](https://github.com/crnormand/gurps/wiki/Useful-OTFs#light-control-examples)
+   * [Skill Defaults for Rogue](https://github.com/crnormand/gurps/wiki/Useful-OTFs#skill-defaults-for-rogue)
 6. [User Recommended Modules](https://github.com/crnormand/gurps/wiki/User-Recommended-Modules)
