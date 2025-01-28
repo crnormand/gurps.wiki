@@ -83,7 +83,8 @@ The chat command `/li 3 1` creates the equivalent of candle light on the selecte
 ## Skill Defaults for Rogue
 
 Check the best skill you have for a given action, including examples where you need to roll DX-based instead of IQ-based, etc.
-- `["Active Search: Detect Traps (Blind Roll)" !Sk:IQ -5 | !Sk:Lockpicking -3 (Based:Per) | !Sk:Traps (Based:Per)] * ["Passive Search: Detect Traps (Blind Roll)" !Sk:IQ -10 | !Sk:Lockpicking -8 (Based:Per) | !Sk:Traps -5 (Based:Per) ]`
+- `["Active Search: Detect Traps (Blind Roll)" !Sk:IQ -5 | !Sk:Lockpicking -3 (Based:Per) | !Sk:Traps (Based:Per)]`
+- `["Passive Search: Detect Traps (Blind Roll)" !Sk:IQ -10 | !Sk:Lockpicking -8 (Based:Per) | !Sk:Traps -5 (Based:Per) ]`
 - `["Disarm Traps" Sk:DX -5 | Sk:Lockpicking -3 | Sk:Traps (Based:DX) ]`
 - `["Find Secret Doors (Blind Roll)" !Sk:Vision -5 | !Sk:Observation | !Sk:Traps (Based:Per) ]`
 - `["Search Area (Blind Roll)" !Sk:Vision -5 | !Sk:Observation | !Sk:Traps (Based:Per) ]`
