@@ -8,7 +8,9 @@ To use, just click the button to open the menu with the quick rolls selected for
 * **Defenses**: the selected defenses for the Actor. On default configuration, only Dodge is selected.
 * **Attributes**: The main attributes checks for the Actor, including Perception and Will rolls.
  
-These options can be configured in Settings: ![image](https://github.com/user-attachments/assets/dd2e0e47-c544-4b7a-acde-c33402dbb4e5)
+These options can be configured in Settings: 
+
+![image](https://github.com/user-attachments/assets/dd2e0e47-c544-4b7a-acde-c33402dbb4e5)
 
 ![image](https://github.com/user-attachments/assets/311731d3-e449-421d-98d2-6c31efa57c1f)
 
