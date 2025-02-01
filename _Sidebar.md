@@ -5,6 +5,7 @@
    1. [Tutorial Videos](https://github.com/crnormand/gurps/wiki/Getting-Started#tutorial-videos)
    2. [Installation](https://github.com/crnormand/gurps/wiki/Getting-Started#installing-game-aid-manually)
 3. [Modifiers and the Modifier Bucket](https://github.com/crnormand/gurps/wiki/Modifiers-and-the-Modifier-Bucket)
+4. [Combat Tracker](Combat-Tracker)
 3. [Cool Macros](Cool-Macros)
    * [Clear All Active Effects](Cool-Macros#clear-all-active-effects)
    * [Last Targeted Roll demo and margin of success](Cool-Macros#last-targeted-roll-demo-and-margin-of-success)
