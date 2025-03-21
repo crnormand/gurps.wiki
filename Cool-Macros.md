@@ -856,3 +856,23 @@ if (token.document.sight.angle === 120) {
     await tokenDoc.update({"sight.angle": 120});
 }
 ```
+
+# Invisibilty
+
+Type: Script
+
+Contributor: TheFabulousIronChef (InexplicableVic on Discord)
+
+Notes: Foundry V12+ 
+
+This script macro toggles invisibility on and off, but the player controlling the token can still see himself or herself. Great fun when your teammates are swinging swords not knowing where you are! 
+
+```
+const effect = token.actor.effects.find(e => e.getFlag("core", "statusId") === "invisible");
+if (effect) return effect.delete();
+await token.actor.createEmbeddedDocuments("ActiveEffect", [{
+  icon: "icons/svg/invisible.svg",
+  label: "Invisible",
+  "flags.core.statusId": "invisible"
+}]);
+```
