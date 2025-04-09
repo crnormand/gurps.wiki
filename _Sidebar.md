@@ -35,6 +35,7 @@
    * [Max Actions Check](https://github.com/crnormand/gurps/wiki/Actions)
    * [Resource Trackers](https://github.com/crnormand/gurps/wiki/Resource-Trackers)
    * [Tagged Modifiers](Tagged-Modifiers)
+      * [Active Effects](and-about-active-effects)
 8. [Useful OTFs](https://github.com/crnormand/gurps/wiki/Useful-OTFs)
    * [Rolling Skills](https://github.com/crnormand/gurps/wiki/Useful-OTFs#rolling-for-everyones-skills)
    * [Acrobatic Dodge](https://github.com/crnormand/gurps/wiki/Useful-OTFs#acrobatic-dodge)
