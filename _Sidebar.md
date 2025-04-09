@@ -37,6 +37,7 @@
    * [Tagged Modifiers](Tagged-Modifiers)
       * [Custom Modifiers](https://github.com/crnormand/gurps/wiki/Tagged-Modifiers#can-i-create-custom-modifiers)
       * [Active Effects](https://github.com/crnormand/gurps/wiki/Tagged-Modifiers#and-about-active-effects)
+      * [Reserved Tags](https://github.com/crnormand/gurps/wiki/Tagged-Modifiers#reserved-tags)
 8. [Useful OTFs](https://github.com/crnormand/gurps/wiki/Useful-OTFs)
    * [Rolling Skills](https://github.com/crnormand/gurps/wiki/Useful-OTFs#rolling-for-everyones-skills)
    * [Acrobatic Dodge](https://github.com/crnormand/gurps/wiki/Useful-OTFs#acrobatic-dodge)
