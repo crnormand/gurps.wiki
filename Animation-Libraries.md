@@ -1,0 +1,40 @@
+GGA includes a powerful chat command called `/anim` that relies on a few text files to easily find animations you can use. After any updates that add new animations, you may need to update these files. Fortunately, a couple of Linux shell scripts can help you here.
+
+These scripts live in `/systems/gurps/utils` and they can be used if you are hosting Foundry on Linux (and maybe even on Windows if you have WSL installed). If you're not sure which animations need to be added back into the lists, the update the utils can rebuild the lists. 
+
+To get them updated on Ubuntu, you'll first need to install a tool called ffprobe:
+
+```sh
+sudo apt-get install ffprobe
+which ffprobe
+```
+This installs and then shows the path to invoke ffprobe (will probably be `/usr/bin/ffprobe`). 
+
+Next, update `findwebm.sh` to use the installed path for ffprobe. From the home dir where you installed Foundry, go to the gurps/utils folder:
+
+```sh
+cd ./foundryuserdata/Data/systems/gurps/utils
+vim findwebm.sh
+```
+(or use your favorite editor)
+
+Edit line 7 which starts `/c/Utils/ffmpeg/bin/ffprobe` to use your ffprobe install path instead, make both of the scripts executable, then run `./rebuild_mod_list.sh`, like so:
+
+```sh
+chmod u+x ./rebuild_mod_list.sh
+chmod u+x ./findwebm.sh
+./rebuild_mod_list.sh
+```
+
+Let this run until it finishes (takes a while). It will recreate the following files if you have those mods installed:
+
+`JB2A_DnD5e.txt
+jb2a_patreon.txt
+animated-spell-effects.txt 
+animated-spell-effects-cartoon.txt
+jaamod.txt
+`
+
+After this, start or restart Foundry and you should be good to go.
+
+Note: this won't work if you're using Forge or don't have access to the Foundry install files.
