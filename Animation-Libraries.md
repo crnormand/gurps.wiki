@@ -1,6 +1,6 @@
 GGA includes a powerful chat command called `/anim` that relies on a few text files to easily find animations you can use. After any updates that add new animations, you may need to update these files. Fortunately, a couple of Linux shell scripts can help you here.
 
-These scripts live in `/systems/gurps/utils` and they can be used if you are hosting Foundry on Linux (and maybe even on Windows if you have WSL installed). If you're not sure which animations need to be added back into the lists, the update the utils can rebuild the lists. 
+These scripts live in `/systems/gurps/utils` and they can be used if you are hosting Foundry on Linux (and maybe even on Windows if you have WSL installed). If you're not sure which animations need to be added back into the lists, with a few steps the utils can rebuild the lists. 
 
 To get them updated on Ubuntu, you'll first need to install a tool called ffprobe:
 
