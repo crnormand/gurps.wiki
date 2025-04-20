@@ -1,5 +1,7 @@
 GGA includes a powerful chat command called `/anim` that relies on a few text files to easily find animations you can use. After any updates that add new animations, you may need to update these files. Fortunately, a couple of Linux shell scripts can help you here.
 
+You probably do not need to do any of this if you have not updated jb2a_patreon in a long time. The other listed animation mods have not changed in quite a while. If you do have any newish releases of jb2a_patreon, then the following is the easiest way to be sure /anim works for all the available animations. 
+
 These scripts live in `/systems/gurps/utils` and they can be used if you are hosting Foundry on Linux (and maybe even on Windows if you have WSL installed). If you're not sure which animations need to be added back into the lists, with a few steps the utils can rebuild the lists. 
 
 To get them updated on Ubuntu, you'll first need to install a tool called ffprobe:
