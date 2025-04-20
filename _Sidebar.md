@@ -50,5 +50,6 @@
    * [Skill Defaults for Rogue](https://github.com/crnormand/gurps/wiki/Useful-OTFs#skill-defaults-for-rogue)
 9. [User Recommended Modules](https://github.com/crnormand/gurps/wiki/User-Recommended-Modules)
 1. [Animation Libraries](https://github.com/crnormand/gurps/wiki/Animation-Libraries)
+   * [Install](https://github.com/crnormand/gurps/wiki/Animation-Libraries#installation)
    * [Animation Updates](https://github.com/crnormand/gurps/wiki/Animation-Libraries#updates)
    * [New Animation Mods](https://github.com/crnormand/gurps/wiki/Animation-Libraries#adding-new-animation-mods)
