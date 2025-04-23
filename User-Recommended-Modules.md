@@ -110,14 +110,14 @@ Monk's Little Details | https://foundryvtt.com/packages/monks-little-details | �
 Monk's   Player Settings | https://foundryvtt.com/packages/monks-player-settings |  
 Monk's Wall Enhancement | https://foundryvtt.com/packages/monks-wall-enhancement |  
 Night   Vision (GURPS Game Aid) | https://foundryvtt.com/packages/gurps-night-vision |  
-Nightmare Fuel Bestiaries | https://foundryvtt.com/packages/nightmare-fuel-bestiaries | Purchase   Required from Gaming Ballistic
-Nordlond   Bestiary | https://foundryvtt.com/packages/nordlond-bestiary | Purchase Required from Gaming Ballistic
+Nightmare Fuel Bestiaries | https://foundryvtt.com/packages/nightmare-fuel-bestiaries | <a href="https://gaming-ballistic.myshopify.com/">Purchase Required from Gaming Ballistic</a>
+Nordlond   Bestiary | https://foundryvtt.com/packages/nordlond-bestiary | <a href="https://gaming-ballistic.myshopify.com/">Purchase Required from Gaming Ballistic</a>
 Ownership Viewer | https://foundryvtt.com/packages/permission_viewer |  
 Pings | https://foundryvtt.com/packages/pings/ |  
 PopOut! | https://foundryvtt.com/packages/popout |  
 Precise   Drawing Tools | https://foundryvtt.com/packages/precise-drawing-tools |  
 Push Token Back | https://foundryvtt.com/packages/pushTokenBack |  
-Saethor's   Bane for Dungeon Fantasy RPG | https://foundryvtt.com/packages/saethors-bane-dfrpg | Purchase Required from Gaming Ballistic
+Saethor's   Bane for Dungeon Fantasy RPG | https://foundryvtt.com/packages/saethors-bane-dfrpg | <a href="https://gaming-ballistic.myshopify.com/">Purchase Required from Gaming Ballistic</a>
 Sequencer | https://foundryvtt.com/packages/sequencer |  
 Settings   Extender | https://foundryvtt.com/packages/settings-extender |  
 Shared Vision | https://foundryvtt.com/packages/SharedVision |  
@@ -141,7 +141,7 @@ Tools   for gridless GURPS | https://foundryvtt.com/packages/gurps-gridless |  
 Turn Alert | https://foundryvtt.com/packages/turnAlert/ |  
 Universal   Battlemap Importer | https://foundryvtt.com/packages/dd-import/ |  
 Wall Height | https://foundryvtt.com/packages/wall-height |  
-Warlock   Knight for Dungeon Fantasy RPG | https://foundryvtt.com/packages/warlock-knight-dfrpg | Purchase Required from Gaming Ballistic
+Warlock   Knight for Dungeon Fantasy RPG | https://foundryvtt.com/packages/warlock-knight-dfrpg | <a href="https://gaming-ballistic.myshopify.com/">Purchase Required from Gaming Ballistic</a>
 Weather FX | https://foundryvtt.com/packages/weatherfx |  
 Window   Controls | https://foundryvtt.com/packages/window-controls |  
 Zoom/Pan Options | https://foundryvtt.com/packages/zoom-pan-options |  
