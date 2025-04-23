@@ -14,6 +14,6 @@ NOTE: Modifiers added via Active Effects cannot be removed in the Effect Modifie
 
 Regardless of where the modifiers come from, you can always remove them from the Modifier Bucket before completing the roll.
 
-If using the Roll Confirmation dialog, you can see the roll as affected by all relevant modifiers in the dialog before confirming the roll. While this dialog is being displayed, you can edit the modifiers by going to the Modifier Bucket and removing or adding modifiers.
+If using the Roll Confirmation dialog, you can see the roll as affected by all relevant modifiers in the dialog before confirming the roll. While this dialog is being displayed, you can edit the modifiers by going to the Modifier Bucket and removing or adding modifiers.  Changes that you make are reflected live in the Roll Confirmation dialog.
 
 **WARNING: If not using the Roll Confirmation dialog, and "Automatically apply tagged modifiers to the roll" is enabled in the Tagged Modifiers Configuration, you will not be able to remove applicable tagged modifiers before the roll is made.**
