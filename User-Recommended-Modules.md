@@ -62,7 +62,7 @@ Advanced Drawing Tools | https://foundryvtt.com/packages/advanced-drawing-tools 
 Advanced   Macros | https://foundryvtt.com/packages/advanced-macros |  
 Ambient Doors | https://foundryvtt.com/packages/ambientdoors |  
 Arms   Reach | https://foundryvtt.com/packages/arms-reach |  
-Autocomplete Whistper | https://foundryvtt.com/packages/autocomplete-whisper |  
+Autocomplete Whisper | https://foundryvtt.com/packages/autocomplete-whisper |  
 Background Scaler | https://foundryvtt.com/packages/background-scaler |  
 Bar   Brawl | https://foundryvtt.com/packages/barbrawl |  
 Better Roll Formulas | https://foundryvtt.com/packages/better-roll-formulas |  
