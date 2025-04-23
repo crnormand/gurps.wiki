@@ -2,7 +2,7 @@
 
 ## [GURPS](http://www.sjgames.com/gurps/) 4th Edition Game Aid for Foundry VTT (Unofficial)
 
-Current Release Version 0.8.13  
+Current Release Version 0.17.19  
 Wiki up-to-date as of Feb 5, 2021
 
 ### A note about this wiki
