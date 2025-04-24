@@ -83,9 +83,9 @@ Dice So Nice! | https://foundryvtt.com/packages/dice-so-nice/ |  
 Dramatic Roles | https://foundryvtt.com/packages/dramatic-rolls |  
 Dungeon Draw | https://foundryvtt.com/packages/dungeon-draw |  
 Easy Regions | https://foundryvtt.com/packages/easy-regions |  
-Elevation Ruler | https://foundryvtt.com/packages/elevationruler |  Replacement for Drag Ruler
+Elevation Ruler | https://foundryvtt.com/packages/elevationruler | Replacement for Drag Ruler
 Filepicker+ | https://foundryvtt.com/packages/filepicker-plus | Subscription   Required
-Find the Culprit | https://foundryvtt.com/packages/find-the-culprit/ |  The BEST module conflcit or bug finder
+Find the Culprit | https://foundryvtt.com/packages/find-the-culprit/ | The BEST module conflict or bug finder
 Follow the Leader | https://foundryvtt.com/packages/follow-the-leader |  
 Forien's Copy Environment | https://foundryvtt.com/packages/forien-copy-environment |  
 FXMaster | https://foundryvtt.com/packages/fxmaster/ |  
