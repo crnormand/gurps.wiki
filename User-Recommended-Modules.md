@@ -98,7 +98,7 @@ GURPS Instant Defaults | https://foundryvtt.com/packages/gurps-instant-defaults 
 GURPS Negative HP | https://foundryvtt.com/packages/gurps-negative-hp |  
 GURPS Quick Contest | https://foundryvtt.com/packages/gurps-quick-contest |  
 GURPS Quick Reference Character   Sheet | https://foundryvtt.com/packages/gurps-quick-reference-sheet | 
-GURPS TOken Shape and Movement | https://foundryvtt.com/packages/gurps-gridless |  
+GURPS Token Shape and Movement | https://foundryvtt.com/packages/gurps-gridless |  
 Hide GM Rolls | https://foundryvtt.com/packages/hide-gm-rolls |  
 Illandril's Token HUD scaler | https://foundryvtt.com/packages/illandril-token-hud-scale |  
 Initiative Double Click | https://foundryvtt.com/packages/initiative-double-click |  
@@ -144,7 +144,6 @@ Token Magic FX | https://foundryvtt.com/packages/tokenmagic/ |  
 Token Tooltip Alt | https://github.com/zardoru/token-tooltip-alt/releases/tag/3.3.3 | You need to manually install this via   Manifest URL from the link provided and then follow the instructions on page   62 at   <a href="https://docs.google.com/document/d/1NMBPt9KhA9aGG1_kZxyk8ncuOKhz9Z6o7vPS8JcjdWc/edit">GGA Guide</a>.  The download link for the ZIP file with the   settings is mentioned on page 64 and the direct link is at   <a href="https://drive.google.com/file/d/1vbDb9WtYQiZI78Pwa_TlEvYpJnR_S67B/view?usp=sharing)">ZIP File Download</a>   but please read the Guide first.
 Token Z | https://foundryvtt.com/packages/token-z |  
 Tokenizer | https://foundryvtt.com/packages/vtta-tokenizer/ |  
-Tools for gridless GURPS | https://foundryvtt.com/packages/gurps-gridless |  
 Traps for GURPS Game Aid | https://foundryvtt.com/packages/gurps-traps |  
 Turn Alert | https://foundryvtt.com/packages/turnAlert/ |  
 Universal Battlemap Importer | https://foundryvtt.com/packages/dd-import/ |  
