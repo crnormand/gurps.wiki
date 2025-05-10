@@ -611,7 +611,7 @@ NOTE: All of the formats are case insensitive.
 
 Besides all of the cool things that you can do (listed above), we have a few more tricks up our sleeve.
 
-| \[\!otf-formula\] | If you start the On-the-Fly formula with “\!”, it will create a Blind Roll.  If a player clicks on this button, it will show the results to the GM only.  Note, this only works for “target” formulas (Attribute/Skill/Spell/Attack checks).  It does not work for modifiers or damage rolls. EX: \[\!PER\] Creates a Blindroll for Perception. |
+| \[!otf-formula\] | If you start the On-the-Fly formula with “\!”, it will create a Blind Roll.  If a player clicks on this button, it will show the results to the GM only.  Note, this only works for “target” formulas (Attribute/Skill/Spell/Attack checks).  It does not work for modifiers or damage rolls. EX: \[\!PER\] Creates a Blindroll for Perception. |
 | :---- | :---- |
 | \[+2 Aim **&** \+1 Determined\] | Combine multiple modifiers into a single On-the-Fly formula (and therefore, a single button).  You can combine unlimited numbers of modifiers, separated by **&**.  EX: \[+2 Aim & \+1 Determined & \+2 to hit (prone) & \+1 lucky\]  NOTE:  This only works for modifiers. |
 | \[S:Longsword (Based:IQ)\] \[S:Lockpicking (B:DX)\] | Make a skill roll based on another Attribute. |
