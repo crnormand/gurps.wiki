@@ -137,10 +137,11 @@ Playlist of [Release/Features videos for the GURPS Game Aid](https://www.youtube
 
 Our Game Aid can now be legally installed from the Foundry (as of 5/4/2021).   Open Foundry and click on the “Game Systems” tab, and then the “Install System” button:
 
-![][image2]  
+![image](https://github.com/user-attachments/assets/f0495eac-2983-401c-8b0e-4800f4e5f7d4)
+
 In the “Filter Packages” input field, type “GURPS”, and you will see our Game Aid:
 
-![][image3]
+![image](https://github.com/user-attachments/assets/d7b28e15-fe0b-464f-ba9d-1a3305d374fc)
 
 Click the “Install” button and you are good to go\!  You will be notified if we release newer versions, and you can automatically upgrade from the “Game Systems” tab without having to reinstall.
 
@@ -155,13 +156,13 @@ In order for the GURPS Game Aid to display the game references links (usually se
 You must define the location of your PDFs. 
 
 To set up your PDFs (in Foundry V10 or higher), you must create a new Journal Entry, we recommend calling it “PDFs” (but you can name it whatever you want):  
-![][image5]
+![image](https://github.com/user-attachments/assets/20d9cd38-ceb7-431c-b818-3ddaef24086c)
 
 And then click on “Create New Journal Entry”.  
 Click the “Add Page” button (at the bottom left), enter in a name for the PDF, select the type “PDF”:  
-![][image6]  
+![image](https://github.com/user-attachments/assets/8761153d-0481-4c87-b2ed-5701d4d03cdf) 
 And then press the “Create New Page” button, which will bring up the property editor:  
-![][image7]  
+![image](https://github.com/user-attachments/assets/abd637e2-ac65-4a76-8036-5ab86f16f5a5)  
 We recommend unchecking “Display Page Title”, and leaving it on “Level 1”.  
    
 Select the PDF source.   The file picker will allow you to upload PDFs from your computer into the Foundry User data directory.   We recommend creating a folder called “PDFs” (but you can organize your data directory any way you want).
