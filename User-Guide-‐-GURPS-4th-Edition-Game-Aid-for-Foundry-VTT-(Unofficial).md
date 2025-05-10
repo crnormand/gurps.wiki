@@ -781,7 +781,7 @@ Where \<Item name\> can contain spaces.  X is the quantity of items.  Y is the p
 
 Equipment isn’t strictly necessary, since the melee and ranged attacks are described above, but some stat blocks include equipment, so we try to capture what we can.
 
-## Chat commands (edited as of Aug 23 2022\) {#chat-commands-(edited-as-of-aug-23-2022)}
+## Chat commands (edited as of Aug 23 2022\)
 
 We have added the following chat commands, available to everyone:
 
