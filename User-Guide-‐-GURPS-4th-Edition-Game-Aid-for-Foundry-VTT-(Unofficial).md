@@ -106,7 +106,7 @@ PDFoundry is no longer supported in Foundry V10.   Check out the [Configuring Fo
 
 ## Links
 
-If you have questions, join our Discord channel, GURPS [#foundry-gga-vtt:](https://discord.com/channels/228546929494065152/788878698349723669)  [Unofficial GURPS Discord Server](https://discord.gg/VzybymD8z6).
+If you have questions, join our Discord channel, [#foundry-gga-vtt:](https://discord.com/channels/228546929494065152/788878698349723669) on the [Unofficial GURPS Discord Server](https://discord.gg/VzybymD8z6).
 
 If you have game issues or suggestions for new features visit our GitHub page: [https://github.com/crnormand/gurps/issues](https://github.com/crnormand/gurps/issues)
 
