@@ -41,16 +41,16 @@ PDFoundry is no longer supported in Foundry V10.   Check out the [Configuring Fo
 
 **[You are done!  You can go play now!](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#you-are-done--you-can-go-play-now-you-are-done-you-can-go-play-now)**
 
-**Resource Trackers**
-* User Interface
-* Editing the current value
-* Customizing the Resource Tracker
-* * Edit Tracker
-* * Thresholds
-* * Important Concepts
-*Typical Uses*
-* Ammunition
-* Shield Damage
+**[Resource Trackers](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#resource-trackers-resource-trackers)**
+* [User Interface](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#user-interface-user-interface)
+* [Editing the current value](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#editing-the-current-value-editing-the-current-value)
+* [Customizing the Resource Tracker](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#customizing-the-resource-tracker-customizing-the-resource-tracker)
+* * [Edit Tracker](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#edit-tracker-edit-tracker)
+* * [Thresholds](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#thresholds-thresholds)
+* * [Important Concepts](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#important-concepts-important-concepts)
+* [Typical Uses](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#typical-uses-typical-uses)
+* * [Ammunition](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#ammunition-ammunition)
+* * [Shield Damage](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#shield-damage-shield-damage)
 
 **“On-the-Fly” formulas**
 * On-the-Fly formulas
