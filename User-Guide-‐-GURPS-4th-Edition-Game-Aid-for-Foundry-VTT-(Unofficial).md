@@ -41,53 +41,34 @@ PDFoundry is no longer supported in Foundry V10.   Check out the [Configuring Fo
 
 **You are done! You can go play now!**
 
-[Resource Trackers](#resource-trackers)	[**18**](#resource-trackers)
+**Resource Trackers**
+* User Interface
+* Editing the current value
+* Customizing the Resource Tracker
+* * Edit Tracker
+* * Thresholds
+* * Important Concepts
+*Typical Uses*
+* Ammunition
+* Shield Damage
 
-[User Interface](#user-interface)	[18](#user-interface)
+**“On-the-Fly” formulas**
+* On-the-Fly formulas
+* On-the-Fly in Chat
+* Direct execution of One-the-Fly formulas
+* GM Send of On-the-Fly formulas
+* How to make an On-the-Fly “Blind”
+* On-the-Fly Roll Tables
 
-[Editing the current value](#editing-the-current-value)	[19](#editing-the-current-value)
+**How to Apply Damage**
 
-[Customizing the Resource Tracker](#customizing-the-resource-tracker)	[20](#customizing-the-resource-tracker)
+**Mook Generator**
 
-[Edit Tracker](#edit-tracker)	[20](#edit-tracker)
-
-[Thresholds](#thresholds)	[22](#thresholds)
-
-[Important Concepts](#important-concepts)	[23](#important-concepts)
-
-[**Typical Uses**](#typical-uses)	**[24](#typical-uses)**
-
-[Ammunition](#ammunition)	[24](#ammunition)
-
-[Shield Damage](#shield-damage)	[25](#shield-damage)
-
-[“On-the-Fly” formulas](#“on-the-fly”-formulas)	[**27**](#“on-the-fly”-formulas)
-
-[On-the-Fly formulas](#on-the-fly-formulas)	[30](#on-the-fly-formulas)
-
-[On-the-Fly in Chat](#on-the-fly-in-chat)	[33](#on-the-fly-in-chat)
-
-[Direct execution of One-the-Fly formulas](#direct-execution-of-one-the-fly-formulas)	[34](#direct-execution-of-one-the-fly-formulas)
-
-[GM Send of On-the-Fly formulas](#gm-send-of-on-the-fly-formulas)	[34](#gm-send-of-on-the-fly-formulas)
-
-[How to make an On-the-Fly “Blind”](#how-to-make-an-on-the-fly-“blind”)	[35](#how-to-make-an-on-the-fly-“blind”)
-
-[On-the-Fly Roll Tables](#on-the-fly-roll-tables)	[35](#on-the-fly-roll-tables)
-
-[How to Apply Damage](#how-to-apply-damage)	[**38**](#how-to-apply-damage)
-
-[Mook Generator (how to create NPCs)](#mook-generator-\(how-to-create-npcs\))	[**38**](#mook-generator-\(how-to-create-npcs\))
-
-[**Chat commands (edited as of Aug 23 2022\)**](#chat-commands-\(edited-as-of-aug-23-2022\))	**[41](#chat-commands-\(edited-as-of-aug-23-2022\))**
-
-[/anim \- The animation command](#/anim---the-animation-command)	[50](#/anim---the-animation-command)
-
-[GM only chat commands:](#gm-only-chat-commands:)	[50](#gm-only-chat-commands:)
-
-[Multiple chat commands on a single line](#multiple-chat-commands-on-a-single-line)	[53](#multiple-chat-commands-on-a-single-line)
-
-[Some example chat macros](#some-example-chat-macros)	[53](#some-example-chat-macros)
+**Chat Commands** (edited as of Aug 23 2022
+* /anim - The animation command
+* GM only chat commands
+* Multiple chat commands on a single line
+* Some example chat macros
 
 [**Writing macros using Javascript**](#writing-macros-using-javascript)	**[54](#writing-macros-using-javascript)**
 
