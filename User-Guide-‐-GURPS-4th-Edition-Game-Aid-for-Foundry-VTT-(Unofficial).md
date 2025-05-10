@@ -52,55 +52,55 @@ PDFoundry is no longer supported in Foundry V10.   Check out the [Configuring Fo
 * * [Ammunition](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#ammunition-ammunition)
 * * [Shield Damage](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#shield-damage-shield-damage)
 
-**“On-the-Fly” formulas**
-* On-the-Fly formulas
-* On-the-Fly in Chat
-* Direct execution of One-the-Fly formulas
-* GM Send of On-the-Fly formulas
-* How to make an On-the-Fly “Blind”
-* On-the-Fly Roll Tables
+**[“On-the-Fly” formulas](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#on-the-fly-formulas-on-the-fly-formulas)**
+* [On-the-Fly formulas](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#on-the-fly-formulas-on-the-fly-formulas-1)
+* [On-the-Fly in Chat](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#on-the-fly-in-chat-on-the-fly-in-chat)
+* [Direct execution of One-the-Fly formulas](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#direct-execution-of-one-the-fly-formulas-direct-execution-of-one-the-fly-formulas)
+* [GM Send of On-the-Fly formulas](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#gm-send-of-on-the-fly-formulas-gm-send-of-on-the-fly-formulas)
+* [How to make an On-the-Fly “Blind”](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#how-to-make-an-on-the-fly-blind-how-to-make-an-on-the-fly-blind)
+* [On-the-Fly Roll Tables](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#on-the-fly-roll-tables-on-the-fly-roll-tables)
 
-**How to Apply Damage**
+**[How to Apply Damage](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#how-to-apply-damage-how-to-apply-damage)**
 
-**Mook Generator**
+**[Mook Generator](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#mook-generator-how-to-create-npcs-mook-generator-how-to-create-npcs)**
 
-**Chat Commands** (edited as of Aug 23 2022
-* /anim - The animation command
-* GM only chat commands
-* Multiple chat commands on a single line
-* Some example chat macros
+**[Chat Commands](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#chat-commands-edited-as-of-aug-23-2022-chat-commands-edited-as-of-aug-23-2022)** (edited as of Aug 23 2022)
+* [/anim - The animation command](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#anim---the-animation-command-anim---the-animation-command)
+* [GM only chat commands](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#gm-only-chat-commands-gm-only-chat-commands)
+* [Multiple chat commands on a single line](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#multiple-chat-commands-on-a-single-line-multiple-chat-commands-on-a-single-line)
+* [Some example chat macros](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#some-example-chat-macros-some-example-chat-macros)
 
-**Writing macros using Javascript**
-* To find a skill or spell
-* To find a melee or ranged attack
-* To find an Advantage or Disadvantage
+**[Writing macros using Javascript](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#writing-macros-using-javascript-writing-macros-using-javascript)**
+* [To find a skill or spell](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#to-find-a-skill-or-spell-to-find-a-skill-or-spell)
+* [To find a melee or ranged attack](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#to-find-a-melee-or-ranged-attack-to-find-a-melee-or-ranged-attack)
+* [To find an Advantage or Disadvantage](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#to-find-an-advantage-or-disadvantage-to-find-an-advantage-or-disadvantage)
 
-**FAQ / “How To”**
-* How do I roll for initiative?
-* When I roll for initiative, I get this weird number that is greater than basic speed
-* As a player, how do I roll a Perception check?
-* How do I request a Perception roll from my players?
-* What data paths can I use when building a Foundry roll?
-* How do I request a “Blind” Perception roll?  I don’t want my players to know if they have succeeded
-* How do I ask a specific player for a roll / blindroll?
-* Can I apply a global modifier to everyone’s next roll?
-* How can I roll against a RollTable using the Modifier Bucket in a “script” macro?
-* Can I add the Modifier Bucket to the RollTable formula (without making a macro)?  (e.g. Reaction tables)]
+**[FAQ / “How To”](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#faq--how-to-faq--how-to)**
+* [How do I roll for initiative?](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#how-do-i-roll-for-initiative--when-i-roll-for-initiative-i-get-this-weird-number-that-is-greater-than-basic-speed)
+* [When I roll for initiative, I get this weird number that is greater than basic speed](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#when-i-roll-for-initiative-i-get-this-weird-number-that-is-greater-than-basic-speed-when-i-roll-for-initiative-i-get-this-weird-number-that-is-greater-than-basic-speed)
+* [As a player, how do I roll a Perception check?](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#as-a-player-how-do-i-roll-a-perception-check-as-a-player-how-do-i-roll-a-perception-check)
+* [How do I request a Perception roll from my players?](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#how-do-i-request-a-perception-roll-from-my-players-how-do-i-request-a-perception-roll-from-my-players)
+* [What data paths can I use when building a Foundry roll?](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#what-data-paths-can-i-use-when-building-a-foundry-roll-what-data-paths-can-i-use-when-building-a-foundry-roll)
+* [How do I request a “Blind” Perception roll?  I don’t want my players to know if they have succeeded](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#how-do-i-request-a-blind-perception-roll--i-dont-want-my-players-to-know-if-they-have-succeeded-how-do-i-request-a-blind-perception-roll-i-dont-want-my-players-to-know-if-they-have-succeeded)
+* [How do I ask a specific player for a roll / blindroll?](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#how-do-i-ask-a-specific-player-for-a-roll--blindroll-how-do-i-ask-a-specific-player-for-a-roll--blindroll)
+* [Can I apply a global modifier to everyone’s next roll?](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#can-i-apply-a-global-modifier-to-everyones-next-roll-can-i-apply-a-global-modifier-to-everyones-next-roll)
+* [How can I roll against a RollTable using the Modifier Bucket in a “script” macro?](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#how-can-i-roll-against-a-rolltable-using-the-modifier-bucket-in-a-script-macro-how-can-i-roll-against-a-rolltable-using-the-modifier-bucket-in-a-script-macro)
+* [Can I add the Modifier Bucket to the RollTable formula (without making a macro)?  (e.g. Reaction tables)](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#can-i-add-the-modifier-bucket-to-the-rolltable-formula-without-making-a-macro--eg-reaction-tables-can-i-add-the-modifier-bucket-to-the-rolltable-formula-without-making-a-macro-eg-reaction-tables)
 
-**Modules**
-* Token Tooltip Alt
-* Dice so Nice
-* Chat Portrait
-* User Recommended Modules
+**[Modules](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#modules-modules)**
+* [Token Tooltip Alt](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#token-tooltip-alt-token-tooltip-alt)
+* [Dice so Nice](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#dice-so-nice-dice-so-nice)
+* [Chat Portrait](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#chat-portrait-chat-portrait)
+* [User Recommended Modules](https://github.com/crnormand/gurps/wiki/User-Recommended-Modules)
 
-**It is an Alpha (maybe a Beta?)!**
-* Chrome/Chromium-Based vs Firefox
-* Form vs Function
-* TO DO.  What is “on the list”?
+**[Is it an Alpha (maybe a Beta?)!](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#it-is-an-alpha-maybe-a-beta-it-is-an-alpha-maybe-a-beta)**
+* [Chrome/Chromium-Based vs Firefox](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#chrome-vs-firefox-chrome-vs-firefox)
+* [Form vs Function](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#form-vs-function-form-vs-function)
+* [TO DO.  What is “on the list”?](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#to-do--what-is-on-the-list-to-do-what-is-on-the-list)
 
-**Disclaimer ;-)**
+**[Disclaimer ;-)](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#disclaimer---disclaimer--)**
 
-**Legal**
+**[Legal](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#legal-legal)**
 
 ---
 
