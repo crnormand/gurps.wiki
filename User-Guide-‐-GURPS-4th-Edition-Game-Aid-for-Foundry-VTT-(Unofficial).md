@@ -22,10 +22,10 @@ PDFoundry is no longer supported in Foundry V10.   Check out the [Configuring Fo
 
 **[Links](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#links)**
 
-**Videos** [(Playlist)](https://www.youtube.com/watch?v=YstMNNLwKBM&list=PLqckpAfDuMM_ohn1EzZHdeKf7FXxLFUpD)
+**[Videos](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#videos-videos)** [(Playlist)](https://www.youtube.com/watch?v=YstMNNLwKBM&list=PLqckpAfDuMM_ohn1EzZHdeKf7FXxLFUpD)
 
-**Installing the Game Aid**
-* Configuring Foundry to handle PDFs
+**[Installing the Game Aid](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#installing-the-game-aid-installing-the-game-aid)**
+* [Configuring Foundry to handle PDFs](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#configuring-foundry-to-handle-pdfs-configuring-foundry-to-handle-pdfs)
 
 **Getting started**
 * Import characters from the GURPS CharacterSheet (GCS)
