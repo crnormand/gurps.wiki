@@ -160,9 +160,11 @@ To set up your PDFs (in Foundry V10 or higher), you must create a new Journal En
 
 And then click on “Create New Journal Entry”.  
 Click the “Add Page” button (at the bottom left), enter in a name for the PDF, select the type “PDF”:  
-![image](https://github.com/user-attachments/assets/abd637e2-ac65-4a76-8036-5ab86f16f5a5) 
+![image](https://github.com/user-attachments/assets/abd637e2-ac65-4a76-8036-5ab86f16f5a5)
+ 
 And then press the “Create New Page” button, which will bring up the property editor:  
-image78987
+![image](https://github.com/user-attachments/assets/a854d170-87ea-4e58-8a48-d12f599fab8e)
+
 We recommend unchecking “Display Page Title”, and leaving it on “Level 1”.  
    
 Select the PDF source.   The file picker will allow you to upload PDFs from your computer into the Foundry User data directory.   We recommend creating a folder called “PDFs” (but you can organize your data directory any way you want).
@@ -173,10 +175,12 @@ Leave the “Page Offset” empty for now, and then enter the “PDF Book Code�
 
 NOTE: If you have separate Basic Set Characters and Campaigns PDFs, you can change the system setting “Basic Set PDF(s)”
 
-![][image8]
+![image](https://github.com/user-attachments/assets/8bdd3860-7ec3-48dd-b8d2-39a5063a7269)
 
 Use “B” for the Basic Set Characters PDF, and “BX” for the Basic Set Campaigns PDF.   
-And then click “Save Entry”.   Your PDF will show up in the Journal Page.  Scroll the PDF down until you see the page number of the PDF (not the number in the top left).   ![][image9]
+And then click “Save Entry”.   Your PDF will show up in the Journal Page.  Scroll the PDF down until you see the page number of the PDF (not the number in the top left).   
+
+![image](https://github.com/user-attachments/assets/b56fe866-1be7-44b8-b95c-bd7df3067cd3)
 
 It should be opened to **page 5**.   If it isn’t, you will need to enter a “Page Offset”.   In the example above, the Basic Set opened to page 3\.   So we must enter a “Page Offset” of 2 (2 \+ current page number 3 \= 5).    Enter the new “Page Offset” and press “Save Entry” again.  The PDF page will refresh.   Scroll down until you see the page number.   It should be page 5\.   
 
@@ -216,7 +220,8 @@ NOTE: This script was updated 12/23/2021.  Version: GCA-11
 Copy the export script into your GCA "sheets" directory.  
    
 Load the character, and select the menu options "File” \-\> “Export".  In the “Export Options” dialog, select “export to Foundry VTT.gce” in the pulldown, and check the “Custom file format” box.  
- ![][image10]
+
+![image](https://github.com/user-attachments/assets/6980cb53-f900-4594-a6c5-7e9368504313)
 
 NOTE: You DO NOT need to change the File extension.  You may leave it as “.TXT”.
 
@@ -237,7 +242,8 @@ NOTE: The Fantasy Grounds XML export is no longer supported.  Please use the new
 Our Game Aid has the ability to re-import characters without prompting for the file name if they are saved in a “Special” location.
 
 Find the “User Data Path”.   You can see what it is by bringing up the “Configuration” tab on the main Foundry page:  
-![][image11]
+
+![image](https://github.com/user-attachments/assets/e3999123-3151-4ae5-b636-00d87048da82)
 
 Open a file browser and navigate to the “User Data Path” directory.   It will contain a “Data” subdirectory, navigate into that.   In “Data”, you will see the subdirectories “modules”, “systems” and “worlds” (and there could be more).   Create a new directory here to store characters, and under that, you can create subdirectories for each of your worlds (if you want).
 
@@ -256,15 +262,17 @@ The import system for our Game Aid does NOT create Actors.  It only refreshes al
 
 So you need to create an Actor.   Open the Actors tab on the side bar (top right of your screen) and click on “Create Actor”:
 
-![][image12]
+![image](https://github.com/user-attachments/assets/22edcf17-6e7f-4194-b726-6ea3a6055bfc)
 
 Give the actor a name.  It doesn’t matter what you choose, since it will be overwritten by the import process.  For this example, we will name it “q”.
 
 The default character sheet will open.  Press the “Import” button in the title bar.   
-![][image13]
+
+![image](https://github.com/user-attachments/assets/12e035ce-c4ee-4445-9fd7-cec3ba452706)
 
  If this is the first time you are importing this character, a dialog will appear:  
-![][image14]
+
+![image](https://github.com/user-attachments/assets/e2f82793-6563-4035-92ab-21f3d20573b9)
 
 Select the file exported from GCS or GCA and press “Import”.  GCA users, the file does NOT need to end in “.xml”. If you followed the procedure above, it should end in “.TXT”.
 
@@ -288,13 +296,15 @@ Once all of your characters are imported into the system, you can play.  We have
 
 If you are familiar with GCS, then you will recognize the character sheet.  [Rich Wilkes](https://github.com/richardwilkes) gave me permission to use his HTML format, so I did.  Shamelessly ;-)  If you have not used GCS, I highly recommend it.  It is a free, cross platform (Windows, Mac and Linux) program and has been in active development for 21+ years. [https://gurpscharactersheet.com](https://gurpscharactersheet.com)  (and no, I am not getting paid for this promotion, I just really like it)
 
-![][image15]
+![image](https://github.com/user-attachments/assets/08376f70-9ea2-45d0-b4eb-fa1c8e42e62d)
 
 You will notice that many items are highlighted in yellow. If you hover your mouse over them, they will change to look like a button:  
-![][image16]
+
+![image](https://github.com/user-attachments/assets/5f051733-d6d8-415b-8f1b-25dfe6d6aca7)
 
 Left click on the button to “roll” that attribute.  You will see a message in the chat log indicating the outcome:  
-![][image17]
+
+![image](https://github.com/user-attachments/assets/7424efbd-51d0-4473-a460-1811097f879d)
 
 You can roll Attributes, Dodge values, Weapon attacks (Lvl), Parry, Damage, Skills (SL), etc., anything yellow that looks like a button when you hover over it.
 
@@ -303,13 +313,17 @@ You can roll Attributes, Dodge values, Weapon attacks (Lvl), Parry, Damage, Skil
 A player can edit their character sheet to store / remember various things.   These values are NOT overwritten by the character import.
 
 They can modify the FP and HP trackers and other [Resource Trackers](#resource-trackers) (See [Editing the current value](#editing-the-current-value)):  
-![][image18]
+
+![image](https://github.com/user-attachments/assets/79b18170-9f98-47ca-8f35-3432fcd3797c)
 
 They can save text (especially [“On-the-Fly” formulas](#“on-the-fly”-formulas)) in the “Quick Note” section:  
-![][image19]
+
+![image](https://github.com/user-attachments/assets/1d464f4a-e8ac-44c3-b2d3-a04020d23a2b)
 
 And they can add Notes or Equipment by clicking on the \[+\] buttons in the headers:  
-![][image20]  
+
+![image](https://github.com/user-attachments/assets/1c2e15eb-c212-499d-9ca6-e4cd50820476)
+
 “User Created” Equipment and Notes display the blue banner icon: ![][image21].   
 
 And remember, “User Created” Equipment and Notes are NOT overwritten by a character import.  
@@ -319,17 +333,20 @@ A user can also drag and drop Equipment, Skills, Spells, Advantages, etc. to rea
 ### Modifier Bucket {#modifier-bucket}
 
 You will also notice a few things highlighted in orange. If you hover your mouse over them, they will also change to look like a button:  
-![][image22]
+
+![image](https://github.com/user-attachments/assets/bc86c3db-5a9c-4c8d-9123-f6e912bbb855)
 
 Left click to add the modifier to the next roll that you do.  If you have played GURPS before, you know that the usual process is to determine all of the modifiers to your action (e.g. is it dark? are you standing on a slippery surface? have you been blessed by the gods?) each of which can give a plus(+) or a minus(-) to your next roll.
 
 The Modifier Bucket collects all of those modifiers and sums them up for you.
 
 You will see the Modifier Bucket at the bottom of the screen:  
-![][image23]
+
+![image](https://github.com/user-attachments/assets/fa579a13-fff6-470f-8e38-6c0ebed5b266)
 
 It is showing the “-9” modifier that you just clicked on.  When you hover over the red square at the bottom on the screen you will be presented with the Modifier Bucket Tool Tip:  
-![][image24]
+
+![image](https://github.com/user-attachments/assets/ce065e64-d60c-4250-8e56-376f694dc858)
 
 You can mouse over any of the highlighted text, and it will turn into a button that you can press.  Green and Red buttons will add positive and negative modifiers to the bucket, which is displayed in the bottom left corner (“Current Modifiers”).
 
@@ -343,7 +360,7 @@ If you are the GM, you can send your modifier bucket to another player. This can
 
 To view the system settings available, open the “Game Settings” tab, and click on “Configure Settings”.   On the “Configure Game Settings” window, click on the “System Settings” to bring up the GURPS specific settings.
 
-![][image25]
+![image](https://github.com/user-attachments/assets/9dc02134-7297-417b-b1aa-8e945a37bd9d)
 
 There are a few User Interface settings available to everyone, and a HUGE list of settings available to the GM.    We try our best to provide as many options as we can, so you can play “Your GURPS, Your Way”.
 
@@ -363,7 +380,7 @@ These resources could be physical objects, such as crossbow bolts, bullets, or m
 
 This is what the Resource Trackers look like on the character sheet:
 
-![Resource Trackers][image26]
+![image](https://github.com/user-attachments/assets/536990e3-5fc0-425e-a733-a4fefa67fd85)
 
 This example shows one 'used' Resource Tracker (Crossbow Bolts) and three trackers currently *unassigned* to any value. The darker background on the title bar shows that a specific tracker is currently in use.
 
@@ -371,17 +388,17 @@ In the bottom-right corner of each tracker are the configured minimum and maximu
 
 You'll also see text like 'Normal' below the input buttons and field. This is intended to reflect the 'status' of the resource, based on the current value and its maximum value. The status may also be colored as another hint of the status of that resource.  For example:
 
-![Status Text and Color][image27]
+![image](https://github.com/user-attachments/assets/60f2fb8d-370c-4526-9b88-646c4d2af86e)
 
 ### Editing the current value {#editing-the-current-value}
 
 *Increment/Decrement Buttons*: You can increment or decrement the count of a tracker by clicking on the \[+\] or \[–\] buttons. Each click increases or decreases the current count by 1\. Holding the Shift key down and clicking will increase or decrease the count by 5\.
 
-*Reset Button*: Clicking the curved arrow button ![][image28]resets the tracker to its maximum value (unless the Resource Tracker is a “Damage Tracker”, in which case it resets it to 0).
+*Reset Button*: Clicking the curved arrow button ![image](https://github.com/user-attachments/assets/79350018-27bf-4c8c-b3c4-b59f0d174d78)resets the tracker to its maximum value (unless the Resource Tracker is a “Damage Tracker”, in which case it resets it to 0).
 
 *Resource Value Textfield*: If you click into the text area, you can directly edit the value as well.
 
-![Quick Access Ribbon][image29]
+![image](https://github.com/user-attachments/assets/193f06aa-bc5e-4864-949f-3d6c1ece324f)
 
 *Quick Access Ribbon*: If you click into the text area, a popup 'ribbon' will appear with buttons to increase or decrease the current value by 1, 5, or 10, set it to zero (0), or reset it to the current value (useful if you've clicked a number of those buttons but want to cancel the action).
 
@@ -391,7 +408,7 @@ The simplest use of the Resource Tracker requires very little setup. It involves
 
 To edit a tracker, click on its titlebar (it shows a pencil icon) which opens a dialog that asks you what you want to do:
 
-![Update Tracker Slot][image30]
+![image](https://github.com/user-attachments/assets/d26ccb9c-88de-4934-9d10-6486dc22d6c5)
 
 *Edit Tracker*: This will open the Tracker Editor, allowing you to change the configuration of this tracker.
 
@@ -403,7 +420,7 @@ To edit a tracker, click on its titlebar (it shows a pencil icon) which opens a 
 
 Clicking the Edit Tracker button opens the Resource Tracker Editor in its own window.
 
-![Resource Tracker Editor][image31]
+![image](https://github.com/user-attachments/assets/ac7974b1-6906-4b4d-ba75-a64c352381a6)
 
 *Resource Name*: The only required configuration in a tracker is its name. This changes the name of the Resource Tracker on the character sheet and sets the titlebar color to black, showing that this Resource Tracker "slot" is in use.
 
@@ -429,7 +446,7 @@ You need to create one threshold for each status you want to display. The curren
 
 Clicking the '+' button will create a new threshold.
 
-![Tracker Editor with Threshold][image32]
+![image](https://github.com/user-attachments/assets/b81c8457-78d4-48cf-8e43-7048ac8daf02)
 
 For each threshold, you need to define the following information:
 
@@ -465,7 +482,7 @@ For example, suppose we have a Resource whose maximum value is 15\. If the *Oper
 
 For example, assume we have the following list of thresholds:
 
-![Example Thresholds][image33]
+![image](https://github.com/user-attachments/assets/e617ccee-c6c7-48ba-8fec-5d28649d9da7)
 
 Also assume that the resource maximum is 18\.
 
@@ -500,7 +517,7 @@ For FP, the possible statuses are (see page B426):
 
 You could make a Resource Tracker that works like Fatigue, you would create thresholds like this:
 
-![Thresholds Fatigue Example][image34]
+![image](https://github.com/user-attachments/assets/a468ced8-732f-4eaf-afb3-a19a2711c91c)
 
 ---
 
@@ -512,13 +529,13 @@ The following are some examples that you can copy to get some basic Resource Tra
 
 Use a resource tracker to track the bullets in a clip or magazine. In this example, the magazine contains 22 bullets. You want to show the Status Text as "OK" with a green highlight while there are more than 6 bullets in the magazine; as "Running Low" with a yellow highlight if there are 1-6 bullets, and "Empty" with red highlight if the magazine is empty.
 
-![Magazine Example][image35]
+![image](https://github.com/user-attachments/assets/6c03dc1c-2dca-4783-a503-31e8b2f9f208)
 
 #### Shield Damage {#shield-damage}
 
 Use a resource tracker to track the HP of a shield and have the ability to apply normal damage to the shield instead of the character. Let's assume we are talking about a *Large Shield* (B287) with DR 9, HP 60\.
 
-![Shield Example][image36]
+![image](https://github.com/user-attachments/assets/06ebc701-3de8-42e7-bcd7-d52906f71796)
 
 **Normal**: Shields provide their normal protection as long as their current HPs are greater than zero (0).
 
@@ -530,13 +547,13 @@ Use a resource tracker to track the HP of a shield and have the ability to apply
 
 NOTE: To be able to apply damage directly to this tracker, it requires the alias to be defined (in this case “shield”) and the "Use as Damage Type" box must be checked.
 
-![Shield on Sheet][image37]
+![image](https://github.com/user-attachments/assets/d19022b0-6bad-4eb7-a6d3-6268dc638fe9)
 
 With this setup, you can drag a damage chat onto this character, and when the ADD pops up, select Apply To: "Large Shield". You'd have to override the DR to be the DR of the shield, and select the Injury Tolerance: Homogenous, then Apply Injury to damage the shield.
 
-![Shield Damage on ADD][image38]
+![image](https://github.com/user-attachments/assets/d875c74a-d755-461f-ba4e-25113963c1ed)
 
-![Shield Damage Results][image39]
+![image](https://github.com/user-attachments/assets/0fc73b53-da5b-438d-9c11-b94a161f1b34)
 
 ## “On-the-Fly” formulas {#“on-the-fly”-formulas}
 
@@ -602,20 +619,21 @@ Besides all of the cool things that you can do (listed above), we have a few mor
 | \[S:Search ? “You found it\!”\] \[IQ ? “Idea\!”, “No Clue”\] \[HT ? “Awake”: “Fall asleep”\] | “Conditional Text”: Based on the result of a Skill/Attribute/”Skill Tree” check, whisper some text to the user.  The text IS NOT displayed in the button, so the user does not know what will be reported.  If the test passes, the first string is whispered to the user.  If the test fails, and there is an optional second string, it is whispered to the user. |
 | \[/*chat command*\] | You can execute a chat command.  See [Chat commands](#chat-commands-\(edited-as-of-aug-23-2022\)).  \[/:macro\] is a useful way to execute a macro from an **On-the-Fly** button. |
 | \[?A:name\] \[?AD:name\] \[?AT:name\] \[?M:name\] \[?R:name\] \[?S:name\] \[?SK:name\] \[?SP:name\] | Return true if an element in the indicated lists exists with that name.   Only useful with the **/if** chat command.  A: Advantages and Attacks (Melee and Ranged) AD: Advantages AT: Attacks (Melee and Ranged) M: Melee R: Ranged S: Skills and Spells SK: Skills SP: Spells Examples: /if \[?AD:Hard To Kill\] \[HT+2\] \[HT-2\] /if \[?Sk:Acrobatics\] {/if \[SK:Acrobatics\] \[Dodge+2\] \[Dodge \-2\]} {\[Dodge\]} |
-| \[“Some Label”*otf-formula*\] | Make the **On-the-Fly** button appear as “Some Label”.  Extremely useful when using chat macros in **On-the-Fly** buttons.   For example, for following buttons do the same thing: \[S:Acrobatics | S:Judo | DX-4\] \["Knockback check" S:Acrobatics | S:Judo | DX-4\] But they appear as: ![][image40] Or my new favorite, the Acrobatic Dodge formula: \[/if \[S:Acrobatics\] \[Dodge \+2\] /else \[Dodge \-2\]\] \["Acrobatic Dodge\!" /if \[S:Acrobatics\] \[Dodge \+2\] /else \[Dodge \-2\]\] Which display like: ![][image41] |
+| \[“Some Label”*otf-formula*\] | Make the **On-the-Fly** button appear as “Some Label”.  Extremely useful when using chat macros in **On-the-Fly** buttons.   For example, for following buttons do the same thing: \[S:Acrobatics | S:Judo | DX-4\] \["Knockback check" S:Acrobatics | S:Judo | DX-4\] But they appear as: ![image](https://github.com/user-attachments/assets/3c207470-0341-495d-8aea-013e68adc67c) Or my new favorite, the Acrobatic Dodge formula: \[/if \[S:Acrobatics\] \[Dodge \+2\] /else \[Dodge \-2\]\] \["Acrobatic Dodge\!" /if \[S:Acrobatics\] \[Dodge \+2\] /else \[Dodge \-2\]\] Which display like: ![image](https://github.com/user-attachments/assets/826c16f1-496f-4dde-8f5c-b870fb45a653) |
 | \*Costs X FP \*Costs X HP \*Costs X trN \*Costs X tr(*name*) | Many On-the-Fly formulas can include a “\*Costs “ description, and if so, that cost will be paid when the roll is made. We support FP & HP costs, as well as costs from a Resource Tracker.    You can identify the Tracker with either its number N (0-3) or by including its *name* in ( ). |
 
 You can add **On-the-Fly** text in the title/name or notes section of an “item” (Attack, Equipment, Advantage, Skill, Spell, etc.), or the “user description” section (available in GCS) for advantages / disadvantages.  You can also add **On-the-Fly** formulas to Journals entries, RollTables and [Chat messages](#on-the-fly-in-chat).
 
 Some examples.  
 “\[1d-3\! Healing\]” added to the notes section of the First Aid skill:  
-![][image42]
+![image](https://github.com/user-attachments/assets/ff3a757e-1be4-4993-ba2a-973160788129)
 
 “\[1d Healing Potion\]” added to the notes section of the Healing Potion equipment:  
-![][image43]
+![image](https://github.com/user-attachments/assets/9d00f5be-79e7-4712-bc0d-b5fc298cbba4)
 
 IMHO, this is especially useful if you create characters with any of the “Powers as Magic” systems, Thaumatology: Sorcery, Divine Favor, etc.  Here are some of the Advantages for a character that I created as a Hogwarts student, using a variation on Sorcery.  The Advantages below “Signature Gear (Wand)” are spells:  
-![][image44]
+
+![image](https://github.com/user-attachments/assets/8d92985e-72ea-4f68-acf2-9d44b653f30e)
 
 All of the “actionable” things are highlighted in yellow or orange and can be clicked on.
 
@@ -625,16 +643,21 @@ As of v0.8.0 anyone can type an On-the-Fly formula into the chat window. Useful 
 
 For example, a player needs to roll against their First Aid skill, but is having trouble finding it on the character sheet.  You can type:
 
-![][image45]
+![image](https://github.com/user-attachments/assets/53a47835-3b20-47cd-a006-1ceed39c86ad)
 
 In chat, and a chat message will appear with the text highlighted in yellow. If the player mouses over it, it will appear as a button  
-![][image46]  
+
+![image](https://github.com/user-attachments/assets/bd159f21-789b-48a5-8ac1-a49d7e1c4612)
+
 And if they press it, it will roll the Skill that starts with “First\*Aid” on their character.
 
 You can also whisper it to them:  
-![][image47]  
+
+![image](https://github.com/user-attachments/assets/a93e43e2-427f-460f-bd18-2a19279ddfad)
+
 becomes:  
-![][image48]
+
+![image](https://github.com/user-attachments/assets/8b57ec16-6bec-41f9-959b-ea7f8cad1038)
 
 ### Direct execution of One-the-Fly formulas {#direct-execution-of-one-the-fly-formulas}
 
@@ -653,7 +676,8 @@ Or, to roll them privately (so only you can see the results):
 As of v0.8.1, the GM (only) can right mouse click on any clickable/rollable item in a character sheet or Journal entry to be sent as an **On-the-Fly** formula in a chat message.  This can be very useful to help new players determine which roll to execute.
 
 For example, if the GM opens a player’s character sheet and right mouse clicks on the “First Aid/TL3” skill button, this dialog will appear:  
-![][image49]
+
+![image](https://github.com/user-attachments/assets/2070459d-c493-4ade-8a3b-30fb0ec5e6cf)
 
 The GM can select to send that **On-the-Fly** formula to Everyone, Everyone as a Blind Roll, Just the Owner of that character or Just the Owner of that character as a Blind Roll.
 
@@ -666,7 +690,8 @@ As mentioned in the last row of the [**On-the-Fly**](#“on-the-fly”-formulas)
 	*It is dark, please click this button \[\!PER\]*
 
 Which will appear in everyone’s chat log as:  
-![][image50]
+
+![image](https://github.com/user-attachments/assets/b34d3037-4647-4061-ad2e-111fd235327c)
 
 And when the player clicks on that button, it will roll against their active character, and only show the results to the GM(s).
 
@@ -675,23 +700,26 @@ And when the player clicks on that button, it will roll against their active cha
 Because the chat is parsed for **On-the-Fly** formulas, you can now add **On-the-Fly** formulas to Roll Tables:
 
 And the results:  
-![][image51]![][image52]
+![image](https://github.com/user-attachments/assets/6df2c3e5-f822-4c24-9a44-579e4c040973)
+![image](https://github.com/user-attachments/assets/3a06b061-5a16-41fd-a5e7-f36f29fc4c76)
 
 As of v0.8.5, you can include direct private rolls.  For example, to create a table that rolls random Trap damage, you could do:
 
-![][image53]
+![image](https://github.com/user-attachments/assets/fbd9ba19-a7ea-4c24-80d1-0a35f797eb41)
 
 Which will automatically roll the damage privately so the GM can apply it.
 
 ## How to Apply Damage {#how-to-apply-damage}
 
 Damage calculation in GURPS can get rather complex.  And honestly, it is just too much to type up, so please watch this video: [how to apply damage](https://www.youtube.com/watch?v=6eaCyacs4N0).      
-![][image54]
+
+![image](https://github.com/user-attachments/assets/f6729e37-4eec-41f1-a020-d33028078946)
 
 ## Mook Generator (how to create NPCs) {#mook-generator-(how-to-create-npcs)}
 
 So now you have your characters in the world… but no one to fight.  You need to create a few “mooks” (NPCs).  You can use the character creation tools (GCA/GCS), but for “throw away” or low level NPCs, that seems to be overkill.  Instead, you can create the “mooks” directly in our Game Aid. Check out our [“How to create NPCs”](https://www.youtube.com/watch?v=3Dyfjh0peLI) video.  The GM can type “/mook” in the chat window to bring up the Mook Generator.    
-![][image55]
+
+![image](https://github.com/user-attachments/assets/26d8e572-000b-49dc-aabe-426de63dbbab)
 
 The GM can enter information, and press TAB to move to the next field.  Once all of the information is entered, click “Test Mook” to verify that the data is correct, and if it is, the button will change to “Create Mook”.  Click that to create the new Actor.
 
