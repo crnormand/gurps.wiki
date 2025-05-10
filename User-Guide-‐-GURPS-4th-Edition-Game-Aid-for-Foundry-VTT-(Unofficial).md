@@ -20,7 +20,7 @@ PDFoundry is no longer supported in Foundry V10.   Check out the [Configuring Fo
 ![image](https://github.com/user-attachments/assets/c102d849-7aa8-4199-8ba7-ed3ea66c3f13)
 
 
-**Links**
+**[Links](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#links)**
 
 **Videos** [(Playlist)](https://www.youtube.com/watch?v=YstMNNLwKBM&list=PLqckpAfDuMM_ohn1EzZHdeKf7FXxLFUpD)
 
