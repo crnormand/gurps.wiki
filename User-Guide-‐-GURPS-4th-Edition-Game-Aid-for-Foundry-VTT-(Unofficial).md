@@ -151,18 +151,18 @@ Click the “Install” button and you are good to go\!  You will be notified if
 
 NOTE:   PDFoundry no longer works with Foundry V10, and will cause your world to error out.   You MUST uninstall PDFoundry.     
 In order for the GURPS Game Aid to display the game references links (usually seen on the character sheets):   
-![][image4]
+![image](https://github.com/user-attachments/assets/20d9cd38-ceb7-431c-b818-3ddaef24086c)
 
 You must define the location of your PDFs. 
 
 To set up your PDFs (in Foundry V10 or higher), you must create a new Journal Entry, we recommend calling it “PDFs” (but you can name it whatever you want):  
-![image](https://github.com/user-attachments/assets/20d9cd38-ceb7-431c-b818-3ddaef24086c)
+![image](https://github.com/user-attachments/assets/8761153d-0481-4c87-b2ed-5701d4d03cdf)
 
 And then click on “Create New Journal Entry”.  
 Click the “Add Page” button (at the bottom left), enter in a name for the PDF, select the type “PDF”:  
-![image](https://github.com/user-attachments/assets/8761153d-0481-4c87-b2ed-5701d4d03cdf) 
+![image](https://github.com/user-attachments/assets/abd637e2-ac65-4a76-8036-5ab86f16f5a5) 
 And then press the “Create New Page” button, which will bring up the property editor:  
-![image](https://github.com/user-attachments/assets/abd637e2-ac65-4a76-8036-5ab86f16f5a5)  
+image78987
 We recommend unchecking “Display Page Title”, and leaving it on “Level 1”.  
    
 Select the PDF source.   The file picker will allow you to upload PDFs from your computer into the Foundry User data directory.   We recommend creating a folder called “PDFs” (but you can organize your data directory any way you want).
