@@ -27,19 +27,19 @@ PDFoundry is no longer supported in Foundry V10.   Check out the [Configuring Fo
 **[Installing the Game Aid](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#installing-the-game-aid-installing-the-game-aid)**
 * [Configuring Foundry to handle PDFs](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#configuring-foundry-to-handle-pdfs-configuring-foundry-to-handle-pdfs)
 
-**Getting started**
-* Import characters from the GURPS CharacterSheet (GCS)
-* Import characters from the GURPS Character Assistant (GCA)
-* Special Export Location
-* Importing into Foundry
+**[Getting Started](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#getting-started--getting-started)**
+* [Import characters from the GURPS CharacterSheet (GCS)](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#import-characters-from-the-gurps-charactersheet-gcs-import-characters-from-the-gurps-charactersheet-gcs)
+* [Import characters from the GURPS Character Assistant (GCA)](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#import-characters-from-the-gurps-character-assistant-gca-import-characters-from-the-gurps-character-assistant-gca)
+* [Special Export Location](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#special-export-location-special-export-location)
+* [Importing into Foundry](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#importing-into-foundry-importing-into-foundry)
 
-**How to play**
-* Character Sheet
-* * Player entered values
-* Modifier Bucket
-* System Settings
+**[How to play](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#how-to-play-how-to-play)**
+* [Character Sheet](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#character-sheet-character-sheet)
+* * [Player entered values](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#player-entered-values-player-entered-values)
+* [Modifier bucket](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#modifier-bucket-modifier-bucket)
+* [System settings](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#system-settings-system-settings)
 
-**You are done! You can go play now!**
+**[You are done!  You can go play now!](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#you-are-done--you-can-go-play-now-you-are-done-you-can-go-play-now)**
 
 **Resource Trackers**
 * User Interface
