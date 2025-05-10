@@ -70,59 +70,41 @@ PDFoundry is no longer supported in Foundry V10.   Check out the [Configuring Fo
 * Multiple chat commands on a single line
 * Some example chat macros
 
-[**Writing macros using Javascript**](#writing-macros-using-javascript)	**[54](#writing-macros-using-javascript)**
+**Writing macros using Javascript**
+* To find a skill or spell
+* To find a melee or ranged attack
+* To find an Advantage or Disadvantage
 
-[To find a skill or spell](#to-find-a-skill-or-spell)	[54](#to-find-a-skill-or-spell)
+**FAQ / “How To”**
+* How do I roll for initiative?
+* When I roll for initiative, I get this weird number that is greater than basic speed
+* As a player, how do I roll a Perception check?
+* How do I request a Perception roll from my players?
+* What data paths can I use when building a Foundry roll?
+* How do I request a “Blind” Perception roll?  I don’t want my players to know if they have succeeded
+* How do I ask a specific player for a roll / blindroll?
+* Can I apply a global modifier to everyone’s next roll?
+* How can I roll against a RollTable using the Modifier Bucket in a “script” macro?
+* Can I add the Modifier Bucket to the RollTable formula (without making a macro)?  (e.g. Reaction tables)]
 
-[To find a melee or ranged attack](#to-find-a-melee-or-ranged-attack)	[54](#to-find-a-melee-or-ranged-attack)
+**Modules**
+* Token Tooltip Alt
+* Dice so Nice
+* Chat Portrait
+* User Recommended Modules
 
-[To find an Advantage or Disadvantage](#to-find-an-advantage-or-disadvantage)	[54](#to-find-an-advantage-or-disadvantage)
+**It is an Alpha (maybe a Beta?)!**
+* Chrome/Chromium-Based vs Firefox
+* Form vs Function
+* TO DO.  What is “on the list”?
 
-[**F.A.Q / “How To”**](#f.a.q-/-“how-to”)	**[55](#f.a.q-/-“how-to”)**
+**Disclaimer ;-)**
 
-[How do I roll for initiative?](#when-i-roll-for-initiative,-i-get-this-weird-number-that-is-greater-than-basic-speed.)	[55](#when-i-roll-for-initiative,-i-get-this-weird-number-that-is-greater-than-basic-speed.)
-
-[When I roll for initiative, I get this weird number that is greater than basic speed.](#when-i-roll-for-initiative,-i-get-this-weird-number-that-is-greater-than-basic-speed.)	[55](#when-i-roll-for-initiative,-i-get-this-weird-number-that-is-greater-than-basic-speed.)
-
-[As a player, how do I roll a Perception check?](#as-a-player,-how-do-i-roll-a-perception-check?)	[55](#as-a-player,-how-do-i-roll-a-perception-check?)
-
-[How do I request a Perception roll from my players?](#how-do-i-request-a-perception-roll-from-my-players?)	[56](#how-do-i-request-a-perception-roll-from-my-players?)
-
-[What data paths can I use when building a Foundry roll?](#what-data-paths-can-i-use-when-building-a-foundry-roll?)	[57](#what-data-paths-can-i-use-when-building-a-foundry-roll?)
-
-[How do I request a “Blind” Perception roll?  I don’t want my players to know if they have succeeded](#how-do-i-request-a-“blind”-perception-roll?-i-don’t-want-my-players-to-know-if-they-have-succeeded)	[58](#how-do-i-request-a-“blind”-perception-roll?-i-don’t-want-my-players-to-know-if-they-have-succeeded)
-
-[How do I ask a specific player for a roll / blindroll?](#how-do-i-ask-a-specific-player-for-a-roll-/-blindroll?)	[59](#how-do-i-ask-a-specific-player-for-a-roll-/-blindroll?)
-
-[Can I apply a global modifier to everyone’s next roll?](#can-i-apply-a-global-modifier-to-everyone’s-next-roll?)	[60](#can-i-apply-a-global-modifier-to-everyone’s-next-roll?)
-
-[How can I roll against a RollTable using the Modifier Bucket in a “script” macro?](#how-can-i-roll-against-a-rolltable-using-the-modifier-bucket-in-a-“script”-macro?)	[61](#how-can-i-roll-against-a-rolltable-using-the-modifier-bucket-in-a-“script”-macro?)
-
-[Can I add the Modifier Bucket to the RollTable formula (without making a macro)?  (e.g. Reaction tables)](#can-i-add-the-modifier-bucket-to-the-rolltable-formula-\(without-making-a-macro\)?-\(e.g.-reaction-tables\))	[61](#can-i-add-the-modifier-bucket-to-the-rolltable-formula-\(without-making-a-macro\)?-\(e.g.-reaction-tables\))
-
-[**Modules**](#modules)	**[61](#modules)**
-
-[Token Tooltip Alt](#token-tooltip-alt)	[62](#token-tooltip-alt)
-
-[Dice so Nice\!](#dice-so-nice!)	[64](#dice-so-nice!)
-
-[Chat Portrait](#chat-portrait)	[64](#chat-portrait)
-
-[It is an Alpha (maybe a Beta?)\!](#it-is-an-alpha-\(maybe-a-beta?\)!)	[**64**](#it-is-an-alpha-\(maybe-a-beta?\)!)
-
-[Chrome vs Firefox](#chrome-vs-firefox)	[64](#chrome-vs-firefox)
-
-[Form vs Function](#form-vs-function)	[64](#form-vs-function)
-
-[TO DO.  What is “on the list”?](#to-do.-what-is-“on-the-list”?)	[65](#to-do.-what-is-“on-the-list”?)
-
-[Disclaimer ;-)](#disclaimer-;-\))	[**68**](#disclaimer-;-\))
-
-[**Legal**](#legal)	**[69](#legal)**
+**Legal**
 
 ---
 
-## Links {#links}
+## Links
 
 If you have questions, join our Discord channel, GURPS \#vtt-foundry: [https://discord.gg/6xJBcYWyED](https://discord.gg/6xJBcYWyED) or the \#gurps channel on Foundry.
 
