@@ -29,10 +29,10 @@ To help to improve the User Guide and make it easier to update, manage, and sear
 
 **[Videos](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#videos)** [(Playlist)](https://www.youtube.com/watch?v=YstMNNLwKBM&list=PLqckpAfDuMM_ohn1EzZHdeKf7FXxLFUpD)
 
-**[Installing the Game Aid](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#installing-the-game-aid-installing-the-game-aid)**
-* [Configuring Foundry to handle PDFs](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#configuring-foundry-to-handle-pdfs-configuring-foundry-to-handle-pdfs)
+**[Installing the Game Aid](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#installing-the-game-aid)**
+* [Configuring Foundry to handle PDFs](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#configuring-foundry-to-handle-pdfs)
 
-**[Getting Started](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#getting-started--getting-started)**
+**[Getting Started](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#getting-started)**
 * [Import characters from the GURPS CharacterSheet (GCS)](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#import-characters-from-the-gurps-charactersheet-gcs-import-characters-from-the-gurps-charactersheet-gcs)
 * [Import characters from the GURPS Character Assistant (GCA)](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#import-characters-from-the-gurps-character-assistant-gca-import-characters-from-the-gurps-character-assistant-gca)
 * [Special Export Location](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#special-export-location-special-export-location)
