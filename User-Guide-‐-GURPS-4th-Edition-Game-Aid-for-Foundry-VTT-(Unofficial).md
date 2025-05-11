@@ -23,7 +23,7 @@ PDFoundry is no longer supported in Foundry V10+.   Check out the [Configuring F
 ## *Helper’s note (Moving the User Guide from Google Docs to GitWiki):*  
 To help to improve the User Guide and make it easier to update, manage, and search and use, we've ported the original Google Docs guide over to here on the GitWiki.  Hopefully this will make it easier for the developers and fans to improve this for everyone!
 
-# Contents and section links
+# Contents and Section Links
 
 **[Links](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#links)**
 
