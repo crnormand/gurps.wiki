@@ -291,7 +291,7 @@ NOTE: You will lose all of the data stored in “q”.  Which is fine, we are mo
 
 If you saved your exported characters in the [Special Export Location](#special-export-location), the Game Aid won’t need to display the “Import character data” dialog on subsequent imports.
 
-While our game aid does provide limited editing of the character sheet, it does not do any calculations on the new information.  The limited editing is mainly there so that you (or the player) can add [On-the-Fly formulas](#“on-the-fly”-formulas) and take notes (see [Player entered values](#player-entered-values)).
+While our game aid does provide limited editing of the character sheet, it does not do any calculations on the new information.  The limited editing is mainly there so that you (or the player) can add [On-the-Fly formulas](#on-the-fly-formulas) and take notes (see [Player entered values](#player-entered-values)).
 
 ## How to play
 
