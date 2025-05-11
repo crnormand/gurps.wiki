@@ -690,7 +690,7 @@ NOTE:  Any **On-the-Fly** formula can be sent.  If you can click on it, you can 
 
 ### How to make an **On-the-Fly** “Blind”
 
-As mentioned in the last row of the [**On-the-Fly**](#“on-the-fly”-formulas) formula table above, you can convert many **On-the-Fly** formulas into a Blind Roll (which means the player will not see the result).  Just prepend any **On-the-Fly** formula with “\!”.  For example, sending the chat message:
+As mentioned in the last row of the [**On-the-Fly**](#on-the-fly-formulas) formula table above, you can convert many **On-the-Fly** formulas into a Blind Roll (which means the player will not see the result).  Just prepend any **On-the-Fly** formula with “\!”.  For example, sending the chat message:
 
 	*It is dark, please click this button \[\!PER\]*
 
