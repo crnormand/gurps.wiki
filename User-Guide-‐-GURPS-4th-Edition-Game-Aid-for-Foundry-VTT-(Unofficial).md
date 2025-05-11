@@ -321,7 +321,7 @@ They can modify the FP and HP trackers and other [Resource Trackers](#resource-t
 
 ![image](https://github.com/user-attachments/assets/79b18170-9f98-47ca-8f35-3432fcd3797c)
 
-They can save text (especially [“On-the-Fly” formulas](#“on-the-fly”-formulas)) in the “Quick Note” section:  
+They can save text (especially [“On-the-Fly” formulas](#on-the-fly-formulas)) in the “Quick Note” section:  
 
 ![image](https://github.com/user-attachments/assets/1d464f4a-e8ac-44c3-b2d3-a04020d23a2b)
 
