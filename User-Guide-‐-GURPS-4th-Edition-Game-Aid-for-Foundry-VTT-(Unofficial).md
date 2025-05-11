@@ -99,7 +99,7 @@ To help to improve the User Guide and make it easier to update, manage, and sear
 * [User Recommended Modules](https://github.com/crnormand/gurps/wiki/User-Recommended-Modules)
 
 **[Is it an Alpha (maybe a Beta?)!](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#is-it-an-alpha-maybe-a-beta)**
-* [Chrome/Chromium-Based vs Firefox](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#chrome-vs-firefox)
+* [Chrome/Chromium-Based vs Firefox](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#chromechromium-based-vs-firefox)
 * [Form vs Function](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#form-vs-function)
 * [TO DO.  What is “on the list”?](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#to-do--what-is-on-the-list)
 
