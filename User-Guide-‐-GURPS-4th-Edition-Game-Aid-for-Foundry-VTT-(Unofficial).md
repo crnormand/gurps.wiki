@@ -20,7 +20,7 @@ PDFoundry is no longer supported in Foundry V10+.   Check out the [Configuring F
 
 ![image](https://github.com/user-attachments/assets/c102d849-7aa8-4199-8ba7-ed3ea66c3f13)
 
-## *Author’s note (Moving the User Guide from Google Docs to GitWiki):*  
+## *Helper’s note (Moving the User Guide from Google Docs to GitWiki):*  
 To help to improve the User Guide and make it easier to update, manage, and search and use, we've ported the original Google Docs guide over to here on the GitWiki.  Hopefully this will make it easier for the developers and fans to improve this for everyone!
 
 # Contents and section links
