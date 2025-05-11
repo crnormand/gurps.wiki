@@ -1375,7 +1375,7 @@ Remember, this game aid is in the Beta stage. Be gentle. Join us on [Discord](ht
 
 If you like our work, please support us on GitHub [https://github.com/sponsors/crnormand](https://github.com/sponsors/crnormand) or   
  [support us on Ko-Fi](https://ko-fi.com/crnormand)  
- [![][image81]](https://ko-fi.com/crnormand)
+ [![image](https://github.com/user-attachments/assets/ab786f49-9468-4d2a-ba3d-e15dedbc1f5f)](https://ko-fi.com/crnormand)
 
 ## Legal {#legal}
 
