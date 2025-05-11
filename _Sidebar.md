@@ -50,8 +50,9 @@
    * [Light with equipment](https://github.com/crnormand/gurps/wiki/Useful-OTFs#light-control-examples)
    * [Skill Defaults for Rogue](https://github.com/crnormand/gurps/wiki/Useful-OTFs#skill-defaults-for-rogue)
 10. [User Recommended Modules](https://github.com/crnormand/gurps/wiki/User-Recommended-Modules)
+11. [Animation Libraries](https://github.com/crnormans/gurps/wiki/Animation-Libraries)
+   * [Install](https://github.com/crnormand/gurps/wiki/Animation-Libraries#installation)
 11. [Animation Libraries](https://github.com/crnormand/gurps/wiki/Animation-Libraries)
    * [Install](https://github.com/crnormand/gurps/wiki/Animation-Libraries#installation)
    * [Animation Updates](https://github.com/crnormand/gurps/wiki/Animation-Libraries#updates)
    * [New Animation Mods](https://github.com/crnormand/gurps/wiki/Animation-Libraries#adding-new-animation-mods)
-12.
