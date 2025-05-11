@@ -205,7 +205,7 @@ This game system expects that you will create and maintain your characters in an
 
 The Game Aid has some editing functions, but due to the complexity of GURPS, it will leave all of the complex character creation rules to the applications that have been developed (for years\!) specifically to handle them.  
 
-To use your characters in Foundry, it is best if you first create them in GCS or GCA, and then export them to Foundry.   GMs can use the [Mook Generator (how to create NPCs)](#mook-generator-\(how-to-create-npcs\)) to create simple NPCs in Foundry.
+To use your characters in Foundry, it is best if you first create them in GCS or GCA, and then export them to Foundry.   GMs can use the [Mook Generator (how to create NPCs)](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#mook-generator-how-to-create-npcs)) to create simple NPCs in Foundry.
 
 ### Import characters from the GURPS CharacterSheet (GCS)
 
