@@ -1371,7 +1371,7 @@ My current TODO list, in no particular order (and this is my “dev speak”, so
 
 ## Disclaimer ;-) {#disclaimer-;-)}
 
-Remember, this game aid is in the Beta stage. Be gentle. Join us on [Discord](https://discord.com/invite/hWHbuvF) with suggestions / advice / questions / complaints. 
+Remember, this game aid is in the Beta stage. Be gentle. Join us on [Discord](https://discord.gg/VzybymD8z6) in the  with suggestions / advice / questions / complaints. 
 
 If you like our work, please support us on GitHub [https://github.com/sponsors/crnormand](https://github.com/sponsors/crnormand) or   
  [support us on Ko-Fi](https://ko-fi.com/crnormand)  
