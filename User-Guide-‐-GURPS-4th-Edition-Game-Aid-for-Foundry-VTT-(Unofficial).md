@@ -58,7 +58,7 @@ To help to improve the User Guide and make it easier to update, manage, and sear
 * * [Shield Damage](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#shield-damage)
 
 **[“On-the-Fly” formulas](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#on-the-fly-formulas)**
-* [On-the-Fly formulas](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#on-the-fly-formulas-on-the-fly-formulas-1)
+* [On-the-Fly formulas](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#on-the-fly-formulas1)
 * [On-the-Fly in Chat](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#on-the-fly-in-chat-on-the-fly-in-chat)
 * [Direct execution of One-the-Fly formulas](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#direct-execution-of-one-the-fly-formulas-direct-execution-of-one-the-fly-formulas)
 * [GM Send of On-the-Fly formulas](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#gm-send-of-on-the-fly-formulas-gm-send-of-on-the-fly-formulas)
