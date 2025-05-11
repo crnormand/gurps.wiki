@@ -195,9 +195,9 @@ You can add more PDFs either by adding more pages to the current Journal Entry (
 
 **Finally, you MUST make your Journal Entries readable by your players**.   Go to the Journal Entry tab, and right click on the “PDFs” Journal (or whatever you called it).   Select “Configure Ownership” and then select the “All Players” pulldown, pick “Observer” and then click “Save Changes”.   NOTE:  If you created multiple Journal Entries for your PDFs (instead of adding them as separate pages to the “PDF” journal entry), you will need to change the permission on ALL of the PDF Journal Entries.
 
-Now all “Ref” columns in the character sheets and [**On-the-Fly**](#“on-the-fly”-formulas) entries like: “\[PDF:B101\]” can open to the PDF.
+Now all “Ref” columns in the character sheets and [**On-the-Fly**](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#on-the-fly-formulas) entries like: “\[PDF:B101\]” can open to the PDF.
 
-NOTE:   If you are adding non-reference PDFs, just leave the “Page Offset” and “Book Code” fields blank.   You only need to provide a “Book Code” for PDFs that you want to provide as references on the character sheet, or accessible through [**On-the-Fly**](#“on-the-fly”-formulas) formulas.
+NOTE:   If you are adding non-reference PDFs, just leave the “Page Offset” and “Book Code” fields blank.   You only need to provide a “Book Code” for PDFs that you want to provide as references on the character sheet, or accessible through [**On-the-Fly**](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#on-the-fly-formulas) formulas.
 
 ## Getting started
 
