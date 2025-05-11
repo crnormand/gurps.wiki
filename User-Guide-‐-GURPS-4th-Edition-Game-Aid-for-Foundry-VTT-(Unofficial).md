@@ -1012,7 +1012,8 @@ Which will appear in everyone’s chat log as:
 	*It is dark, please click this button \[\!PER\]*
 
 Which will appear in everyone’s chat log as:  
-![][image50]
+
+![image](https://github.com/user-attachments/assets/1419a620-fd2c-4828-b486-a6f1ac8fba87)
 
 ~~4\. You can have your players use the Foundry chat roll function, with the following formula:~~
 
