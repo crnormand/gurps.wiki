@@ -118,7 +118,7 @@ If you like our work, please consider supporting our work:
 
 Lastly, you can email me at nose66 (at) bellsouth.net (but I would prefer if you used Discord).
 
-## Videos {#videos}
+## Videos
 
 The complete “How to” playlist: [https://bit.ly/3c02xpa](https://bit.ly/3c02xpa)
 
@@ -133,7 +133,7 @@ How to use the /anim chat command: [https://www.youtube.com/watch?v=BAyko-unrEQ]
 
 Playlist of [Release/Features videos for the GURPS Game Aid](https://www.youtube.com/playlist?list=PLqckpAfDuMM_aPwcgfADVTlgUrlF_AD5t) 
 
-## Installing the Game Aid {#installing-the-game-aid}
+## Installing the Game Aid
 
 Our Game Aid can now be legally installed from the Foundry (as of 5/4/2021).   Open Foundry and click on the “Game Systems” tab, and then the “Install System” button:
 
@@ -147,7 +147,7 @@ Click the “Install” button and you are good to go\!  You will be notified if
 
 ### 
 
-### Configuring Foundry to handle PDFs {#configuring-foundry-to-handle-pdfs}
+### Configuring Foundry to handle PDFs
 
 NOTE:   PDFoundry no longer works with Foundry V10, and will cause your world to error out.   You MUST uninstall PDFoundry.     
 In order for the GURPS Game Aid to display the game references links (usually seen on the character sheets):   
@@ -194,7 +194,7 @@ Now all “Ref” columns in the character sheets and [**On-the-Fly**](#“on-th
 
 NOTE:   If you are adding non-reference PDFs, just leave the “Page Offset” and “Book Code” fields blank.   You only need to provide a “Book Code” for PDFs that you want to provide as references on the character sheet, or accessible through [**On-the-Fly**](#“on-the-fly”-formulas) formulas.
 
-## Getting started  {#getting-started}
+## Getting started
 
 This game system expects that you will create and maintain your characters in an external program such as GURPS Character Sheet (GCS) [https://gurpscharactersheet.com](https://gurpscharactersheet.com) or GURPS Character Assistant (GCA) [http://www.sjgames.com/gurps/characterassistant/](http://www.sjgames.com/gurps/characterassistant/).
 
@@ -202,13 +202,13 @@ The Game Aid has some editing functions, but due to the complexity of GURPS, it 
 
 To use your characters in Foundry, it is best if you first create them in GCS or GCA, and then export them to Foundry.   GMs can use the [Mook Generator (how to create NPCs)](#mook-generator-\(how-to-create-npcs\)) to create simple NPCs in Foundry.
 
-### Import characters from the GURPS CharacterSheet (GCS) {#import-characters-from-the-gurps-charactersheet-(gcs)}
+### Import characters from the GURPS CharacterSheet (GCS)
 
 **You no longer need to export your character from GCS\!\!\!**    
 
 The GURPS Game Aid can read the *.gcs* files directly.  Just select the *.gcs* file from the import dialog.
 
-### Import characters from the GURPS Character Assistant (GCA) {#import-characters-from-the-gurps-character-assistant-(gca)}
+### Import characters from the GURPS Character Assistant (GCA)
 
 To export from GCA, you must copy the export script from your Foundry data directory (or our online ZIP file) to the GCA “sheets” directory.  
 
@@ -237,7 +237,7 @@ You can save the file anywhere, but check out [Special Export Location](#special
 
 NOTE: The Fantasy Grounds XML export is no longer supported.  Please use the new “export to Foundry VTT.gce” script.
 
-### Special Export Location {#special-export-location}
+### Special Export Location
 
 Our Game Aid has the ability to re-import characters without prompting for the file name if they are saved in a “Special” location.
 
@@ -254,7 +254,7 @@ C:/Documents/Personal/FoundryVTT/Data/characters/homegame or C:/Documents/Person
 
 After your initial import of the character (which will ask for a file location), the Game Aid will be able to detect that the file is in a well known (and safe) location, and can re-import it without bringing up the file dialog.
 
-### Importing into Foundry {#importing-into-foundry}
+### Importing into Foundry
 
 Now that you have exported your characters, you must create a new Actor.  Start Foundry and open your world.  If you do not have a world yet, click on the “Game Worlds” tab, and then click the “Create World” button at the bottom.  Give your world a title and data path name (which should not have spaces).  Select the “GURPS 4th Edition Game Aid (Unofficial)” game system and press the “Create World” button at the bottom.
 
@@ -288,11 +288,11 @@ If you saved your exported characters in the [Special Export Location](#special-
 
 While our game aid does provide limited editing of the character sheet, it does not do any calculations on the new information.  The limited editing is mainly there so that you (or the player) can add [On-the-Fly formulas](#“on-the-fly”-formulas) and take notes (see [Player entered values](#player-entered-values)).
 
-## How to play {#how-to-play}
+## How to play
 
 Once all of your characters are imported into the system, you can play.  We have a [Players Guide](https://youtu.be/x-xD39x_JQw) video to help you get you started.
 
-### Character Sheet {#character-sheet}
+### Character Sheet
 
 If you are familiar with GCS, then you will recognize the character sheet.  [Rich Wilkes](https://github.com/richardwilkes) gave me permission to use his HTML format, so I did.  Shamelessly ;-)  If you have not used GCS, I highly recommend it.  It is a free, cross platform (Windows, Mac and Linux) program and has been in active development for 21+ years. [https://gurpscharactersheet.com](https://gurpscharactersheet.com)  (and no, I am not getting paid for this promotion, I just really like it)
 
@@ -308,7 +308,7 @@ Left click on the button to “roll” that attribute.  You will see a message i
 
 You can roll Attributes, Dodge values, Weapon attacks (Lvl), Parry, Damage, Skills (SL), etc., anything yellow that looks like a button when you hover over it.
 
-#### Player entered values {#player-entered-values}
+#### Player entered values
 
 A player can edit their character sheet to store / remember various things.   These values are NOT overwritten by the character import.
 
@@ -330,7 +330,7 @@ And remember, “User Created” Equipment and Notes are NOT overwritten by a ch
 
 A user can also drag and drop Equipment, Skills, Spells, Advantages, etc. to rearrange the lists.   However, this change in order WILL be overwritten by the next import.
 
-### Modifier Bucket {#modifier-bucket}
+### Modifier Bucket
 
 You will also notice a few things highlighted in orange. If you hover your mouse over them, they will also change to look like a button:  
 
@@ -356,7 +356,7 @@ You can remove any current modifiers by clicking on them. You can add commonly u
 
 If you are the GM, you can send your modifier bucket to another player. This can be useful if a new player does not know all of the modifiers that could affect their roll. The GM can build up their own modifier bucket, and then click the player name to send it to them, this will replace their current modifier bucket but you can hold CTRL/CMD when sending a modifier bucket to *add* to their current one. The player’s modifier buckets will be whispered to you in the Chat log.
 
-### System Settings {#system-settings}
+### System Settings
 
 To view the system settings available, open the “Game Settings” tab, and click on “Configure Settings”.   On the “Configure Game Settings” window, click on the “System Settings” to bring up the GURPS specific settings.
 
@@ -364,19 +364,19 @@ To view the system settings available, open the “Game Settings” tab, and cli
 
 There are a few User Interface settings available to everyone, and a HUGE list of settings available to the GM.    We try our best to provide as many options as we can, so you can play “Your GURPS, Your Way”.
 
-## You are done\!  You can go play now. {#you-are-done!-you-can-go-play-now.}
+## You are done\!  You can go play now.
 
 That is the basics for using our Game Aid.  You really don’t need to know more.   You can watch our [Getting Started](https://www.youtube.com/watch?v=YstMNNLwKBM) video or [Players Guide](https://www.youtube.com/watch?v=x-xD39x_JQw) video to see it in action.
 
 The following sections are about advanced features, like Resource Tackers, “On-the-Fly” formulas or chat commands and macros, or features specifically for the GM (damage calculator).
 
-## Resource Trackers {#resource-trackers}
+## Resource Trackers
 
 The Full (GCS) character sheet and the Combat sheet both contain four "resource trackers" \-- widgets whose job it is to view and manage quantities that increase or decrease with use. This is meant as a generic way to track resources important to the character.
 
 These resources could be physical objects, such as crossbow bolts, bullets, or magic beans, or abstract quantities like control points (from [Fantastic Dungeon Grappling](https://gamingballistic.com/product/fantastic-dungeon-grappling-pdf-dfrpg/)), Quintessence Points ("The Fifth Attribute", [Pyramid 3/120](http://www.warehouse23.com/products/pyramid-number-3-slash-120-alternate-gurps-v)), or Destiny Points ([Monster Hunters](http://www.sjgames.com/gurps/books/monsterhunters/)).
 
-### User Interface {#user-interface}
+### User Interface
 
 This is what the Resource Trackers look like on the character sheet:
 
@@ -390,7 +390,7 @@ You'll also see text like 'Normal' below the input buttons and field. This is in
 
 ![image](https://github.com/user-attachments/assets/60f2fb8d-370c-4526-9b88-646c4d2af86e)
 
-### Editing the current value {#editing-the-current-value}
+### Editing the current value
 
 *Increment/Decrement Buttons*: You can increment or decrement the count of a tracker by clicking on the \[+\] or \[–\] buttons. Each click increases or decreases the current count by 1\. Holding the Shift key down and clicking will increase or decrease the count by 5\.
 
@@ -402,7 +402,7 @@ You'll also see text like 'Normal' below the input buttons and field. This is in
 
 *Quick Access Ribbon*: If you click into the text area, a popup 'ribbon' will appear with buttons to increase or decrease the current value by 1, 5, or 10, set it to zero (0), or reset it to the current value (useful if you've clicked a number of those buttons but want to cancel the action).
 
-### Customizing the Resource Tracker {#customizing-the-resource-tracker}
+### Customizing the Resource Tracker
 
 The simplest use of the Resource Tracker requires very little setup. It involves naming the resource and optionally setting its maximum value, and some 'thresholds' that serve as rules the tracker uses to display the Status Text and its color.
 
@@ -416,7 +416,7 @@ To edit a tracker, click on its titlebar (it shows a pencil icon) which opens a 
 
 *Copy Template*: This allows you to copy the Resource Tracker configuration from a template defined for this game world. This makes it easy for the GM to define a standard resource that many or all characters should have. Clicking this button will copy the template named in the "Resource Tracker Templates" dropdown list into this specific Resource Tracker. This *overwrites* any current configuration of the selected Resource Tracker.
 
-#### Edit Tracker {#edit-tracker}
+#### Edit Tracker
 
 Clicking the Edit Tracker button opens the Resource Tracker Editor in its own window.
 
@@ -438,7 +438,7 @@ Clicking the Edit Tracker button opens the Resource Tracker Editor in its own wi
 
 *Damage Tracker*: The assumption is that most resources start at a maximum value, and "damage" is represented by *subtracting* from the resource. This is the default behavior and reflects how HP and FP work.   If this checkbox is checked, then "damage" is *added* to the current value (instead of subtracted).   The damage is “tracked”.   This is how the “Control Points” Resource Tracker works (from [Fantastic Dungeon Grappling](https://gamingballistic.com/product/fantastic-dungeon-grappling-pdf-dfrpg/)).
 
-#### Thresholds {#thresholds}
+#### Thresholds
 
 Thresholds are used to set up ranges of values that correlate to a specific status of the resource. This is how you can customize the Status Text and its color in the tracker, and have it update automatically as the resource value increases and decreases.
 
@@ -472,7 +472,7 @@ For each threshold, you need to define the following information:
 
 The trashcan icon is used to delete this threshold.
 
-#### Important Concepts {#important-concepts}
+#### Important Concepts
 
 *Threshold Value*: The threshold value is calculated by applying the *Operator* to the resource maximum and the *Value*.
 
@@ -521,17 +521,17 @@ You could make a Resource Tracker that works like Fatigue, you would create thre
 
 ---
 
-### Typical Uses {#typical-uses}
+### Typical Uses
 
 The following are some examples that you can copy to get some basic Resource Tracker functionality.
 
-#### Ammunition {#ammunition}
+#### Ammunition
 
 Use a resource tracker to track the bullets in a clip or magazine. In this example, the magazine contains 22 bullets. You want to show the Status Text as "OK" with a green highlight while there are more than 6 bullets in the magazine; as "Running Low" with a yellow highlight if there are 1-6 bullets, and "Empty" with red highlight if the magazine is empty.
 
 ![image](https://github.com/user-attachments/assets/6c03dc1c-2dca-4783-a503-31e8b2f9f208)
 
-#### Shield Damage {#shield-damage}
+#### Shield Damage
 
 Use a resource tracker to track the HP of a shield and have the ability to apply normal damage to the shield instead of the character. Let's assume we are talking about a *Large Shield* (B287) with DR 9, HP 60\.
 
@@ -555,7 +555,7 @@ With this setup, you can drag a damage chat onto this character, and when the AD
 
 ![image](https://github.com/user-attachments/assets/0fc73b53-da5b-438d-9c11-b94a161f1b34)
 
-## “On-the-Fly” formulas {#“on-the-fly”-formulas}
+## “On-the-Fly” formulas
 
 ***This is my favorite feature\!***  If you have played GURPS, then you know it can get very complex (if you let it).  To help facilitate this complexity, the character sheet can parse text fields to create actionable buttons.
 
@@ -607,7 +607,7 @@ NOTE: All of the formats are case insensitive.
 | \[Parry\] \[Block\] | Find the first melee weapon (that is equipped) with a Parry (or Block) level, and roll it. |
 | \[Parry:*text*\] \[Block:*text*\] | Find the first melee weapon with a Parry (or Block) level, that starts with *text*, and roll it. Used when the character is not wielding the first weapon in the list, and you are not using the “Equipped” status of equipment to indicate the active weapon. |
 
-###   On-the-Fly formulas {#on-the-fly-formulas}
+###   On-the-Fly formulas
 
 Besides all of the cool things that you can do (listed above), we have a few more tricks up our sleeve.
 
@@ -637,7 +637,7 @@ IMHO, this is especially useful if you create characters with any of the “Powe
 
 All of the “actionable” things are highlighted in yellow or orange and can be clicked on.
 
-### On-the-Fly in Chat {#on-the-fly-in-chat}
+### On-the-Fly in Chat
 
 As of v0.8.0 anyone can type an On-the-Fly formula into the chat window. Useful if you are trying to help a player make a particular roll.
 
@@ -659,7 +659,7 @@ becomes:
 
 ![image](https://github.com/user-attachments/assets/8b57ec16-6bec-41f9-959b-ea7f8cad1038)
 
-### Direct execution of One-the-Fly formulas {#direct-execution-of-one-the-fly-formulas}
+### Direct execution of One-the-Fly formulas
 
 As of v.0.8.3, you can directly “roll” an **On-the-Fly** formula to have it execute immediately.  You can directly execute **On-the-Fly** formulas from chat, in a rolltable entry, or even a macro.  EX:
 
@@ -671,7 +671,7 @@ Or, to roll them privately (so only you can see the results):
 	/pr \[*otf-formula*\]  
 	/private \[*otf-formula*\]
 
-### GM Send of **On-the-Fly** formulas {#gm-send-of-on-the-fly-formulas}
+### GM Send of **On-the-Fly** formulas
 
 As of v0.8.1, the GM (only) can right mouse click on any clickable/rollable item in a character sheet or Journal entry to be sent as an **On-the-Fly** formula in a chat message.  This can be very useful to help new players determine which roll to execute.
 
@@ -683,7 +683,7 @@ The GM can select to send that **On-the-Fly** formula to Everyone, Everyone as a
 
 NOTE:  Any **On-the-Fly** formula can be sent.  If you can click on it, you can send it.  
 
-### How to make an **On-the-Fly** “Blind” {#how-to-make-an-on-the-fly-“blind”}
+### How to make an **On-the-Fly** “Blind”
 
 As mentioned in the last row of the [**On-the-Fly**](#“on-the-fly”-formulas) formula table above, you can convert many **On-the-Fly** formulas into a Blind Roll (which means the player will not see the result).  Just prepend any **On-the-Fly** formula with “\!”.  For example, sending the chat message:
 
@@ -695,7 +695,7 @@ Which will appear in everyone’s chat log as:
 
 And when the player clicks on that button, it will roll against their active character, and only show the results to the GM(s).
 
-### **On-the-Fly** Roll Tables {#on-the-fly-roll-tables}
+### **On-the-Fly** Roll Tables
 
 Because the chat is parsed for **On-the-Fly** formulas, you can now add **On-the-Fly** formulas to Roll Tables:
 
@@ -709,13 +709,13 @@ As of v0.8.5, you can include direct private rolls.  For example, to create a ta
 
 Which will automatically roll the damage privately so the GM can apply it.
 
-## How to Apply Damage {#how-to-apply-damage}
+## How to Apply Damage
 
 Damage calculation in GURPS can get rather complex.  And honestly, it is just too much to type up, so please watch this video: [how to apply damage](https://www.youtube.com/watch?v=6eaCyacs4N0).      
 
 ![image](https://github.com/user-attachments/assets/f6729e37-4eec-41f1-a020-d33028078946)
 
-## Mook Generator (how to create NPCs) {#mook-generator-(how-to-create-npcs)}
+## Mook Generator (how to create NPCs)
 
 So now you have your characters in the world… but no one to fight.  You need to create a few “mooks” (NPCs).  You can use the character creation tools (GCA/GCS), but for “throw away” or low level NPCs, that seems to be overkill.  Instead, you can create the “mooks” directly in our Game Aid. Check out our [“How to create NPCs”](https://www.youtube.com/watch?v=3Dyfjh0peLI) video.  The GM can type “/mook” in the chat window to bring up the Mook Generator.    
 
@@ -851,11 +851,11 @@ We have added the following chat commands, available to everyone:
 | /w \[\<player name\>\] text /w @ text | Send a whisper to the player (or the owner of the character) or the owners of the selected tokens (@).    |
 | /wait \<milliseconds\> | Delay the execution by X milliseconds.   Useful when creating animation “chains”.   For example, display an attack animation, wait X milliseconds, and then display an explosion animation: /anim axeattack\\\\/wait 1500\\\\/anim bloodsplatter |
 
-#### /anim \- The animation command {#/anim---the-animation-command}
+#### /anim \- The animation command
 
 Yeah, sorry… just haven’t had the time to fill this in yet.   Check out:  [How to use the /anim command](https://www.youtube.com/watch?v=BAyko-unrEQ)
 
-### GM only chat commands: {#gm-only-chat-commands:}
+### GM only chat commands:
 
 | /everyone hp reset /ev fp reset | Reset FP or HP back to max for every player character in the current scene. |
 | :---- | ----- |
@@ -888,7 +888,7 @@ Would create a button, that when clicked would send the \-2 modifier to all of t
 
 To everyone in the chat log.
 
-### Some example chat macros {#some-example-chat-macros}
+### Some example chat macros
 
 The party enters a dark room and you want them to make a Blind roll vs their perception, at a \-4 due to the dim light. Create a “chat” macro like this:
 
@@ -910,12 +910,12 @@ Of course, with the newer commands, the same thing can be accomplished with:
 	/sendmb \[-4 due to dim lighting\]  
 	You have entered a dark room, please click \[\!PER\]
 
-## Writing macros using Javascript {#writing-macros-using-javascript}
+## Writing macros using Javascript
 
 We offer a few utility functions to make it easier to get to the various components of the Actor.     
 Note these functions will search through the lists (even if they are in containers).  
 
-### To find a skill or spell {#to-find-a-skill-or-spell}
+### To find a skill or spell
 
 let skillname \= "Skill\*name and can use \* as a wildcard"  
 let skill \= GURPS.findSkillSpell(actor, skillname)   
@@ -929,7 +929,7 @@ or spells only:
 
 GURPS.findSkillSpell(actor, skillname, false, true) 
 
-### To find a melee or ranged attack {#to-find-a-melee-or-ranged-attack}
+### To find a melee or ranged attack
 
 Let attackname \= “Name and can use \* as a wildcards”  
 let attack \= findAttack(actor, attackname)
@@ -944,16 +944,16 @@ let attack \= findAttack(actor, attackname, false, true)
 
 And YES, I know the parameter works differently than findSkillSpell... sorry, that's what happens when a system evolves over time.
 
-### To find an Advantage or Disadvantage {#to-find-an-advantage-or-disadvantage}
+### To find an Advantage or Disadvantage
 
 Let traitname \= “Name, and can use \* as a wildcards”  
 let ad \= GURPS.findAdDisad(actor, traitname)
 
 ## F.A.Q / “How To”
 
-### How do I roll for initiative?  {#when-i-roll-for-initiative,-i-get-this-weird-number-that-is-greater-than-basic-speed.}
+### How do I roll for initiative?
 
-### When I roll for initiative, I get this weird number that is greater than basic speed. {#when-i-roll-for-initiative,-i-get-this-weird-number-that-is-greater-than-basic-speed.}
+### When I roll for initiative, I get this weird number that is greater than basic speed.
 
 The Game Aid uses the GURPS turn order to determine who goes first in a round.  The GM can roll for initiative using the combat tracker window.  Click the circled button to roll initiative for everyone.  
 
@@ -965,7 +965,7 @@ The character with the highest basic speed goes first, then if tied, the charact
 	Basic Speed: 5.25,  DX: 11,  1d6: 6  \=\>  5.25116  
 	Basic Speed: 6.0,  DX: 12,  1d6: 1  \=\>  6.00121
 
-### As a player, how do I roll a Perception check? {#as-a-player,-how-do-i-roll-a-perception-check?}
+### As a player, how do I roll a Perception check?
 
 Look on your character sheet for an attribute labeled “Perception” (or “Per”) and click the number highlighted in yellow, which may look something like this:  ![image](https://github.com/user-attachments/assets/e5632fa4-7d27-4e14-9ba7-ab440aed5b89) NOTE: This attribute is not displayed on the Simplified character sheet.  Also, your GM might send you a chat message that looks like:  
 
@@ -1225,17 +1225,17 @@ Again, nothing to do with our game aid, but it adds such a nice feature to the c
 
 We have come a long way.  The system is playable, but there are still things we want to add. We try to keep a running list of the things we are working on or the things we have completed, below in [TO DO. What is “on the list”?](#to-do.-what-is-“on-the-list”?).  Feel free to comment below if you have a feature you would like added, or you find a bug. Or make an issue here: [https://github.com/crnormand/gurps/issues](https://github.com/crnormand/gurps/issues) 
 
-### Chrome vs Firefox {#chrome-vs-firefox}
+### Chrome vs Firefox
 
 We have found that the user interface works fine in Chrome.  Unfortunately, there may be some layout issues with Firefox, and we don’t have the time (or the skills) to figure out why.  So for now, we HIGHLY recommend having all of your clients connect using Chrome.
 
 (That said, I’ve had a good experience using the MS Edge browser, which is based on Google’s Chrome, even on Macintosh. — Nick)
 
-### Form vs Function {#form-vs-function}
+### Form vs Function
 
 Or put another way, “looks good” vs “works good”.  This is still a very young project, and as such, we have focused more on the “works good” than “looks good”.  If you notice a visual flaw, feel free to add it as a comment below or add it as an issue here: [https://github.com/crnormand/gurps/issues](https://github.com/crnormand/gurps/issues), but remember, we are still working on getting everything working.
 
-### TO DO.  What is “on the list”? {#to-do.-what-is-“on-the-list”?}
+### TO DO.  What is “on the list”?
 
 My list of TODO items grows constantly.  Once I learn how to do something in Foundry, it makes me think of a new feature I might add. **I am constantly adding to this list… seriously… you might be reading this right now, and I might be editing it.  ;-)**
 
@@ -1369,7 +1369,7 @@ My current TODO list, in no particular order (and this is my “dev speak”, so
 * How to open window for equipment.externallink
 
 
-## Disclaimer ;-) {#disclaimer-;-)}
+## Disclaimer ;-)
 
 Remember, this game aid is in the Beta stage. Be gentle. Join us on [Discord](https://discord.gg/VzybymD8z6) in the [foundry-gga-vtt channel](https://discord.com/channels/228546929494065152/788878698349723669) with suggestions / advice / questions / complaints. 
 
@@ -1377,7 +1377,7 @@ If you like our work, please support us on GitHub [https://github.com/sponsors/c
  [support us on Ko-Fi](https://ko-fi.com/crnormand)  
  [![image](https://github.com/user-attachments/assets/ab786f49-9468-4d2a-ba3d-e15dedbc1f5f)](https://ko-fi.com/crnormand)
 
-## Legal {#legal}
+## Legal
 
 The material presented here is my original creation, intended for use with the [GURPS](http://www.sjgames.com/gurps) system from [Steve Jackson Games](http://www.sjgames.com). This material is not official and is not endorsed by [Steve Jackson Games](http://www.sjgames.com).
 
