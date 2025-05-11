@@ -4,6 +4,8 @@ Release Version 0.17.20 (05/06/2025) Document last edit date: Sep 13, 2022
 
 **The GURPS Game Aid *has* **been updated for Foundry v12\!**
 
+Work on the **V13 update** is currently in progress!
+
 # [GURPS](http://www.sjgames.com/gurps) 4th Edition Game Aid for Foundry VTT (Unofficial)
 
 # “Your GURPS. Your way.”  
@@ -13,12 +15,15 @@ After 5 months of discussions with Steve Jackson Games, we are legally allowed t
 FYI, this Users Guide will never be completely in sync with the release. ;-)  We only have so much free time, and I have always felt that it is more important to get the new features out there, than it is to document the old ones.  However, I do my best to keep adding to this document every chance I get.  I try to make a release video for each release, describing the new features.  If it isn’t documented here, you can check there: [Release/Features videos for the GURPS Game Aid](https://www.youtube.com/playlist?list=PLqckpAfDuMM_aPwcgfADVTlgUrlF_AD5t)    
 *Chris Normand/Nose66 5/4/21*  
 
-## *Author’s note (about Foundry v10 & PDFs):*  
-PDFoundry is no longer supported in Foundry V10.   Check out the [Configuring Foundry to handle PDFs](#configuring-foundry-to-handle-pdfs) section below to learn the new V10+-compatible process.
-
+## *Author’s note (about Foundry v10+ & PDFs):*  
+PDFoundry is no longer supported in Foundry V10+.   Check out the [Configuring Foundry to handle PDFs](#configuring-foundry-to-handle-pdfs) section below to learn the new V10+-compatible process.
 
 ![image](https://github.com/user-attachments/assets/c102d849-7aa8-4199-8ba7-ed3ea66c3f13)
 
+## *Author’s note (Moving the User Guide from Google Docs to GitWiki):*  
+To help to improve the User Guide and make it easier to update, manage, and search and use, we've ported the original Google Docs guide over to here on the GitWiki.  Hopefully this will make it easier for the developers and fans to improve this for everyone!
+
+# Contents and section links
 
 **[Links](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#links)**
 
