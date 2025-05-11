@@ -1177,7 +1177,7 @@ And a list of [User Recommended Modules](https://github.com/crnormand/gurps/wiki
 
 ### [Token Tooltip Alt](https://foundryvtt.com/packages/token-tooltip-alt/)
 
-	We have built a configuration for Token Tooltip Alt.  The GMs and owners will see the full layout, Players will only see a text representation of the NPC’s status.
+We have built a configuration for Token Tooltip Alt.  The GMs and owners will see the full layout, Players will only see a text representation of the NPC’s status.
 
 We set it up so that it displays:  
 Current HP/Max HP  
