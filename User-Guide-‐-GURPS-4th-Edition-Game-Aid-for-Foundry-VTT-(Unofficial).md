@@ -1231,7 +1231,7 @@ Again, nothing to do with our game aid, but it adds such a nice feature to the c
 
 We have come a long way.  The system is playable, but there are still things we want to add. We try to keep a running list of the things we are working on or the things we have completed, below in [TO DO. What is “on the list”?](#to-do.-what-is-“on-the-list”?).  Feel free to comment below if you have a feature you would like added, or you find a bug. Or make an issue here: [https://github.com/crnormand/gurps/issues](https://github.com/crnormand/gurps/issues) 
 
-### Chrome vs Firefox
+### Chrome/Chromium-based vs Firefox
 
 We have found that the user interface works fine in Chrome.  Unfortunately, there may be some layout issues with Firefox, and we don’t have the time (or the skills) to figure out why.  So for now, we HIGHLY recommend having all of your clients connect using Chrome.
 
