@@ -1,4 +1,4 @@
-Release Version 0.17.20 (05/06/2025) Document last edit date: Sep 13, 2022
+Release Version 0.17.20 (05/06/2025) Document last edit date: Sep 13, 2022 (minor edits during move from Google Docs May 11, 2025)
 
 **(this document is currently being imported from the Google Doc version as at May 10, 2025)**
 
