@@ -872,7 +872,7 @@ Yeah, sorry… just haven’t had the time to fill this in yet.   Check out:  [H
 | /sendmb \[OtF mod\] \<playernames\> | As above, but only send the OtF modifier formula to the named players. If a player name contains a space, it must be surrounded by single or double quotes. |
 | /show \<attributes\> /show \<skill names\> /show move /show speed /show fright | Show those attributes (or skill levels) for all of the Actors in the current scene.   Very useful for the GM to find who has the best PER value (or Stealth, etc.).    The values reported to the chat log are clickable, so you can click on each button to roll that attribute (or skill) for that particular character. You may enter multiple values on a single /show command: /show per /show per stealth /show move per fright acrobatics stealth ![][image60] |
 
-### Multiple chat commands on a single line {#multiple-chat-commands-on-a-single-line}
+### Multiple chat commands on a single line
 
 You can put multiple chat commands on a single line by using **\\\\** to separate the commands.   The **\\\\** acts like a \<newline\>.
 
@@ -883,7 +883,9 @@ For example:
 	\[/sendmb \[-2 Darkness\]\\\\Please roll \[\!PER\]\]
 
 Would create a button, that when clicked would send the \-2 modifier to all of the users, and then show:  
-![][image61]  
+
+![image](https://github.com/user-attachments/assets/f28bca0b-0f0d-446f-bf23-526227496243)
+
 To everyone in the chat log.
 
 ### Some example chat macros {#some-example-chat-macros}
@@ -896,9 +898,12 @@ The party enters a dark room and you want them to make a Blind roll vs their per
 	You have entered a dark room, please click \[\!PER\]
 
 And it will display in their chat log as:  
-![][image62]  
+
+![image](https://github.com/user-attachments/assets/1c07d27c-6d86-47ea-891f-39530426eebc) 
+
 And each player’s Modifier Bucket will look like:  
-![][image63]
+
+![image](https://github.com/user-attachments/assets/43bbdc1c-8ca9-4562-8ef3-f7aa3ed77c22)
 
 Of course, with the newer commands, the same thing can be accomplished with:
 
@@ -944,14 +949,15 @@ And YES, I know the parameter works differently than findSkillSpell... sorry, th
 Let traitname \= “Name, and can use \* as a wildcards”  
 let ad \= GURPS.findAdDisad(actor, traitname)
 
-## F.A.Q / “How To” {#f.a.q-/-“how-to”}
+## F.A.Q / “How To”
 
 ### How do I roll for initiative?  {#when-i-roll-for-initiative,-i-get-this-weird-number-that-is-greater-than-basic-speed.}
 
 ### When I roll for initiative, I get this weird number that is greater than basic speed. {#when-i-roll-for-initiative,-i-get-this-weird-number-that-is-greater-than-basic-speed.}
 
 The Game Aid uses the GURPS turn order to determine who goes first in a round.  The GM can roll for initiative using the combat tracker window.  Click the circled button to roll initiative for everyone.  
-![][image64]
+
+![image](https://github.com/user-attachments/assets/05ba9a37-155d-4540-a281-1953a7db33cd)
 
 The character with the highest basic speed goes first, then if tied, the character with the highest DX, and then finally, a 1d6 roll.  This is evaluated from this formula: "@basicspeed.value \+ (@attributes.DX.value / 10000\) \+ (1d6 / 100000)".  Which combines all of those tests into a single number.  Example:
 
@@ -961,30 +967,35 @@ The character with the highest basic speed goes first, then if tied, the charact
 
 ### As a player, how do I roll a Perception check? {#as-a-player,-how-do-i-roll-a-perception-check?}
 
-Look on your character sheet for an attribute labeled “Perception” (or “Per”) and click the number highlighted in yellow, which may look something like this:  ![][image65] NOTE: This attribute is not displayed on the Simplified character sheet.  Also, your GM might send you a chat message that looks like:  
-![][image66]
+Look on your character sheet for an attribute labeled “Perception” (or “Per”) and click the number highlighted in yellow, which may look something like this:  ![image](https://github.com/user-attachments/assets/e5632fa4-7d27-4e14-9ba7-ab440aed5b89) NOTE: This attribute is not displayed on the Simplified character sheet.  Also, your GM might send you a chat message that looks like:  
+
+![image](https://github.com/user-attachments/assets/a8d3c214-dbb7-48d1-b39b-18a967946d7d)
 
 If you move your mouse over it, it will become a button that you can press to roll against your character’s Perception (PER) value.  
-![][image67]
 
-### How do I request a Perception roll from my players? {#how-do-i-request-a-perception-roll-from-my-players?}
+![image](https://github.com/user-attachments/assets/cac4f800-226e-47cb-b5f2-4dfec9f52533)
+
+### How do I request a Perception roll from my players?
 
 As the GM, you have a few options. 
 
 1\. You can ask them to click the PER attribute on their characters sheets.  NOTE: The Simplified character sheet does not have a PER attribute.
 
 2\. You can right click on the PER attribute of ANY of the other character sheets, and select “To Everyone” when the following dialog appears:  
- ![][image68]
+
+![image](https://github.com/user-attachments/assets/b10f788a-b81e-4d57-9536-3dd4be46b383)
 
 This will create a “button” in everyone’s chat log:  
-![][image66]
+
+![image](https://github.com/user-attachments/assets/821d9ccd-0841-4a92-963a-250c6c3fbf3a)
 
 And when they hover their mouse over it, it will appear as a button which they can click:  
-![][image67]
+
+![image](https://github.com/user-attachments/assets/20357cc3-8e72-46d3-93b9-4b67eafaa24d)
 
 If you select “Blindroll to Everyone” it will display this in everyone’s chat log:
 
-![][image69]
+![image](https://github.com/user-attachments/assets/35297676-572e-458c-9fec-8ebba8e802a7)
 
 And if they click on it, it will whisper the results to the GM and they will not be able to see the results (i.e. “Blind”).
 
@@ -993,7 +1004,8 @@ And if they click on it, it will whisper the results to the GM and they will not
 	*You have just entered a new room, please click this button \[PER\]*
 
 Which will appear in everyone’s chat log as:  
-![][image70]
+
+![image](https://github.com/user-attachments/assets/e56597d0-870a-4b01-8b2a-6a42ce150035)
 
 3a.  You can send a chat message and include the On-the-Fly formula \[**\!**PER\] (or \[**\!**Per\]).  This will request a Blind Roll from the players (a roll where they do not see the result).  For example:
 
@@ -1014,7 +1026,7 @@ Don’t do this. Instead your players can roll Perception for themselves by ente
 	 or  
 /r \[Per\]
 
-### What data paths can I use when building a Foundry roll? {#what-data-paths-can-i-use-when-building-a-foundry-roll?}
+### What data paths can I use when building a Foundry roll?
 
 As per [https://foundryvtt.com/article/dice/](https://foundryvtt.com/article/dice/) you can add “attributes” from your character to a roll formula.  We support the following data paths:
 
@@ -1045,20 +1057,24 @@ equippedblock \- the block value of the first equipped “weapon” (shield)
 
 NOTE: You will probably only need to know these values if you are using a module (like [Token Tooltip Alt](https://foundryvtt.com/packages/token-tooltip-alt/)).
 
-### How do I request a “Blind” Perception roll?  I don’t want my players to know if they have succeeded {#how-do-i-request-a-“blind”-perception-roll?-i-don’t-want-my-players-to-know-if-they-have-succeeded}
+### How do I request a “Blind” Perception roll?  I don’t want my players to know if they have succeeded
 
 As the GM, you can:  
 1\. Right click on the PER attribute of ANY of the other character sheets, and select “Blindroll to Everyone” when the following dialog appears:  
-![][image68]  
+
+![image](https://github.com/user-attachments/assets/1c5330e3-c380-4b71-8c9d-44c69c8ec9fd)
+
 This will create a “button” in everyone’s chat log:  
-![][image71]
+
+![image](https://github.com/user-attachments/assets/e82416d3-5c1b-4532-84ca-5020aee58dab)
 
 2\. Send a chat message and include the On-the-Fly formula \[\!PER\] (or \[\!Per\]).  For example:
 
 	*Your skin starts to crawl as you enter the hallway \[\!PER\]*
 
 Which will appear as:  
-![][image72]
+
+![image](https://github.com/user-attachments/assets/7e8eb01c-acab-4e96-9d84-3cd4f908a55b)
 
 ~~3\. Have your players use the Foundry chat blind roll function, with the following formula:~~
 
@@ -1072,12 +1088,12 @@ Don’t do this. Instead your players can Blind roll Perception for themselves b
 	 or  
 /r \[\!Per\]
 
-### How do I ask a specific player for a roll / blindroll? {#how-do-i-ask-a-specific-player-for-a-roll-/-blindroll?}
+### How do I ask a specific player for a roll / blindroll?
 
 As the GM, you can:  
 	1\. Open the player’s character sheet and right click on the rollable (yellow) or modifier (orange) that you want to send. The “Send Formula” dialog will appear:
 
-![][image73]
+![image](https://github.com/user-attachments/assets/5f80af57-1ef4-47e8-bbac-7ed3033bd8fd)
 
 With options to send to this specific player (as a whisper) as a roll or a blindroll.
 
@@ -1087,7 +1103,7 @@ With options to send to this specific player (as a whisper) as a roll or a blind
 
 Which will appear in Chris’s chat log as:
 
-![][image74]
+![image](https://github.com/user-attachments/assets/685f0a75-329d-473a-adfb-855d79e650fe)
 
 	~~3\. Have the player use the Foundry chat roll function~~
 
@@ -1101,12 +1117,12 @@ Don’t do this.  Instead your players can roll Dodge for themselves by entering
 	 or  
 /r \[Dodge\]
 
-### Can I apply a global modifier to everyone’s next roll? {#can-i-apply-a-global-modifier-to-everyone’s-next-roll?}
+### Can I apply a global modifier to everyone’s next roll?
 
 Yes. 	  
 	1\. You can create/build up the modifier in your bucket, and then use the “Send your Modifier Bucket” buttons on the Modifier tooltip:
 
-![][image75]
+![image](https://github.com/user-attachments/assets/3e99caaf-1573-4da5-bd6e-c8750669ff32)
 
 2\. You can send the modifier in the chat, and the players can click on it if necessary.  Of course, this doesn’t automatically apply it to their bucket, but it does make it available for everyone.  For example, you can send the chat message:
 
@@ -1114,7 +1130,7 @@ Yes.
 		  
 	Which will appear in everyone’s chat log as:
 
-![][image76]
+![image](https://github.com/user-attachments/assets/40a5946f-d012-438f-b5c4-7e34d4c8dd51)
 
 And the players can click on it as needed.
 
@@ -1130,7 +1146,7 @@ Of course, with the newer chat commands, the same thing can be accomplished with
 
 	/sendmb \[-2 due to poor footing\]
 
-### How can I roll against a RollTable using the Modifier Bucket in a “script” macro? {#how-can-i-roll-against-a-rolltable-using-the-modifier-bucket-in-a-“script”-macro?}
+### How can I roll against a RollTable using the Modifier Bucket in a “script” macro? 
 
 To roll against the “Critical Head Blow” table, create a “script” macro (not a “chat macro”) and enter:
 
@@ -1141,13 +1157,13 @@ And if you want to clear the Modifier Bucket after the roll, just add:
 
 GURPS.ModifierBucket.clear()
 
-### Can I add the Modifier Bucket to the RollTable formula (without making a macro)?  (e.g. Reaction tables) {#can-i-add-the-modifier-bucket-to-the-rolltable-formula-(without-making-a-macro)?-(e.g.-reaction-tables)}
+### Can I add the Modifier Bucket to the RollTable formula (without making a macro)?  (e.g. Reaction tables)
 
 Yes\!  You can add "+ @gmod" to add in the global modifier (what is showing in the modifier bucket), or "+ @gmodc" which will add the modifier to the table roll, and then clear it.
 
-![][image77]
+![image](https://github.com/user-attachments/assets/7966b3e6-1540-498c-bed2-6a520b6736a0)
 
-## Modules {#modules}
+## Modules
 
 Here is a list of highly recommended modules:
 
@@ -1156,7 +1172,9 @@ Here is a list of highly recommended modules:
 [Ownership Viewer](https://foundryvtt.com/packages/permission_viewer/)  
 [Pings](https://foundryvtt.com/packages/pings/)
 
-### [Token Tooltip Alt](https://foundryvtt.com/packages/token-tooltip-alt/) {#token-tooltip-alt}
+And a list of [User Recommended Modules](https://github.com/crnormand/gurps/wiki/User-Recommended-Modules)
+
+### [Token Tooltip Alt](https://foundryvtt.com/packages/token-tooltip-alt/)
 
 	We have built a configuration for Token Tooltip Alt.  The GMs and owners will see the full layout, Players will only see a text representation of the NPC’s status.
 
@@ -1182,25 +1200,28 @@ FP \<= 1/3 FP MAX: "Tired"
 If neither wounded or tired, then it will show "OK".  So an NPC that is 1/2 HP and 1/2 FP will still show as "OK" (since the Players wouldn't really know... not in the heart of battle, IMHO)
 
 Of course you can change this yourself... but I warn you... editing the config is dangerous... one small error and nothing displays.  No error, no nothing.  I spent a lot of time trying to get this to work... just so all of you wouldn't have to :grin:  
-![][image78]
+
+![image](https://github.com/user-attachments/assets/4138816f-732d-44aa-9796-78c0a58575d6)
 
 **You can download the configuration (token-tooltip-alt-config.txt) from this [ZIP file](https://drive.google.com/file/d/1vbDb9WtYQiZI78Pwa_TlEvYpJnR_S67B/view?usp=sharing).**  You have to copy the text and paste it into Token Tooltip Alt’s Tooltip Manager by using the “Import” button:  
-![][image79]  
+
+![image](https://github.com/user-attachments/assets/9caa864b-b8f7-43f4-a9d5-2a9fec38ab06)
+
 And make certain that “Custom” is checked\!
 
-### Dice so Nice\! {#dice-so-nice!}
+### Dice so Nice\!
 
 [https://foundryvtt.com/packages/dice-so-nice/](https://foundryvtt.com/packages/dice-so-nice/)   
 This has nothing to do with this game aid.  But it is SUCH A NEAT module, you have to install it.  The game just loses something if you can’t see dice rolling across the table.  Trust me.  It is definitely worth the 10 seconds it takes to install and enable.
 
-### Chat Portrait {#chat-portrait}
+### Chat Portrait
 
 [Chat Portrait | Foundry Virtual Tabletop](https://foundryvtt.com/packages/chat-portrait/)  
 Again, nothing to do with our game aid, but it adds such a nice feature to the chat log:  
-![][image80]  
-,
 
-## It is an Alpha (maybe a Beta?)\! {#it-is-an-alpha-(maybe-a-beta?)!}
+![image](https://github.com/user-attachments/assets/72f2cc04-1518-43db-8632-e061d256900d)
+
+## Is it an Alpha (maybe a Beta?)\!
 
 We have come a long way.  The system is playable, but there are still things we want to add. We try to keep a running list of the things we are working on or the things we have completed, below in [TO DO. What is “on the list”?](#to-do.-what-is-“on-the-list”?).  Feel free to comment below if you have a feature you would like added, or you find a bug. Or make an issue here: [https://github.com/crnormand/gurps/issues](https://github.com/crnormand/gurps/issues) 
 
@@ -1364,4 +1385,4 @@ The material presented here is my original creation, intended for use with the [
 
 This game system DOES NOT provide information contained in paid publications.  It is only intended to allow people to play [GURPS](http://www.sjgames.com/gurps) online using their [GURPS](http://www.sjgames.com/gurps) books/PDFs.
 
-GCS is copyrighted 1998-2021 by Richard A. Wilkes All rights reserved  gurpscharactersheet.com
+GCS is copyrighted 1998-2025 by Richard A. Wilkes All rights reserved  gurpscharactersheet.com
