@@ -30,4 +30,16 @@ The below table shows the GCS data model fields as well as suggested correspondi
 | ModifiedOn | modified_date | jio.Time | modifiedDate | StringField / TimeField (needs discussion) | Date on which character was last modified |
 | ThirdParty | third_party | map[string]any | Special<sup>1</sup> | Special<sup>1</sup> | Used by GCS for non-GCS data |
 
-The GCS Entity struct also
+The GCS Entity struct also makes use of properties which are not written to the file but rather exist only in the initialised Entity. These, alongside their proposed GGA equivalents, are as follows:
+
+| GCS Key | GCS Type | GGA Key | GGA Type | Description |
+| ----- | ----- | ----- | ----- | ----- |
+| LiftingStrengthBonus | fxp.Int | #cache.liftingStrengthBonus | number | Cached lifting strength bonus |
+| StrikingStrengthBonus | fxp.Int | #cache.strikingStrengthBonus | number | Cached striking strength bonus |
+| ThrowingStrengthBonus | fxp.Int | #cache.throwingStrengthBonus | number | Cached throwing strength bonus |
+| DodgeBonus | fxp.Int | #cache.dodgeBonus | number | Cached dodge bonus |
+| ParryBonus | fxp.Int | #cache.parryBonus | number | Cached all-weapon parry bonus |
+| BlockBonus | fxp.Int | #cache.blockBonus | number | Cached all-weapon block bonus |
+| ParryBonusTooltip | string | #cache.parryBonusTooltip | string | Cached all-weapon parry bonus tooltip text |
+| BlockBonusTooltip | string | #cache.blockBonusTooltip | string | Cached all-weapon block bonus tooltip text |
+| features | features | features | 
