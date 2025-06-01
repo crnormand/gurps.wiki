@@ -6,7 +6,7 @@ Document last edit date: Sep 13, 2022 (minor edits during move from Google Docs 
 
 **This document was imported from the Google Docs version as at May 10, 2025**
 
-**The GURPS Game Aid *has* ** been updated for Foundry v13\!**
+**The GURPS Game Aid *has* been updated for Foundry v13\!**
 
 The GURPS Game Aid *has* been updated for Foundry v12\!
 
