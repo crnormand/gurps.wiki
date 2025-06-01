@@ -4,11 +4,11 @@ Release Version 0.18.0 (05/23/2025) FVTT v13 compatible (also compatible with v1
 
 Document last edit date: Sep 13, 2022 (minor edits during move from Google Docs May 11, 2025)
 
-**(this document is currently being imported from the Google Doc version as at May 10, 2025)**
+**This document was imported from the Google Doc version as at May 10, 2025**
+
+**The GURPS Game Aid *has* ** been updated for Foundry v13\!**
 
 **The GURPS Game Aid *has* ** been updated for Foundry v12\!**
-
-Work on the **V13 update** is currently in progress!
 
 # [GURPS](http://www.sjgames.com/gurps) 4th Edition Game Aid for Foundry VTT (Unofficial)
 
