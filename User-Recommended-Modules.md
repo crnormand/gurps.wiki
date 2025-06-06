@@ -137,7 +137,8 @@ Stairways (Teleporter) | https://foundryvtt.com/packages/stairways |  
 Target Recall | https://foundryvtt.com/packages/target-recall |  
 Taskbar | https://foundryvtt.com/packages/foundry-taskbar | Subscription   Required
 Tidy UI - Game Settings | https://foundryvtt.com/packages/tidy-ui_game-settings/ |  
-Token Action HUD Classic | https://foundryvtt.com/packages/token-action-hud/ | Make sure you use this one - Classic
+Token Action HUD Core | https://foundryvtt.com/packages/token-action-hud-core/ | You must also install Token Action HUD GURPS (see below)
+Token Action HUD GURPS | https://foundryvtt.com/packages/token-action-hud-gurps/ | You must also install Token Action HUD Core (see above)
 Token Attacher | https://foundryvtt.com/packages/token-attacher/ |  
 Token Aura Ring | https://foundryvtt.com/packages/token-aura-ring |  
 Token Magic FX | https://foundryvtt.com/packages/tokenmagic/ |  
