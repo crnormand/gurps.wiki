@@ -1,7 +1,7 @@
 # Contents
 
 1. [Home](https://github.com/crnormand/gurps/wiki)
-2. [User Guide](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial))
+2. [**User Guide**](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial))
 3. [Getting Started](https://github.com/crnormand/gurps/wiki/Getting-Started)
    * [Tutorial Videos](https://github.com/crnormand/gurps/wiki/Getting-Started#tutorial-videos)
    * [Installation](https://github.com/crnormand/gurps/wiki/Getting-Started#installing-game-aid-manually)
