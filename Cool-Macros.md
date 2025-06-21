@@ -879,7 +879,8 @@ await token.actor.createEmbeddedDocuments("ActiveEffect", [{
 
 Notes: For Foundry V13+ 
 
-```const effect = token.actor.effects.find( ef => ef.statuses.has("invisible"));
+```
+const effect = token.actor.effects.find( ef => ef.statuses.has("invisible"));
 
 if(effect) return effect.delete()
 
