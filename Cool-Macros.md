@@ -863,9 +863,9 @@ Type: Script
 
 Contributor: TheFabulousIronChef (InexplicableVic on Discord)
 
-Notes: Foundry V12+ 
-
 This script macro toggles invisibility on and off, but the player controlling the token can still see himself or herself. Great fun when your teammates are swinging swords not knowing where you are! 
+
+Notes: For Foundry V12+ 
 
 ```
 const effect = token.actor.effects.find(e => e.getFlag("core", "statusId") === "invisible");
@@ -876,3 +876,16 @@ await token.actor.createEmbeddedDocuments("ActiveEffect", [{
   "flags.core.statusId": "invisible"
 }]);
 ```
+
+Notes: For Foundry V13+ 
+
+```const effect = token.actor.effects.find( ef => ef.statuses.has("invisible"));
+
+if(effect) return effect.delete()
+
+ActiveEffect.create({
+  icon: "icons/svg/invisible.svg",
+  label: "Invisible",
+  name: "Invisible",
+  statuses: ["invisible"]
+}, {parent: token.actor})```
