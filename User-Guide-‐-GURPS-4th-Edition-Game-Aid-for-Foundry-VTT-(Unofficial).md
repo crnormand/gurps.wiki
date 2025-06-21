@@ -1,6 +1,6 @@
 Release Version 0.17.20 (05/06/2025) FVTT v12 compatible
 
-Release Version 0.18.0 (05/23/2025) FVTT v13 compatible (also compatible with v12 currently)
+Release Version 0.18.1 (06/21/2025) FVTT v13 compatible (also compatible with v12 currently)
 
 Document last edit date: Sep 13, 2022 (minor edits during move from Google Docs May 11, 2025)
 
