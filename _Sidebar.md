@@ -32,7 +32,7 @@
    * [Alternate Form](Cool-Macros#alternate-form)
    * [Multiple Quick Contests](Cool-Macros#quick-contest-between-a-single-actor-and-any-number-of-other-actors)
    * [Open/Close Helmet Visor](Cool-Macros#openclose-helmet-visor)
-   * [Invisibility[(https://github.com/crnormand/gurps/wiki/Cool-Macros#invisibilty)
+   * [Invisibility](https://github.com/crnormand/gurps/wiki/Cool-Macros#invisibilty)
 8. [**Advanced Features**](Advanced-Features)
    * [Max Actions Check](https://github.com/crnormand/gurps/wiki/Actions)
    * [Resource Trackers](https://github.com/crnormand/gurps/wiki/Resource-Trackers)
