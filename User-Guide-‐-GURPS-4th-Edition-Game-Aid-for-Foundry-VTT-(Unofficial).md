@@ -84,7 +84,7 @@ To help to improve the User Guide and make it easier to update, manage, and sear
 * [To find a melee or ranged attack](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#to-find-a-melee-or-ranged-attack)
 * [To find an Advantage or Disadvantage](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#to-find-an-advantage-or-disadvantage)
 
-Check out our list of [Cool Marcos](https://github.com/crnormand/gurps/wiki/Cool-Macros) for lots of examples.
+Check out our list of [Cool Macros](https://github.com/crnormand/gurps/wiki/Cool-Macros) for lots of examples.
 
 **[FAQ / “How To”](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#faq--how-to)**
 * [How do I roll for initiative?](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial)#how-do-i-roll-for-initiative)
