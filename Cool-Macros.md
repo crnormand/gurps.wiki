@@ -871,7 +871,7 @@ Example of use:
 The first one creates an OTF button that does 1d burn per point of energy, and costs the caster 1 energy point less -- i.e., a 1d burn fireball would not subtract any energy from the caster's reserves, while a 2d burn would cost the caster 1 point.
 
 The second creates an OTF button that does 1d cr damage per 2 points of energy.
-```
+
 
 ## Toggle Reeling (or Exhausted)
 **Deprecated** -- just select the tokens and run the appropriate chat command: `/st t reeling` or `/st t exhausted`.
