@@ -694,6 +694,81 @@ const roll = async function () {
 roll()
 ```
 
+## Roll Table Dialogue
+Type: Script
+
+Contributor: farmeroz (Discord)
+
+Description: This creates a dialogue to help you choose a roll table and then roll it.  You can set it up to determine whether or not to include the Mod Bucket values in the roll so that's handled automatically when you choose which table to roll on.
+
+```js
+// Define the configuration for each table
+const tableConfig = {
+  "Critical Head Blow Table": { formula: "3d6", useModifierBucket: false },
+  "Critical Hit Table": { formula: "3d6", useModifierBucket: false },
+  "Critical Miss Table": { formula: "3d6", useModifierBucket: false },
+  "Critical Spell Failure Table": { formula: "3d6", useModifierBucket: false },
+ "Unarmed Critical Miss Table": { formula: "3d6", useModifierBucket: false },
+"Fright Check": { formula: "3d6 + @mod", useModifierBucket: true }, 
+"Threshold Calamity Table": { formula: "2d6 + @mod", useModifierBucket: true }, 
+ "Reaction Rolls": { formula: "3d6 + @mod", useModifierBucket: true },
+};
+// Create the HTML for the dropdown menu
+const options = Object.keys(tableConfig).map(name => `<option value="${name}">${name}</option>`).join('');
+const content = `
+  <form>
+    <div class="form-group">
+      <label>Select Roll Table:</label>
+      <select id="roll-table" name="roll-table">
+        ${options}
+      </select>
+    </div>
+  </form>
+`;
+// Create a dialog to select the table and roll
+new Dialog({
+  title: "Roll on Table",
+  content: content,
+  buttons: {
+    roll: {
+      label: "Roll",
+      callback: async (html) => {
+        // Get the selected table name
+        const tableName = html.find('[name="roll-table"]').val();
+       
+        // Get the table configuration
+        const config = tableConfig[tableName];
+       
+        // Prepare the roll formula
+        const formula = config.useModifierBucket
+          ? config.formula
+          : config.formula.replace(" + @mod", ""); // Remove modifier part if not used
+       
+        // Create the roll
+        const r = new Roll(formula, { mod: config.useModifierBucket ? GURPS.ModifierBucket.currentSum() : 0 });
+       
+        // Find the selected roll table and draw a result
+        const table = game.tables.getName(tableName);
+        if (table) {
+          await table.draw({ roll: r });
+        } else {
+          ui.notifications.error(`Table "${tableName}" not found.`);
+        }
+       
+        // Clear the modifier bucket if used
+        if (config.useModifierBucket) {
+          GURPS.ModifierBucket.clear();
+        }
+      }
+    },
+    cancel: {
+      label: "Cancel"
+    }
+  },
+  default: "roll"
+}).render(true);
+```
+
 ## Scale Lighting
 Type: Script
 
