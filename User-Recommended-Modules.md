@@ -83,8 +83,8 @@ Dice So Nice! | https://foundryvtt.com/packages/dice-so-nice/ |  
 Dramatic Roles | https://foundryvtt.com/packages/dramatic-rolls |  
 Dungeon Draw | https://foundryvtt.com/packages/dungeon-draw |  
 Easy Regions | https://foundryvtt.com/packages/easy-regions |  
-Elevation Ruler | https://foundryvtt.com/packages/elevationruler | Replacement for Drag Ruler
-Filepicker+ | https://foundryvtt.com/packages/filepicker-plus | Subscription   Required
+Elevation Ruler | https://foundryvtt.com/packages/elevationruler | V12 only - Replacement for Drag Ruler - GGA handles natively in V13
+Filepicker+ | https://foundryvtt.com/packages/filepicker-plus | Subscription Required
 Find the Culprit | https://foundryvtt.com/packages/find-the-culprit/ | The BEST module conflict or bug finder
 Follow the Leader | https://foundryvtt.com/packages/follow-the-leader |  
 Forien's Copy Environment | https://foundryvtt.com/packages/forien-copy-environment |  
@@ -100,20 +100,20 @@ GURPS Quick Contest | https://foundryvtt.com/packages/gurps-quick-contest |  
 GURPS Quick Reference Character   Sheet | https://foundryvtt.com/packages/gurps-quick-reference-sheet | 
 GURPS Token Shape and Movement | https://foundryvtt.com/packages/gurps-gridless |  
 Hide GM Rolls | https://foundryvtt.com/packages/hide-gm-rolls |  
-Illandril's Token HUD scaler | https://foundryvtt.com/packages/illandril-token-hud-scale |  
+Illandril's Token HUD scaler | https://foundryvtt.com/packages/illandril-token-hud-scale |  Currently V12 Only
 Initiative Double Click | https://foundryvtt.com/packages/initiative-double-click |  
 JB2A Animated Assets | https://foundryvtt.com/packages/JB2A_DnD5e |  
 Levels | https://foundryvtt.com/packages/levels |  
 Macro Wheel | https://foundryvtt.com/packages/macro-wheel | Subscription Required
 Map Canvas | https://foundryvtt.com/packages/map-canvas | Google Maps Javascript API Key Required
-Minimal UI | https://foundryvtt.com/packages/minimal-ui |  
+Minimal UI | https://foundryvtt.com/packages/minimal-ui | V12 Only
 Monk's Active Tile Triggers | https://foundryvtt.com/packages/monks-active-tiles/ |  
 Monk's Bloodsplats | https://foundryvtt.com/packages/monks-bloodsplats |  
 Monk's Combat Marker | https://foundryvtt.com/packages/monks-combat-marker |  
 Monk's Common Display | https://foundryvtt.com/packages/monks-common-display |  
 Monk's Hotbar Expansion | https://foundryvtt.com/packages/monks-hotbar-expansion |  
 Monk's Little Details | https://foundryvtt.com/packages/monks-little-details |  
-Monk's Player Settings | https://foundryvtt.com/packages/monks-player-settings |  
+Monk's Player Settings | https://foundryvtt.com/packages/monks-player-settings | Currently V12 Only
 Monk's Wall Enhancement | https://foundryvtt.com/packages/monks-wall-enhancement |  
 Night Vision (GURPS Game Aid) | https://foundryvtt.com/packages/gurps-night-vision |  
 Nightmare Fuel Bestiaries | https://foundryvtt.com/packages/nightmare-fuel-bestiaries | <a href="https://gaming-ballistic.myshopify.com/products/nightmare-fuel-foundry-vtt-module">Purchase Required from Gaming Ballistic</a>
@@ -135,7 +135,7 @@ Smart Target | https://foundryvtt.com/packages/smarttarget/ |  
 Spotlight Omnisearch | https://foundryvtt.com/packages/spotlight-omnisearch |  
 Stairways (Teleporter) | https://foundryvtt.com/packages/stairways |  
 Target Recall | https://foundryvtt.com/packages/target-recall |  
-Taskbar | https://foundryvtt.com/packages/foundry-taskbar | Subscription   Required
+Taskbar | https://foundryvtt.com/packages/foundry-taskbar | Subscription Required
 Tidy UI - Game Settings | https://foundryvtt.com/packages/tidy-ui_game-settings/ |  
 Token Action HUD Core | https://foundryvtt.com/packages/token-action-hud-core/ | You must also install Token Action HUD GURPS (see below)
 Token Action HUD GURPS | https://foundryvtt.com/packages/token-action-hud-gurps/ | You must also install Token Action HUD Core (see above)
