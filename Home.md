@@ -2,8 +2,8 @@
 
 ## [GURPS](http://www.sjgames.com/gurps/) 4th Edition Game Aid for Foundry VTT (Unofficial)
 
-Current Release Version for Foundry VTT v12 - 0.17.20  
-Current Release Version for Foundry VTT v13 - 0.18.2 (last version to also be compatible currently with v12)
+Current Release Version for Foundry VTT v12 - 0.18.2  
+Current Release Version for Foundry VTT v13 - 0.18.2 (last version to also be compatible currently with v12...maybe)
 
 Wiki has been fully ported from the Google Doc as at 31st May, 2025.
 
