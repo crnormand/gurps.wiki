@@ -1,4 +1,4 @@
-# Contents
+# Wiki Contents
 
 1. [**Home**](https://github.com/crnormand/gurps/wiki)
 2. [**User Guide**](https://github.com/crnormand/gurps/wiki/User-Guide-%E2%80%90-GURPS-4th-Edition-Game-Aid-for-Foundry-VTT-(Unofficial))
