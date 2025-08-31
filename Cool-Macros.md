@@ -578,6 +578,115 @@ async function quickContest() {
 quickContest()
 ```
 
+## Multiple Token Manoeuvre Setting
+
+Type: Script
+
+Contributor: Calliban (Discord) + Boifubá (Discord) for V2 dialog
+
+Select Multiple Tokens (when in combat) and then choose the Manoeuvre to set them all to in one click.
+
+```const maneuvers = [
+  { icon: "systems/gurps/icons/maneuvers/man-nothing.png", name: "Do Nothing" },
+  { icon: "systems/gurps/icons/maneuvers/man-move.png", name: "Move" },
+  { icon: "systems/gurps/icons/maneuvers/man-aim.png", name: "Aim" },
+  { icon: "systems/gurps/icons/maneuvers/man-change-posture.png", name: "Change Posture" },
+  { icon: "systems/gurps/icons/maneuvers/man-evaluate.png", name: "Evaluate" },
+  { icon: "systems/gurps/icons/maneuvers/man-attack.png", name: "Attack" },
+  { icon: "systems/gurps/icons/maneuvers/man-feint.png", name: "Feint" },
+  { icon: "systems/gurps/icons/maneuvers/man-ready.png", name: "Ready" },
+  { icon: "systems/gurps/icons/maneuvers/man-concentrate.png", name: "Concentrate" },
+  { icon: "systems/gurps/icons/maneuvers/man-wait.png", name: "Wait" },
+  { icon: "systems/gurps/icons/maneuvers/man-aoa-determined.png", name: "All-out Attack (Determined)" },
+  { icon: "systems/gurps/icons/maneuvers/man-aoa-double.png", name: "All-out Attack (Double)" },
+  { icon: "systems/gurps/icons/maneuvers/man-aoa-feint.png", name: "All-out Attack (Feint)" },
+  { icon: "systems/gurps/icons/maneuvers/man-aoa-strong.png", name: "All-out Attack (Strong)" },
+  { icon: "systems/gurps/icons/maneuvers/man-aoa-suppress.png", name: "All-out Attack (Suppressing Fire)" },
+  { icon: "systems/gurps/icons/maneuvers/man-move-attack.png", name: "Move and Attack" },
+  { icon: "systems/gurps/icons/maneuvers/man-def-block.png", name: "All-out Defense (Block)" },
+  { icon: "systems/gurps/icons/maneuvers/man-def-dodge.png", name: "All-out Defense (Dodge)" },
+  { icon: "systems/gurps/icons/maneuvers/man-def-parry.png", name: "All-out Defense (Parry)" },
+  { icon: "systems/gurps/icons/maneuvers/man-def-double.png", name: "All-out Defense (Double)" }
+];
+
+function view() {
+  const gridStyle = `
+    display: grid !important;
+    grid-template-columns: repeat(5, 68px) !important;
+    gap: 4px !important;
+    justify-content: start !important;
+    align-content: start !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  `;
+
+  const cards = maneuvers.map(m => `
+    <img src="${m.icon}"
+         alt="${m.name}"
+         title="${m.name}"
+         data-name="${m.name}"
+         class="gurps-man-card"
+         style="width: 64px !important; height: 64px !important; cursor: pointer !important; border: none !important; background: transparent !important; padding: 0 !important; box-sizing: content-box !important;">
+  `).join("");
+
+  return `<div style="${gridStyle}">${cards}</div>`;
+}
+
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+async function applyManeuverToSelection(name) {
+  const selected = canvas.tokens.controlled.slice();
+  if (!selected.length) return ui.notifications.warn("Select one or more tokens first.");
+
+  const originalIds = selected.map(t => t.id);
+
+  try {
+    for (const t of selected) {
+      await t.control({ releaseOthers: true });
+      await sleep(10);
+      await ui.chat.processMessage(`/man ${name}`);
+      await sleep(10);
+    }
+  } finally {
+    canvas.tokens.releaseAll();
+    for (const id of originalIds) {
+      const tok = canvas.tokens.get(id);
+      if (tok) await tok.control({ releaseOthers: false });
+    }
+  }
+}
+
+class ManeuverDialog extends foundry.applications.api.DialogV2 {
+  static DEFAULT_OPTIONS = {
+    ...super.DEFAULT_OPTIONS,
+    buttons: [{ action: "noop", label: "", default: false, callback: () => {} }]
+  };
+  _renderButtons() { return ""; }
+}
+
+const dlg = new ManeuverDialog({
+  window: { title: "GURPS Maneuvers", resizable: false, minimizable: false },
+  content: view()
+}, {
+  id: "gurps-maneuver-picker"
+});
+
+dlg.render({ force: true });
+
+setTimeout(() => {
+  const el = dlg.element;
+  if (!el) return;
+  el.addEventListener("click", async (ev) => {
+    const img = ev.target.closest(".gurps-man-card");
+    if (!img) return;
+    const name = img.dataset.name;
+    await applyManeuverToSelection(name);
+    // NÃO fecha ao clicar
+  });
+}, 50);
+```
+
 ## Open/Close Helmet Visor
 
 Type: Script
