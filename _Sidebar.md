@@ -26,6 +26,7 @@
    * [Melee Spell Strike Handler Template](Cool-Macros#melee-spell-strike-handler-template)
    * [Missile Spell Handler Template](Cool-Macros#missile-spell-handler-template)
    * [Multiple Quick Contests](Cool-Macros#multiple-quick-contests-between-a-single-actor-and-any-number-of-other-actors)
+   * [Multiple Token Manoeuvre Setting](Cool-Macros#Multiple-Token-Manoeuvre-Setting
    * [Open/Close Helmet Visor](Cool-Macros#openclose-helmet-visor)
    * [Quick Combat](Cool-Macros#quick-combat)
    * [Quick-Draw and Shoot](Cool-Macros#quick-draw-and-shoot)
