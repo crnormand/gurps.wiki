@@ -67,6 +67,7 @@ Background Scaler | https://foundryvtt.com/packages/background-scaler |  
 Bar Brawl | https://foundryvtt.com/packages/barbrawl |  
 Better Roll Formulas | https://foundryvtt.com/packages/better-roll-formulas |  
 Better Roofs | https://foundryvtt.com/packages/betterroofs |  
+Big Bad Module Manager | https://foundryvtt.com/packages/bbmm |  
 Carousel Combat Tracker | https://foundryvtt.com/packages/combat-tracker-dock |  
 Cautious Gamemaster's Pack | https://foundryvtt.com/packages/CautiousGamemastersPack |  
 Changelogs & Conflicts | https://foundryvtt.com/packages/lib-changelogs |  
