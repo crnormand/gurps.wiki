@@ -57,3 +57,4 @@
     * [Install](https://github.com/crnormand/gurps/wiki/Animation-Libraries#installation)
     * [Animation Updates](https://github.com/crnormand/gurps/wiki/Animation-Libraries#updates)
     * [New Animation Mods](https://github.com/crnormand/gurps/wiki/Animation-Libraries#adding-new-animation-mods)
+12. [**Development Standards**](https://github.com/crnormand/gurps/wiki/development)
