@@ -1,9 +1,235 @@
 Create pages under this top-level page for discussion of various development issues.
 
-## Rules of Engagement
+### Key Information
+
+- **System ID**: `gurps`
+- **Primary Languages**: TypeScript (modern modules), JavaScript (legacy)
+- **License**: Steve Jackson Games Online Policy compliant
+- **Main Authors**: Chris Normand (nose66), M. Jeff Wilson (nick.coffin.pi), Mikolaj Tomczynski (sasiedny)
+
+## Architecture Overview
+
+### Document Structure
+
+The system follows Foundry's dual-architecture pattern:
+
+1. **Legacy V1 Documents** (`GurpsActor`, `GurpsItem`) - Original JavaScript implementation
+2. **Modern V2 Documents** (`GurpsActorV2`, `GurpsItemV2`) - New TypeScript implementation
+
+### Module Organization
+
+```
+module/
+├── actor/           # Actor documents, sheets, and components
+├── item/            # Item documents, sheets, and data models
+├── action/          # Attack and action system
+├── data/            # Data models and schemas (TypeScript) not directly tied to Foundry documents
+├── combat/          # Combat and initiative system
+├── damage/          # Damage calculation and application
+├── effects/         # Active effects and status management
+├── gcs-importer/    # GCS (GURPS Character Sheet) import system
+├── pdf/             # PDF reference integration
+├── token/           # Token enhancements and HUD
+├── ui/              # User interface components
+└── utilities/       # Shared utility functions
+```
+
+### Key Libraries and Dependencies
+
+- **assets/**: Static assets (images, fonts)
+- **dev-utilities/**: Development utilities
+- **exportutils/**: Export utilities for external character sheet programs
+- **lang/**: Internationalization files (en, de, fr, pt_br, ru)
+- **lib/**: Third-party JavaScript libraries independent of Foundry
+- **utils/**: Foundry-dependent utilities
+- **scripts/**: Javascript libraries dependent on Foundry but not part of the module
+- **test/**: Unit tests using Jest with TypeScript support
+
+## Coding Standards and Patterns
+
+### TypeScript/JavaScript Guidelines
+
+#### Key Guidelines
+
+1. Follow TypeScript best practices and idiomatic patterns
+2. Maintain existing code structure and organization
+3. Write unit tests for new functionality. Use table-driven unit tests when possible.
+4. Document public APIs and complex logic. Suggest changes to the `docs/` folder when appropriate
+
+#### File Extensions and Types
+
+- `.ts` for new TypeScript files (preferred)
+- `.js` for legacy JavaScript files
+- Use ES modules (`import`/`export`) throughout
+- Maintain backward compatibility when updating legacy code
+
+#### Naming Conventions
+
+- **Classes**: PascalCase (`GurpsActor`, `MeleeAttackModel`)
+- **Files**: kebab-case for TypeScript and JavaScript (`gurps-actor.ts`, `actor-importer.js`)
+- **Variables/Functions**: camelCase (`calculateDamage`, `isEnabled`)
+- **Constants**: SCREAMING_SNAKE_CASE (`SETTING_USE_FOUNDRY_ITEMS`)
+- **Foundry Extensions**: Prefix with `Gurps` (`GurpsToken`, `GurpsTokenHUD`)
+
+#### Commenting Standards
+
+- Use JSDoc for public APIs and complex functions
+- Inline comments for non-obvious logic
+- Comments begin with a capital letter and end with a period or question mark.
+- Maintain existing comment styles in legacy code
+
+### Component Architecture
+
+#### Actor Components (Legacy System)
+
+The legacy system uses component-based architecture:
+
+```javascript
+// Actor components are plain objects with methods
+export class Skill extends Leveled {
+  static fromObject(data, actor) {
+    // Factory pattern for creating components
+  }
+}
+```
+
+#### Item System V2 (Modern)
+
+```typescript
+// Modern items use typed data models
+class SkillModel extends BaseItemModel {
+  static defineSchema() {
+    return {
+      ...super.defineSchema(),
+      difficulty: new fields.StringField(),
+      points: new fields.NumberField({ min: 0 }),
+    }
+  }
+}
+```
+
+### Import/Export Patterns
+
+#### ES Module Imports
+
+```typescript
+// Relative imports with extensions
+import { GurpsActor } from './actor/gurps-actor.js'
+import { Length } from '../data/common/length.js'
+
+// Re-exports in index files
+export * from './combat.js'
+export * from './combatant.js'
+```
+
+#### Module Registration
+
+```typescript
+// Module pattern for feature organization
+export const Combat: GurpsModule = {
+  init() {
+    CONFIG.Combat.documentClass = GurpsCombat
+    CONFIG.Combatant.documentClass = GurpsCombatant
+  },
+}
+```
+
+#### Null Safety
+
+```typescript
+// Use optional chaining and nullish coalescing
+const level = item.system?.ski?.level ?? 0
+const name = actor.name || 'Unknown Actor'
+```
+
+### Testing Standards
+
+#### Unit Tests
+
+- Use Jest with TypeScript support
+- Place tests in `test/` directory
+- Mock Foundry globals in `test/jest.setup.js`
+- Test files should end with `.test.ts` or `.test.js`
+
+```typescript
+// Example test structure
+describe('Length', () => {
+  it('parses inches correctly', () => {
+    const length = Length.fromString('12 in', Length.Unit.Inch)
+    expect(length?.value).toBe(12)
+    expect(length?.unit).toBe(Length.Unit.Inch)
+  })
+})
+```
+
+#### Test Commands
+
+```bash
+npm run test      # Run tests once
+npm run tdd       # Run tests with coverage and watch mode
+```
+
+## Development Workflow
 
 - Everyone who works on GGA needs to pick up Bug issues for the current release. If you want to contribute, start with resolving a bug first, and then add new features.
-- No one should have a branch that is not merged into the current dev branch every day of active development. Changes have to be made in small, standalone, and logically consistent steps such that on each commit, the whole platform continues to work even if your are in the "middle" of a big refactor.
-- Unit tests can be run via `npm run tdd` or `npm run test`. I would prefer you install the Node TDD extension and configure it to run on every file save. Never push code to the dev branch if any unit test is failing, or they can't run for any reasson.
 - All changes should be submitted as a PR and reviewed by either Chris (Nose) or Jeff (Nick Coffin, PI).
+- No one should have a branch that is not frequently merged via a PR into the current dev branch. Changes have to be made in small, standalone, and logically consistent steps such that on each PR, the whole platform continues to work even if you are in the "middle" of a big refactor.
+- Unit tests can be run via `npm run tdd` or `npm run test`. If using Visual Studio Code, I would prefer you install the Node TDD extension and configure it to run on every file save. Never push code to the dev branch if any unit test is failing, or they can't run for any reason.
 - Use this wiki page for development discussions, especially about refactoring or new features. Add a new subpage below this one for each discussion. 
+
+### Build System
+
+```bash
+npm run build         # Full build (TypeScript + styles + static files)
+npm run build:code    # TypeScript compilation only
+npm run build:styles  # SCSS compilation
+npm run dev           # Development mode with watchers
+npm run watch         # Watch all file types
+```
+
+### File Organization
+
+#### Module Boundaries
+
+- Keep Foundry-independent code in `lib/`
+- Place Foundry-dependent utilities in `utils/`
+- Organize features by domain in `module/`
+
+## Common Patterns and Anti-Patterns
+
+### ✅ Preferred Patterns
+
+#### Data Model Usage
+
+```typescript
+// Use Foundry DataModel for structured data
+class MyDataModel extends foundry.abstract.DataModel {
+  static defineSchema() {
+    return {
+      name: new fields.StringField({ required: true }),
+      value: new fields.NumberField({ initial: 0 }),
+    }
+  }
+}
+```
+
+#### Async/Await
+
+```typescript
+// Use async/await instead of Promises
+async function updateActor(actor: GurpsActor, data: object) {
+  await actor.update(data)
+  return actor
+}
+```
+
+#### Type Safety
+
+```typescript
+// Use TypeScript overloads for better type safety
+function getItemAttacks(options: { attackType: 'melee' }): MeleeAttackModel[]
+function getItemAttacks(options: { attackType: 'ranged' }): RangedAttackModel[]
+function getItemAttacks(options = { attackType: 'both' }) {
+  // Implementation
+}
+```
