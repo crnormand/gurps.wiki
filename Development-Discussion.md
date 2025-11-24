@@ -233,3 +233,77 @@ function getItemAttacks(options = { attackType: 'both' }) {
   // Implementation
 }
 ```
+
+### Measurement Systems
+
+- Support both Imperial and Metric units
+- Use the `Length` class for distance calculations
+- Follow GURPS conversion rules (not real-world)
+
+## Localization
+
+### i18n Patterns
+
+```typescript
+// Use Foundry's localization system
+const label = game.i18n.localize('GURPS.SkillLevel')
+const formatted = game.i18n.format('GURPS.DamageFormula', { damage: '2d+1' })
+```
+
+### Supported Languages
+
+- English (en) - Primary
+- German (de)
+- French (fr)
+- Portuguese/Brazil (pt_br)
+- Russian (ru)
+
+## Documentation Standards
+
+### Code Comments
+
+```typescript
+/**
+ * Calculate effective skill level including modifiers
+ * @param baseLevel The base skill level
+ * @param modifiers Array of modifier objects
+ * @returns Effective skill level
+ */
+function calculateEffectiveLevel(baseLevel: number, modifiers: Modifier[]): number {
+  // Implementation
+}
+```
+
+### JSDoc for JavaScript
+
+```javascript
+/**
+ * @param {GurpsActor} actor
+ * @param {string} skillName
+ * @returns {number|undefined}
+ */
+function getSkillLevel(actor, skillName) {
+  // Implementation
+}
+```
+
+## Debugging and Development Tools
+
+### Coverage and Testing
+
+- Run coverage with `npm run tdd`
+- Use Chrome DevTools coverage for manual testing
+- Maintain high test coverage for critical paths
+
+---
+
+## Quick Reference
+
+### Build Commands
+
+```bash
+npm run build        # Full production build
+npm run dev          # Development mode with watchers
+npm run test         # Run unit tests
+npm run tdd          # Test-driven development mode with coverage
+```
