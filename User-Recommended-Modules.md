@@ -108,6 +108,7 @@ Levels | https://foundryvtt.com/packages/levels |  
 Macro Wheel | https://foundryvtt.com/packages/macro-wheel | Subscription Required
 Map Canvas | https://foundryvtt.com/packages/map-canvas | Google Maps Javascript API Key Required
 Minimal UI | https://foundryvtt.com/packages/minimal-ui | V12 Only
+Multi Token Status | https://foundryvtt.com/packages/multistatus | Let's you set status on multiple tokens at the same time - read the notes about using with DFred's
 Monk's Active Tile Triggers | https://foundryvtt.com/packages/monks-active-tiles/ |  
 Monk's Bloodsplats | https://foundryvtt.com/packages/monks-bloodsplats |  
 Monk's Combat Marker | https://foundryvtt.com/packages/monks-combat-marker |  
