@@ -123,6 +123,8 @@ class SkillModel extends BaseItemModel {
   - `Module.init()` is called immediately, which means the module cannot depend on the Foundry environment configuration being complete. The module typically registers its own Hook listeners to execute code at various points in the Foundry lifecycle.
   - `gurps.js` calls the module's `migrate()` method during Foundry's `ready` Hook event.
 - Modules should expose Foundry settings via the module interface as a set of getter style functions, and external code should use the module's interface instead of calling `game.settings.get()` directly.
+- `i18n` language file entries related to the module should be placed in a substructure of the lang file named for the module. For example, a module named 'foo-bar' would declare all of its tags in `GURPS.foo-bar.*`. 
+  - Within that tag, further structure is encouraged -- for example, grouping tags by UI element or function. 
 
 
 ### Import/Export Patterns
