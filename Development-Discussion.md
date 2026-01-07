@@ -108,6 +108,23 @@ class SkillModel extends BaseItemModel {
 }
 ```
 
+### GGA Module Structure
+
+- Related code is strongly encouraged to be grouped together and encapsulated in a "module".
+- Modules are declared as directories in the `./module` directory and named as the module's name.
+- Modules declare an `index.ts` file which is the public interface to the system. 
+  - No other files in the module directory should be imported from outside the module directory.
+- Each module must export an object that implements `GurpsModule` from `./module/gurps-module.ts`.
+- Modules are responsible for all their required initialization, for example:
+  - Any Foundry `Hooks` listeners.
+  - Any Foundry settings in the module's domain (even if used outside the module -- but read on).
+  - Any version migrations.
+- Modules are "registered" and stored on the global `GURPS` object in the `modules` variable in the `gurps.js` file. The code in `gurps.js` controls the lifecycle of the module.
+  - `Module.init()` is called immediately, which means the module cannot depend on the Foundry environment configuration being complete. The module typically registers its own Hook listeners to execute code at various points in the Foundry lifecycle.
+  - `gurps.js` calls the module's `migrate()` method during Foundry's `ready` Hook event.
+- Modules should expose Foundry settings via the module interface as a set of getter style functions, and external code should use the module's interface instead of calling `game.settings.get()` directly.
+
+
 ### Import/Export Patterns
 
 #### ES Module Imports
