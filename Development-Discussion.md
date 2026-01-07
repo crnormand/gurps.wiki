@@ -171,11 +171,20 @@ npm run tdd       # Run tests with coverage and watch mode
 
 ## Development Workflow
 
+### Developer responsibilities
 - Everyone who works on GGA needs to pick up Bug issues for the current release. If you want to contribute, start with resolving a bug first, and then add new features.
 - All changes should be submitted as a PR and reviewed by either Chris (Nose) or Jeff (Nick Coffin, PI).
 - No one should have a branch that is not frequently merged via a PR into the current dev branch. Changes have to be made in small, standalone, and logically consistent steps such that on each PR, the whole platform continues to work even if you are in the "middle" of a big refactor.
 - Unit tests can be run via `npm run tdd` or `npm run test`. If using Visual Studio Code, I would prefer you install the Node TDD extension and configure it to run on every file save. Never push code to the dev branch if any unit test is failing, or they can't run for any reason.
 - Use this wiki page for development discussions, especially about refactoring or new features. Add a new subpage below this one for each discussion. 
+
+### git branching
+- There are several dedicated branches:
+  - `main` - This contains the current, working code targeted for the next release. No development directly on `main`. We always merge working, tested code into `main` from another branch.
+  - `release` - This branch has exactly the code that was released to the public.  `release` is created at the time of releasing the code by merging `main` into this branch.
+  - The current development branch. Normally named `develop`. There can be at most two development branches. If more than one, development branches will be named `develop/<purpose>` where `<purpose>` describes the purpose of the development branch.
+- Individual developers always create a branch that follows the naming convention `bugfix/<github issue>` or `feature/<new or updated feature description>`.
+- Branches are always deleted both locally and on the remote when the bug fix or feature is complete and merged into the development branch.
 
 ### Build System
 
