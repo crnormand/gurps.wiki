@@ -5,7 +5,7 @@ Create pages under this top-level page for discussion of various development iss
 - **System ID**: `gurps`
 - **Primary Languages**: TypeScript (modern modules), JavaScript (legacy)
 - **License**: Steve Jackson Games Online Policy compliant
-- **Main Authors**: Chris Normand (nose66), M. Jeff Wilson (nick.coffin.pi), Mikolaj Tomczynski (sasiedny)
+- **Main Authors**: Chris Normand (nose66, @crnormand), M. Jeff Wilson (nick.coffin.pi, @mjeffw), Mikolaj Tomczynski (sasiedny, @rinickolous)
 
 ## Architecture Overview
 
