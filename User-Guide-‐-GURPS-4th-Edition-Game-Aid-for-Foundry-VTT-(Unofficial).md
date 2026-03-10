@@ -1,4 +1,4 @@
-Release Version 0.18.13 (08/05/2025) FVTT v13 compatible (also compatible with v12 currently)
+Release Version 0.18.13 (02/06/2026) FVTT v13 compatible (also compatible with v12 currently)
 
 Release Version 0.17.20 (05/06/2025) FVTT v12 compatible
 
