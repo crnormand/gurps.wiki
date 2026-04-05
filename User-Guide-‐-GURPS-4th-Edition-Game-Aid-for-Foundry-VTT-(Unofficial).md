@@ -1,4 +1,4 @@
-***NOTE:  Whilst 0.18.15 of GGA will load with FVTT v14 this is primarily for testing purposes - it is not fully functional and some bugs exist at this time - it is recommended to stay on FVTT v13 at this point - a further announcement for fully compatibility will be made in due course)***
+***NOTE:  Whilst 0.18.15 of GGA will load with FVTT v14 this is primarily for testing purposes - it is not fully functional and some bugs exist at this time - it is recommended to stay on FVTT v13 at this point - a further announcement for fully compatibility will be made in due course***
 
 Release Version 0.18.15 (04/03/2026) FVTT v13 compatible (also compatible with v12 currently)
 
