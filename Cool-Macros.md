@@ -760,7 +760,7 @@ This macro is a table utility.  It does not provide GURPS rules text, weapon sta
 
 Users must create their own actor weapons and Resource Trackers using material they own or their own campaign rules.
 
-**The macro**
+### **The macro**
 
 ```js
 
