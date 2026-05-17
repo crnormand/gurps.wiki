@@ -35,6 +35,7 @@
    * [Scale Lighting](Cool-Macros#scale-lighting)
    * [Skill Derived Active Defence](Cool-Macros#skill-derived-active-defence)
    * [Spell Damage](Cool-Macros#spell-damage)
+   * [Throwing](Cool-Macros#throwing)
    * [Toggle Reeling or Exhausted](Cool-Macros#toggle-reeling-or-exhausted)
 8. [**Advanced Features**](Advanced-Features)
    * [Max Actions Check](https://github.com/crnormand/gurps/wiki/Actions)
