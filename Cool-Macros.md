@@ -141,6 +141,623 @@ let effect = async function() {
 effect();
 ```
 
+## Combat Reset
+Type: Script
+
+Contributor: Farmeroz
+
+Description: Clean up temporary combat Active Effects after a fight, without deleting long-term effects such as poison, disease, blessings, curses, injuries, etc.
+
+Usage: Select tokens, or leave no tokens selected to default to the current combat. Run the macro, review the dry-run summary, then untick dry run to apply. Selected-token mode removes those tokens from combat without ending the whole encounter. Current-combatant and all-scene modes default to ending the combat encounter when appropriate. Edit the configuration lists at the top of the macro to control which Active Effects are removed or preserved.
+
+
+```js
+/*
+Combat Reset / Clean End Combat
+Type: Script
+For: GURPS Game Aid for Foundry VTT
+
+Purpose:
+Clean up temporary combat Active Effects after a fight, without deleting
+long-term effects such as poison, disease, blessings, curses, injuries, etc.
+
+Default behaviour:
+- Selected tokens: remove temporary effects and remove those tokens from combat.
+- Current combatants: remove temporary effects and delete the combat encounter.
+- All scene tokens: remove temporary effects and delete the current scene's combat encounter.
+- Whisper a summary to the GM.
+
+Public/IP note:
+This macro does not encode rules content.  Edit the configuration lists below
+to match the effect names used at your own table.
+*/
+
+// ==================================================
+// USER CONFIGURATION
+// ==================================================
+
+const CONFIG = {
+  title: "Combat Reset / Clean End Combat",
+
+  exactEffectNames: [
+    "Aim",
+    "All-Out Attack",
+    "All-Out Defense",
+    "All-Out Defence",
+    "All-Out Dodge",
+    "Attack",
+    "Change Posture",
+    "Concentrate",
+    "Committed Attack",
+    "Defensive Attack",
+    "Do Nothing",
+    "Evaluate",
+    "Feint",
+    "Move",
+    "Move and Attack",
+    "Ready",
+    "Wait",
+
+    // Common temporary combat states.  Keep conservative.
+    "Shock",
+    "Bad Footing"
+  ],
+
+  partialEffectNames: [
+    "Shock",
+    "Aim",
+    "Evaluate"
+  ],
+
+  preserveEffectNames: [
+    "Poison",
+    "Disease",
+    "Curse",
+    "Blessing",
+    "Long-Term Injury",
+    "Injury",
+    "Wound",
+    "Bleeding",
+    "Fatigue",
+    "Exhaustion"
+  ],
+
+  // Set true while troubleshooting.
+  debug: false
+};
+
+// ==================================================
+// PERMISSION CHECK
+// ==================================================
+
+if (!game.user.isGM) {
+  ui.notifications.warn("Only the GM can run this combat reset macro.");
+  return;
+}
+
+// ==================================================
+// HELPERS
+// ==================================================
+
+function log(...args) {
+  if (CONFIG.debug) console.log(`${CONFIG.title}:`, ...args);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#039;"
+  }[ch]));
+}
+
+function normalise(value) {
+  return String(value ?? "").trim().toLowerCase();
+}
+
+function getFormElement(html) {
+  if (html instanceof HTMLElement) return html;
+  if (html?.[0] instanceof HTMLElement) return html[0];
+  if (html?.element instanceof HTMLElement) return html.element;
+  if (html?.currentTarget instanceof HTMLElement) return html.currentTarget;
+  return document;
+}
+
+function fieldValue(html, selector, fallback = "") {
+  const root = getFormElement(html);
+  const element = root.querySelector(selector);
+  return element ? element.value : fallback;
+}
+
+function fieldChecked(html, selector) {
+  const root = getFormElement(html);
+  const element = root.querySelector(selector);
+  return !!element?.checked;
+}
+
+function uniqueTokens(tokens) {
+  const seen = new Set();
+  const out = [];
+
+  for (const token of tokens) {
+    if (!token?.actor) continue;
+
+    const key = token.document?.uuid ?? token.id ?? token.actor.id;
+    if (seen.has(key)) continue;
+
+    seen.add(key);
+    out.push(token);
+  }
+
+  return out;
+}
+
+function getEffectName(effect) {
+  return effect.name ?? effect.label ?? "";
+}
+
+function matchesAnyExact(name, list) {
+  const n = normalise(name);
+  return list.some(entry => normalise(entry) === n);
+}
+
+function matchesAnyPartial(name, list) {
+  const n = normalise(name);
+  return list.some(entry => {
+    const e = normalise(entry);
+    return e && n.includes(e);
+  });
+}
+
+function shouldPreserveEffect(effectName) {
+  return matchesAnyExact(effectName, CONFIG.preserveEffectNames);
+}
+
+function shouldRemoveEffect(effectName) {
+  if (!effectName) return false;
+  if (shouldPreserveEffect(effectName)) return false;
+
+  return (
+    matchesAnyExact(effectName, CONFIG.exactEffectNames) ||
+    matchesAnyPartial(effectName, CONFIG.partialEffectNames)
+  );
+}
+
+function combatIsForCurrentScene() {
+  if (!game.combat || !canvas.scene) return false;
+
+  const combatSceneId =
+    game.combat.scene?.id ??
+    game.combat.sceneId ??
+    game.combat._source?.scene;
+
+  // Fallback allows for cases where the active combat does not expose scene ID cleanly.
+  return !combatSceneId || combatSceneId === canvas.scene.id;
+}
+
+function getSelectedTokens() {
+  return uniqueTokens(canvas.tokens.controlled);
+}
+
+function getCombatantTokens() {
+  const combat = game.combat;
+  if (!combat) return [];
+
+  const tokens = [];
+
+  for (const combatant of combat.combatants) {
+    const token =
+      combatant.token?.object ??
+      canvas.tokens.get(combatant.tokenId);
+
+    if (token?.actor) tokens.push(token);
+  }
+
+  return uniqueTokens(tokens);
+}
+
+function getSceneTokens() {
+  return uniqueTokens(canvas.tokens.placeables.filter(token => token.actor));
+}
+
+function getTokensForScope(scope) {
+  switch (scope) {
+    case "selected":
+      return getSelectedTokens();
+
+    case "combatants":
+      return getCombatantTokens();
+
+    case "scene":
+      return getSceneTokens();
+
+    default:
+      return [];
+  }
+}
+
+function getActorEffects(actor) {
+  if (!actor?.effects) return [];
+  return actor.effects.contents ?? Array.from(actor.effects);
+}
+
+function listHtml(items) {
+  if (!items.length) return "<em>None</em>";
+
+  return `
+    <ul style="margin: 0.25em 0 0.25em 1.25em;">
+      ${items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+    </ul>
+  `;
+}
+
+function findCombatantsForToken(token) {
+  const combat = game.combat;
+  if (!combat || !token) return [];
+
+  const tokenId = token.document?.id ?? token.id;
+  const tokenUuid = token.document?.uuid;
+  const sceneId = token.scene?.id ?? canvas.scene?.id;
+
+  return Array.from(combat.combatants).filter(combatant => {
+    const combatantTokenId =
+      combatant.tokenId ??
+      combatant.token?.id ??
+      combatant.token?.object?.id;
+
+    const combatantTokenUuid =
+      combatant.token?.uuid ??
+      combatant.token?.document?.uuid ??
+      combatant.token?.object?.document?.uuid;
+
+    const combatantSceneId =
+      combatant.sceneId ??
+      combatant.token?.parent?.id ??
+      combatant.token?.object?.scene?.id;
+
+    return (
+      combatantTokenUuid === tokenUuid ||
+      (combatantTokenId === tokenId && (!combatantSceneId || combatantSceneId === sceneId))
+    );
+  });
+}
+
+function findCombatantsForTokens(tokens) {
+  const found = [];
+  const seen = new Set();
+
+  for (const token of tokens) {
+    for (const combatant of findCombatantsForToken(token)) {
+      if (seen.has(combatant.id)) continue;
+
+      seen.add(combatant.id);
+      found.push(combatant);
+    }
+  }
+
+  return found;
+}
+
+async function deleteEffects(effectDocs) {
+  const deleted = [];
+  const failed = [];
+
+  for (const effect of effectDocs) {
+    const name = getEffectName(effect);
+
+    try {
+      await effect.delete();
+      deleted.push(name);
+    } catch (err) {
+      console.error(`${CONFIG.title}: failed to delete effect ${name}`, err);
+      failed.push(name);
+    }
+  }
+
+  return { deleted, failed };
+}
+
+async function whisperSummary({
+  tokens,
+  matchedByActor,
+  deletedByActor,
+  failedByActor,
+  preservedByActor,
+  combatantStatusByToken,
+  dryRun,
+  deleteCombat,
+  removeChosenCombatants,
+  combatDeleted
+}) {
+  const cards = tokens.map(token => {
+    const actor = token.actor;
+    const matched = matchedByActor.get(actor.id) ?? [];
+    const deleted = deletedByActor.get(actor.id) ?? [];
+    const failed = failedByActor.get(actor.id) ?? [];
+    const preserved = preservedByActor.get(actor.id) ?? [];
+    const combatantStatus = combatantStatusByToken.get(token.id) ?? "Not changed";
+
+    return `
+      <div style="border: 1px solid #999; border-radius: 4px; padding: 0.5em; margin: 0.5em 0;">
+        <div style="font-size: 1.1em;"><strong>${escapeHtml(token.name)}</strong></div>
+        <div><strong>Matched temporary effects:</strong> ${listHtml(matched)}</div>
+        <div><strong>${dryRun ? "Would delete" : "Deleted"}:</strong> ${listHtml(dryRun ? matched : deleted)}</div>
+        ${failed.length ? `<div><strong>Failed to delete:</strong> ${listHtml(failed)}</div>` : ""}
+        <div><strong>Preserved:</strong> ${listHtml(preserved)}</div>
+        <div><strong>Combatant:</strong> ${escapeHtml(combatantStatus)}</div>
+      </div>
+    `;
+  }).join("");
+
+  const content = `
+    <h3>${escapeHtml(CONFIG.title)}</h3>
+    <p>
+      <strong>Mode:</strong> ${dryRun ? "Dry run only – no effects deleted" : "Effects deleted"}<br>
+      <strong>Delete whole combat:</strong> ${
+        deleteCombat
+          ? (combatDeleted ? "Deleted" : "Requested, but no active combat was deleted")
+          : "No"
+      }<br>
+      <strong>Remove chosen combatants:</strong> ${removeChosenCombatants ? "Yes" : "No"}
+    </p>
+    ${cards}
+  `;
+
+  await ChatMessage.create({
+    user: game.user.id,
+    speaker: ChatMessage.getSpeaker(),
+    content,
+    whisper: ChatMessage.getWhisperRecipients("GM").map(user => user.id)
+  });
+}
+
+// ==================================================
+// CLEAN-UP LOGIC
+// ==================================================
+
+async function cleanCombat(html) {
+  try {
+    const scope = fieldValue(html, "#scope", "selected");
+    const deleteCombat = fieldChecked(html, "#delete-combat");
+    const removeChosenCombatants = fieldChecked(html, "#remove-chosen-combatants");
+    const dryRun = fieldChecked(html, "#dry-run");
+    const includeDisabled = fieldChecked(html, "#include-disabled");
+
+    log("Options:", { scope, deleteCombat, removeChosenCombatants, dryRun, includeDisabled });
+
+    const tokens = getTokensForScope(scope);
+
+    if (!tokens.length) {
+      ui.notifications.warn("No valid tokens found for that selection.");
+      log("No tokens found.");
+      return;
+    }
+
+    log("Tokens:", tokens.map(token => token.name));
+
+    const matchedByActor = new Map();
+    const deletedByActor = new Map();
+    const failedByActor = new Map();
+    const preservedByActor = new Map();
+    const combatantStatusByToken = new Map();
+
+    for (const token of tokens) {
+      const actor = token.actor;
+      const effects = getActorEffects(actor);
+
+      const matchedEffects = [];
+      const matchedNames = [];
+      const preservedNames = [];
+
+      log(`Checking ${actor.name}:`, effects.map(effect => ({
+        id: effect.id,
+        name: getEffectName(effect),
+        disabled: effect.disabled
+      })));
+
+      for (const effect of effects) {
+        const name = getEffectName(effect);
+
+        if (!includeDisabled && effect.disabled) continue;
+
+        if (shouldPreserveEffect(name)) {
+          preservedNames.push(name);
+          continue;
+        }
+
+        if (shouldRemoveEffect(name)) {
+          matchedEffects.push(effect);
+          matchedNames.push(name);
+        }
+      }
+
+      matchedByActor.set(actor.id, matchedNames);
+      preservedByActor.set(actor.id, preservedNames);
+
+      if (dryRun) {
+        deletedByActor.set(actor.id, []);
+        failedByActor.set(actor.id, []);
+      } else {
+        const { deleted, failed } = await deleteEffects(matchedEffects);
+        deletedByActor.set(actor.id, deleted);
+        failedByActor.set(actor.id, failed);
+      }
+
+      combatantStatusByToken.set(token.id, "Not changed");
+    }
+
+    let combatDeleted = false;
+
+    if (deleteCombat && !dryRun && game.combat) {
+      await game.combat.delete();
+      combatDeleted = true;
+
+      for (const token of tokens) {
+        combatantStatusByToken.set(token.id, "Combat encounter deleted");
+      }
+
+    } else if (removeChosenCombatants && !dryRun && game.combat) {
+      const combatants = findCombatantsForTokens(tokens);
+      const matchedTokenIds = new Set();
+
+      // Record matches before deletion so the summary remains accurate.
+      for (const token of tokens) {
+        const matchingCombatants = findCombatantsForToken(token);
+
+        if (matchingCombatants.length) {
+          matchedTokenIds.add(token.id);
+        }
+      }
+
+      if (combatants.length) {
+        await game.combat.deleteEmbeddedDocuments(
+          "Combatant",
+          combatants.map(combatant => combatant.id)
+        );
+      }
+
+      for (const token of tokens) {
+        combatantStatusByToken.set(
+          token.id,
+          matchedTokenIds.has(token.id) ? "Removed from combat" : "No matching combatant found"
+        );
+      }
+
+    } else if (removeChosenCombatants && dryRun && game.combat) {
+      const combatants = findCombatantsForTokens(tokens);
+      const matchedTokenIds = new Set();
+
+      for (const combatant of combatants) {
+        const matchingToken = tokens.find(token =>
+          findCombatantsForToken(token).some(match => match.id === combatant.id)
+        );
+
+        if (matchingToken) {
+          matchedTokenIds.add(matchingToken.id);
+        }
+      }
+
+      for (const token of tokens) {
+        combatantStatusByToken.set(
+          token.id,
+          matchedTokenIds.has(token.id) ? "Would remove from combat" : "No matching combatant found"
+        );
+      }
+    }
+
+    await whisperSummary({
+      tokens,
+      matchedByActor,
+      deletedByActor,
+      failedByActor,
+      preservedByActor,
+      combatantStatusByToken,
+      dryRun,
+      deleteCombat,
+      removeChosenCombatants,
+      combatDeleted
+    });
+
+    ui.notifications.info(`${CONFIG.title} complete.`);
+
+  } catch (err) {
+    console.error(`${CONFIG.title} failed:`, err);
+    ui.notifications.error(`${CONFIG.title} failed. Check the console for details.`);
+  }
+}
+
+// ==================================================
+// DIALOGUE
+// ==================================================
+
+const defaultScope = canvas.tokens.controlled.length
+  ? "selected"
+  : (game.combat ? "combatants" : "scene");
+
+const content = `
+<form>
+  <div style="display: grid; grid-template-columns: 190px 1fr; gap: 6px; align-items: center;">
+    <label for="scope">Clean up</label>
+    <select id="scope">
+      <option value="selected" ${defaultScope === "selected" ? "selected" : ""}>Selected tokens</option>
+      <option value="combatants" ${defaultScope === "combatants" ? "selected" : ""}>Current combatants</option>
+      <option value="scene" ${defaultScope === "scene" ? "selected" : ""}>All scene tokens</option>
+    </select>
+
+    <label for="delete-combat">Delete whole combat encounter</label>
+    <input id="delete-combat" type="checkbox" />
+
+    <label for="remove-chosen-combatants">Remove chosen tokens from combat</label>
+    <input id="remove-chosen-combatants" type="checkbox" />
+
+    <label for="include-disabled">Include disabled effects</label>
+    <input id="include-disabled" type="checkbox" />
+
+    <label for="dry-run">Dry run only</label>
+    <input id="dry-run" type="checkbox" checked />
+  </div>
+
+  <p style="margin-top: 8px; font-size: 0.9em;">
+    This removes only effects listed in the macro configuration.  Dry run is enabled by default so you can review what would be cleared before deleting anything.
+  </p>
+</form>
+`;
+
+function applyScopeDefaults(html) {
+  const root = getFormElement(html);
+  const scope = root.querySelector("#scope");
+  const deleteCombat = root.querySelector("#delete-combat");
+  const removeChosenCombatants = root.querySelector("#remove-chosen-combatants");
+
+  if (!scope || !deleteCombat || !removeChosenCombatants) return;
+
+  const hasSceneCombat = !!game.combat && combatIsForCurrentScene();
+
+  const sync = () => {
+    if (scope.value === "selected") {
+      deleteCombat.checked = false;
+      removeChosenCombatants.checked = hasSceneCombat;
+    }
+
+    if (scope.value === "combatants") {
+      deleteCombat.checked = hasSceneCombat;
+      removeChosenCombatants.checked = false;
+    }
+
+    if (scope.value === "scene") {
+      deleteCombat.checked = hasSceneCombat;
+      removeChosenCombatants.checked = false;
+    }
+
+    deleteCombat.disabled = !hasSceneCombat;
+    removeChosenCombatants.disabled = !hasSceneCombat;
+  };
+
+  scope.addEventListener("change", sync);
+  sync();
+}
+
+new Dialog({
+  title: CONFIG.title,
+  content,
+  buttons: {
+    clean: {
+      label: "Clean Combat",
+      callback: html => cleanCombat(html)
+    },
+    cancel: {
+      label: "Cancel"
+    }
+  },
+  default: "clean",
+  render: html => applyScopeDefaults(html)
+}, {
+  width: 560
+}).render(true);
+```
+
 ## Create and Toggle an Active Effect
 Type: Script
 
