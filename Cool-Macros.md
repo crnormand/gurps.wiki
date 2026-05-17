@@ -1056,6 +1056,583 @@ The first one creates an OTF button that does 1d burn per point of energy, and c
 
 The second creates an OTF button that does 1d cr damage per 2 points of energy.
 
+## Throwing
+
+Type: Script
+
+Contributor: Farmeroz
+
+Description: Automates ordinary GURPS throwing of improvised, non-weapon objects. Uses the selected token's actor for ST, DX, Basic Lift, thrust damage, Throwing, and Throwing Art.
+
+```js
+/**
+ * GURPS Throwing Macro for Foundry VTT – GURPS Game Aid (Unofficial)
+ *
+ * Automates ordinary GURPS throwing of improvised, non-weapon objects.
+ * Uses the selected token's actor for ST, DX, Basic Lift, thrust damage, Throwing, and Throwing Art.
+ *
+ * RAW handling included:
+ * - Basic throwing uses DX-3 to hit a specific target, or DX to lob into a general area.
+ * - Throwing skill may replace the basic DX throw for suitable small, smooth, hand-sized objects.
+ * - Throwing skill at DX+1 gives +1 effective ST for throwing distance only.
+ * - Throwing skill at DX+2 or better gives +2 effective ST for throwing distance only.
+ * - Throwing Art may be used for anything the character can lift.
+ * - Throwing Art at DX gives +1 effective ST for distance and +1 damage per die.
+ * - Throwing Art at DX+1 or better gives +2 effective ST for distance and +2 damage per die.
+ *
+ * Deliberate limits:
+ * - The maximum throwable weight and one-handed/two-handed limit use actual Basic Lift, not skill-modified ST.
+ * - Throwing/Throwing Art effective ST is used only for the throwing-distance calculation.
+ * - Throwing Art's damage bonus is added per die after the thrown-object weight damage adjustment.
+ * - Range, SM, speed, visibility, posture, shock, All-Out Attack, and defences are left to the normal modifier flow.
+ */
+
+const token = canvas?.tokens?.controlled?.[0];
+const actor = token?.actor ?? game.user?.character;
+
+if (!actor) {
+  ui.notifications.warn('Select a token with an actor, or assign yourself a character.');
+  return;
+}
+
+if (globalThis.GURPS?.SetLastActor) GURPS.SetLastActor(actor);
+
+const THROWING_DISTANCE_TABLE = [
+  { ratio: 0.05, modifier: 3.5 },
+  { ratio: 0.10, modifier: 2.5 },
+  { ratio: 0.15, modifier: 2.0 },
+  { ratio: 0.20, modifier: 1.5 },
+  { ratio: 0.25, modifier: 1.2 },
+  { ratio: 0.30, modifier: 1.1 },
+  { ratio: 0.40, modifier: 1.0 },
+  { ratio: 0.50, modifier: 0.8 },
+  { ratio: 0.75, modifier: 0.7 },
+  { ratio: 1.00, modifier: 0.6 },
+  { ratio: 1.50, modifier: 0.4 },
+  { ratio: 2.00, modifier: 0.30 },
+  { ratio: 2.50, modifier: 0.25 },
+  { ratio: 3.00, modifier: 0.20 },
+  { ratio: 4.00, modifier: 0.15 },
+  { ratio: 5.00, modifier: 0.12 },
+  { ratio: 6.00, modifier: 0.10 },
+  { ratio: 7.00, modifier: 0.09 },
+  { ratio: 8.00, modifier: 0.08 },
+];
+
+const DAMAGE_TYPES = [
+  ['cr', 'crushing'],
+  ['cut', 'cutting'],
+  ['imp', 'impaling'],
+  ['pi-', 'small piercing'],
+  ['pi', 'piercing'],
+  ['pi+', 'large piercing'],
+  ['pi++', 'huge piercing'],
+  ['burn', 'burning'],
+  ['cor', 'corrosion'],
+  ['tox', 'toxic'],
+];
+
+const getProperty = foundry?.utils?.getProperty ?? ((obj, path) => path.split('.').reduce((o, p) => o?.[p], obj));
+
+function parseNumber(value) {
+  if (value === null || value === undefined) return NaN;
+  const text = String(value).replaceAll(',', '').trim();
+  let out = '';
+  let hasDot = false;
+  let hasDigit = false;
+
+  for (const ch of text) {
+    const isDigit = ch >= '0' && ch <= '9';
+    if (isDigit) {
+      out += ch;
+      hasDigit = true;
+      continue;
+    }
+    if ((ch === '-' || ch === '+') && out.length === 0) {
+      out += ch;
+      continue;
+    }
+    if (ch === '.' && !hasDot) {
+      out += ch;
+      hasDot = true;
+      continue;
+    }
+    if (hasDigit) break;
+  }
+
+  return hasDigit ? Number(out) : NaN;
+}
+
+function htmlEscape(value) {
+  return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+function fmt(value, digits = 2) {
+  if (!Number.isFinite(value)) return '—';
+  return Number(value.toFixed(digits)).toString();
+}
+
+function signed(value) {
+  const n = Number(value) || 0;
+  if (n === 0) return '+0';
+  return n > 0 ? `+${n}` : `${n}`;
+}
+
+function calculateBasicLift(st) {
+  const raw = (st * st) / 5;
+  return raw > 10 ? Math.round(raw) : Math.round(raw * 10) / 10;
+}
+
+function parseDiceFormula(formula) {
+  let cleaned = String(formula ?? '').trim().toLowerCase();
+  cleaned = cleaned.split(' ').join('').split('−').join('-').split('–').join('-');
+
+  const dIndex = cleaned.indexOf('d');
+  if (dIndex < 0) return null;
+
+  const diceText = cleaned.slice(0, dIndex);
+  let addsText = cleaned.slice(dIndex + 1);
+
+  if (addsText.startsWith('6')) addsText = addsText.slice(1);
+
+  const dice = diceText === '' ? 1 : Number(diceText);
+  if (!Number.isFinite(dice) || dice < 1) return null;
+
+  let adds = 0;
+  if (addsText.length > 0) {
+    const sign = addsText[0];
+    if (sign !== '+' && sign !== '-') return null;
+    adds = Number(addsText);
+    if (!Number.isFinite(adds)) return null;
+  }
+
+  return { dice, adds };
+}
+
+function formatDiceFormula(dice, adds) {
+  const prefix = `${dice}d`;
+  if (!adds) return prefix;
+  return adds > 0 ? `${prefix}+${adds}` : `${prefix}${adds}`;
+}
+
+function damageAdjustmentForWeight(weight, bl, dice) {
+  if (weight <= bl / 8) {
+    return { adjustment: -2 * dice, label: 'Up to BL/8 – thrust, -2 per die' };
+  }
+  if (weight <= bl / 4) {
+    return { adjustment: -1 * dice, label: 'Up to BL/4 – thrust, -1 per die' };
+  }
+  if (weight <= bl / 2) {
+    return { adjustment: 0, label: 'Up to BL/2 – thrust' };
+  }
+  if (weight <= bl) {
+    return { adjustment: 1 * dice, label: 'Up to BL – thrust, +1 per die' };
+  }
+  if (weight <= 2 * bl) {
+    return { adjustment: 0, label: 'Up to 2 x BL – thrust' };
+  }
+  if (weight <= 4 * bl) {
+    return { adjustment: -Math.floor(dice / 2), label: 'Up to 4 x BL – thrust, -1/2 per die, rounded down' };
+  }
+  return { adjustment: -1 * dice, label: 'Up to 8 x BL – thrust, -1 per die' };
+}
+
+function getFormRoot(html) {
+  return html?.[0] ?? html;
+}
+
+function formValue(root, name) {
+  return root.querySelector(`[name="${name}"]`)?.value;
+}
+
+function formChecked(root, name) {
+  return !!root.querySelector(`[name="${name}"]`)?.checked;
+}
+
+function skillMatchesName(skill, name) {
+  return String(skill?.name ?? '').trim().toLowerCase() === name.trim().toLowerCase();
+}
+
+function findSkillFallback(container, name) {
+  if (!container || typeof container !== 'object') return null;
+
+  for (const value of Object.values(container)) {
+    if (!value || typeof value !== 'object') continue;
+    if (skillMatchesName(value, name)) return value;
+    const contained = value.contains ? findSkillFallback(value.contains, name) : null;
+    if (contained) return contained;
+  }
+
+  return null;
+}
+
+function findSkill(actor, name) {
+  if (globalThis.GURPS?.findSkillSpell) {
+    const found = GURPS.findSkillSpell(actor.system, name, true, false);
+    if (found) return found;
+  }
+
+  return findSkillFallback(actor.system?.skills, name);
+}
+
+function skillLevel(skill) {
+  const level = parseNumber(skill?.level);
+  return Number.isFinite(level) ? level : null;
+}
+
+function throwingDistanceBonus(method, dx) {
+  if (!method.skillLevel) return 0;
+  const relative = method.skillLevel - dx;
+
+  if (method.kind === 'throwing-art') {
+    if (relative >= 1) return 2;
+    if (relative >= 0) return 1;
+    return 0;
+  }
+
+  if (method.kind === 'throwing') {
+    if (relative >= 2) return 2;
+    if (relative >= 1) return 1;
+    return 0;
+  }
+
+  return 0;
+}
+
+function throwingArtDamagePerDie(method, dx) {
+  if (method.kind !== 'throwing-art' || !method.skillLevel) return 0;
+  const relative = method.skillLevel - dx;
+
+  if (relative >= 1) return 2;
+  if (relative >= 0) return 1;
+  return 0;
+}
+
+function makeMethod(kind, label, level, otf, skill) {
+  return { kind, label, baseLevel: level, skillLevel: level, otf, skill };
+}
+
+function chooseThrowingMethod(choice, qualifiesForThrowingSkill, actor, dx, throwingSkill, throwingArtSkill) {
+  const throwingLevel = skillLevel(throwingSkill);
+  const artLevel = skillLevel(throwingArtSkill);
+
+  const dxMethod = { kind: 'dx', label: 'Basic DX throw', baseLevel: dx, skillLevel: null, otf: 'DX', skill: null };
+  const throwingDefault = { kind: 'throwing-default', label: 'Throwing default from DX', baseLevel: dx, skillLevel: null, otf: 'DX', skill: null };
+
+  const throwingMethod = throwingLevel
+    ? makeMethod('throwing', 'Throwing skill', throwingLevel, 'S:"Throwing"', throwingSkill)
+    : throwingDefault;
+
+  const artMethod = artLevel
+    ? makeMethod('throwing-art', 'Throwing Art', artLevel, 'S:"Throwing Art"', throwingArtSkill)
+    : null;
+
+  if (choice === 'dx') return dxMethod;
+
+  if (choice === 'throwing') {
+    if (!qualifiesForThrowingSkill) {
+      return { error: 'Ordinary Throwing skill is RAW-appropriate only for suitable small, smooth, hand-sized thrown objects.  Tick the qualifying-object box or use DX/Throwing Art.' };
+    }
+    return throwingMethod;
+  }
+
+  if (choice === 'throwing-art') {
+    if (!artMethod) return { error: `${actor.name} does not have Throwing Art, and Throwing Art has no default.` };
+    return artMethod;
+  }
+
+  if (artMethod) return artMethod;
+  if (qualifiesForThrowingSkill) return throwingMethod;
+  return dxMethod;
+}
+
+function attackModeModifier(method, targetMode) {
+  if (method.kind === 'dx' || method.kind === 'throwing-default') {
+    return targetMode === 'specific' ? -3 : 0;
+  }
+
+  return targetMode === 'specific' ? 0 : 3;
+}
+
+async function rollAttack(actor, token, method, targetModeMod, otherMod, target) {
+  if (globalThis.GURPS?.executeOTF && method.otf) {
+    if (targetModeMod !== 0 && globalThis.GURPS?.ModifierBucket?.addModifier) {
+      const reason = targetModeMod > 0 ? 'Throwing into a general area' : 'Throwing at a specific target';
+      GURPS.ModifierBucket.addModifier(targetModeMod, reason);
+    }
+    if (otherMod !== 0 && globalThis.GURPS?.ModifierBucket?.addModifier) {
+      GURPS.ModifierBucket.addModifier(otherMod, 'Other throwing modifiers');
+    }
+    await GURPS.executeOTF(method.otf, false, null, actor);
+    return;
+  }
+
+  const roll = await new Roll('3d6').evaluate({ async: true });
+  const total = roll.total;
+  const margin = target - total;
+  await roll.toMessage({
+    speaker: ChatMessage.getSpeaker({ actor, token }),
+    flavor: `Throwing attack vs ${target} – ${margin >= 0 ? `success by ${margin}` : `failure by ${Math.abs(margin)}`}`,
+  });
+}
+
+async function promptForThrow(actor) {
+  const st = parseNumber(getProperty(actor.system, 'attributes.ST.value')) || 10;
+  const dx = parseNumber(getProperty(actor.system, 'attributes.DX.value')) || 10;
+  const sheetBL = parseNumber(getProperty(actor.system, 'liftingmoving.basiclift'));
+  const bl = Number.isFinite(sheetBL) && sheetBL > 0 ? sheetBL : calculateBasicLift(st);
+  const thrust = String(getProperty(actor.system, 'thrust') ?? '').trim();
+  const throwingSkill = findSkill(actor, 'Throwing');
+  const throwingArtSkill = findSkill(actor, 'Throwing Art');
+  const throwingLevel = skillLevel(throwingSkill);
+  const artLevel = skillLevel(throwingArtSkill);
+
+  const throwingText = throwingLevel ? `Throwing-${throwingLevel}` : 'Throwing not found';
+  const artText = artLevel ? `Throwing Art-${artLevel}` : 'Throwing Art not found';
+  const damageOptions = DAMAGE_TYPES.map(([code, label]) => `<option value="${code}">${code} – ${label}</option>`).join('');
+
+  return await new Promise(resolve => {
+    new Dialog({
+      title: 'GURPS Throwing',
+      content: `
+        <form class="gurps-throwing-dialog">
+          <style>
+            .gurps-throwing-dialog .hint { font-size: 0.9em; opacity: 0.75; margin-top: 2px; }
+            .gurps-throwing-dialog .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+            .gurps-throwing-dialog input[type="number"],
+            .gurps-throwing-dialog input[type="text"],
+            .gurps-throwing-dialog select { width: 100%; }
+            .gurps-throwing-dialog .full { grid-column: 1 / -1; }
+          </style>
+
+          <p><strong>${htmlEscape(actor.name)}</strong>: ST ${fmt(st, 0)}, DX ${fmt(dx, 0)}, BL ${fmt(bl)} lb, thrust ${htmlEscape(thrust || 'not set')}.</p>
+          <p class="hint">Detected: ${htmlEscape(throwingText)}; ${htmlEscape(artText)}.</p>
+
+          <div class="grid">
+            <div class="form-group full">
+              <label>Object name</label>
+              <input type="text" name="objectName" value="Improvised object" />
+            </div>
+
+            <div class="form-group">
+              <label>Object weight, lb</label>
+              <input type="number" name="weight" min="0.01" step="0.01" required />
+            </div>
+
+            <div class="form-group">
+              <label>Damage type</label>
+              <select name="damageType">${damageOptions}</select>
+            </div>
+
+            <div class="form-group">
+              <label>Thrust damage</label>
+              <input type="text" name="thrust" value="${htmlEscape(thrust)}" placeholder="e.g., 1d-2, 1d, 3d-1" />
+              <div class="hint">Pulled from the actor, but editable for mooks or odd cases.</div>
+            </div>
+
+            <div class="form-group">
+              <label>Throwing method</label>
+              <select name="methodChoice">
+                <option value="auto">RAW auto – Art, then Throwing if object qualifies, otherwise DX</option>
+                <option value="dx">Basic DX throw only</option>
+                <option value="throwing">Use Throwing skill</option>
+                <option value="throwing-art">Use Throwing Art</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Attack roll</label>
+              <select name="targetMode">
+                <option value="specific">Specific target</option>
+                <option value="area">General area</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label><input type="checkbox" name="qualifiesForThrowingSkill" checked /> Object qualifies for ordinary Throwing skill</label>
+              <div class="hint">RAW ordinary Throwing is for suitable small, relatively smooth, hand-sized objects.  Leave unchecked for awkward large objects unless Throwing Art is used or the GM says otherwise.</div>
+            </div>
+
+            <div class="form-group">
+              <label>Other attack modifiers</label>
+              <input type="number" name="otherMod" step="1" value="0" />
+              <div class="hint">Use for range, SM, speed, visibility, posture, shock, manoeuvre modifiers, etc.</div>
+            </div>
+
+            <div class="form-group">
+              <label>Roll options</label>
+              <label><input type="checkbox" name="rollAttack" checked /> Roll attack</label><br />
+              <label><input type="checkbox" name="rollDamage" /> Roll damage immediately</label>
+            </div>
+          </div>
+        </form>
+      `,
+      buttons: {
+        calculate: {
+          label: 'Calculate Throw',
+          callback: html => {
+            const root = getFormRoot(html);
+            resolve({
+              objectName: formValue(root, 'objectName')?.trim() || 'Improvised object',
+              weight: parseNumber(formValue(root, 'weight')),
+              damageType: formValue(root, 'damageType') || 'cr',
+              thrust: formValue(root, 'thrust')?.trim() || '',
+              methodChoice: formValue(root, 'methodChoice') || 'auto',
+              targetMode: formValue(root, 'targetMode') || 'specific',
+              qualifiesForThrowingSkill: formChecked(root, 'qualifiesForThrowingSkill'),
+              otherMod: parseNumber(formValue(root, 'otherMod')) || 0,
+              rollAttack: formChecked(root, 'rollAttack'),
+              rollDamage: formChecked(root, 'rollDamage'),
+              st,
+              dx,
+              bl,
+              blSource: Number.isFinite(sheetBL) && sheetBL > 0 ? 'actor sheet' : 'ST fallback',
+              throwingSkill,
+              throwingArtSkill,
+            });
+          },
+        },
+        cancel: {
+          label: 'Cancel',
+          callback: () => resolve(null),
+        },
+      },
+      default: 'calculate',
+    }).render(true);
+  });
+}
+
+const data = await promptForThrow(actor);
+if (!data) return;
+
+if (!Number.isFinite(data.weight) || data.weight <= 0) {
+  ui.notifications.warn('Enter a positive object weight in pounds.');
+  return;
+}
+
+const parsedThrust = parseDiceFormula(data.thrust);
+if (!parsedThrust) {
+  ui.notifications.warn('Thrust damage must be a simple dice formula such as 1d-2, 1d, 2d+1, or 3d-1.');
+  return;
+}
+
+const method = chooseThrowingMethod(data.methodChoice, data.qualifiesForThrowingSkill, actor, data.dx, data.throwingSkill, data.throwingArtSkill);
+if (method.error) {
+  ui.notifications.warn(method.error);
+  return;
+}
+
+const maxThrowable = 8 * data.bl;
+const oneHandLimit = 2 * data.bl;
+const canThrow = data.weight <= maxThrowable;
+const handedness = data.weight <= oneHandLimit ? 'May be thrown one-handed' : 'Requires a two-handed throw';
+
+const distanceStBonus = throwingDistanceBonus(method, data.dx);
+const artDamagePerDie = throwingArtDamagePerDie(method, data.dx);
+const distanceST = data.st + distanceStBonus;
+const distanceBL = calculateBasicLift(distanceST);
+const weightRatio = data.weight / distanceBL;
+const distanceEntry = THROWING_DISTANCE_TABLE.find(row => weightRatio <= row.ratio);
+
+const targetModeMod = attackModeModifier(method, data.targetMode);
+const attackTarget = method.baseLevel + targetModeMod + data.otherMod;
+const targetModeLabel = data.targetMode === 'specific' ? 'Specific target' : 'General area';
+
+let content;
+let damageFormula = null;
+let damageLink = '';
+
+if (!canThrow) {
+  content = `
+    <div class="gurps-throwing-results">
+      <h2>Throwing: ${htmlEscape(data.objectName)}</h2>
+      <p><strong>${htmlEscape(actor.name)}</strong> cannot normally throw this object.</p>
+      <ul>
+        <li><strong>Object weight:</strong> ${fmt(data.weight)} lb</li>
+        <li><strong>Actual Basic Lift:</strong> ${fmt(data.bl)} lb (${htmlEscape(data.blSource)})</li>
+        <li><strong>Maximum throwable weight:</strong> ${fmt(maxThrowable)} lb (8 x BL)</li>
+      </ul>
+      <p><em>Skill bonuses affect throwing distance, not whether the object can be lifted or thrown at all.</em></p>
+    </div>
+  `;
+} else if (!distanceEntry) {
+  content = `
+    <div class="gurps-throwing-results">
+      <h2>Throwing: ${htmlEscape(data.objectName)}</h2>
+      <p>The object is within 8 x BL, but no distance-table row was found for effective weight ratio ${fmt(weightRatio)}.  Check the table embedded in the macro.</p>
+    </div>
+  `;
+} else {
+  const distance = distanceST * distanceEntry.modifier;
+  const damageAdj = damageAdjustmentForWeight(data.weight, data.bl, parsedThrust.dice);
+  const totalDamageAdjustment = damageAdj.adjustment + artDamagePerDie * parsedThrust.dice;
+  damageFormula = formatDiceFormula(parsedThrust.dice, parsedThrust.adds + totalDamageAdjustment);
+  const damageOtf = `${damageFormula} ${data.damageType}`;
+  damageLink = globalThis.GURPS?.gurpslink ? GURPS.gurpslink(`[${damageOtf}]`, true) : `<code>${htmlEscape(damageOtf)}</code>`;
+
+  const methodDetail = method.skillLevel
+    ? `${method.label}-${method.skillLevel}`
+    : method.label;
+
+  const skillDistanceText = distanceStBonus === 0
+    ? 'No skill ST bonus for distance'
+    : `+${distanceStBonus} effective ST for distance`;
+
+  const artDamageText = artDamagePerDie === 0
+    ? 'No Throwing Art damage bonus'
+    : `+${artDamagePerDie} per die from Throwing Art`;
+
+  const attackModText = `${signed(targetModeMod)} target mode, ${signed(data.otherMod)} other`;
+
+  content = `
+    <div class="gurps-throwing-results">
+      <h2>Throwing: ${htmlEscape(data.objectName)}</h2>
+      <table>
+        <tr><td><strong>Actor</strong></td><td>${htmlEscape(actor.name)}</td></tr>
+        <tr><td><strong>ST / DX</strong></td><td>${fmt(data.st, 0)} / ${fmt(data.dx, 0)}</td></tr>
+        <tr><td><strong>Actual Basic Lift</strong></td><td>${fmt(data.bl)} lb (${htmlEscape(data.blSource)})</td></tr>
+        <tr><td><strong>Method</strong></td><td>${htmlEscape(methodDetail)}</td></tr>
+        <tr><td><strong>Object weight</strong></td><td>${fmt(data.weight)} lb</td></tr>
+        <tr><td><strong>Handling</strong></td><td>${htmlEscape(handedness)}</td></tr>
+        <tr><td><strong>Distance ST</strong></td><td>${fmt(distanceST, 0)} (${htmlEscape(skillDistanceText)})</td></tr>
+        <tr><td><strong>Distance BL</strong></td><td>${fmt(distanceBL)} lb</td></tr>
+        <tr><td><strong>Weight ratio for distance</strong></td><td>${fmt(weightRatio)} – using table row ${fmt(distanceEntry.ratio)}</td></tr>
+        <tr><td><strong>Distance modifier</strong></td><td>${fmt(distanceEntry.modifier)}</td></tr>
+        <tr><td><strong>Maximum distance</strong></td><td>${fmt(distance)} yards</td></tr>
+        <tr><td><strong>Attack roll</strong></td><td>${htmlEscape(targetModeLabel)}; final target ${fmt(attackTarget, 0)} (${htmlEscape(attackModText)})</td></tr>
+        <tr><td><strong>Damage band</strong></td><td>${htmlEscape(damageAdj.label)}</td></tr>
+        <tr><td><strong>Throwing Art damage</strong></td><td>${htmlEscape(artDamageText)}</td></tr>
+        <tr><td><strong>Damage</strong></td><td>${htmlEscape(data.thrust)} → ${damageLink}</td></tr>
+      </table>
+      <p><em>Requires an Attack manoeuvre.  If the object is not already in hand, take the required Ready manoeuvre(s) first.  A fragile object or thrown character takes the same amount of damage it inflicts, rolled separately.</em></p>
+    </div>
+  `;
+}
+
+await ChatMessage.create({
+  user: game.user.id,
+  speaker: ChatMessage.getSpeaker({ actor, token }),
+  content,
+});
+
+if (!canThrow || !distanceEntry) return;
+
+if (data.rollAttack) {
+  await rollAttack(actor, token, method, targetModeMod, data.otherMod, attackTarget);
+}
+
+if (data.rollDamage && damageFormula) {
+  const damageOtf = `${damageFormula} ${data.damageType}`;
+  if (globalThis.GURPS?.executeOTF) {
+    await GURPS.executeOTF(damageOtf, false, null, actor);
+  } else {
+    await new Roll(damageFormula).toMessage({
+      speaker: ChatMessage.getSpeaker({ actor, token }),
+      flavor: `Thrown object damage (${data.damageType})`,
+    });
+  }
+}
+```
 
 ## Toggle Reeling (or Exhausted)
 **Deprecated** -- just select the tokens and run the appropriate chat command: `/st t reeling` or `/st t exhausted`.
