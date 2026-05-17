@@ -13,6 +13,7 @@
    * [Set Maneuver](https://github.com/crnormand/gurps/wiki/Combat-Tracker#set-maneuver)
 6. [**Foundry Items**](https://github.com/crnormand/gurps/wiki/Foundry-Items)
 7. [**Cool Macros**](Cool-Macros)
+   * [Ammunition Resource Spend Assistant](Cool-Macros#ammunition--resource-spend-assistant)
    * [Alternate Form](Cool-Macros#alternate-form)
    * [Bad Footing Active Effect](Cool-Macros#bad-footing-active-effect)
    * [Clear All Active Effects](Cool-Macros#clear-all-active-effects)
