@@ -893,6 +893,386 @@ Updated for V12:
 canvas.lighting.updateAll(light => ({"config.bright": light.document.config.bright / 3, "config.dim": light.document.config.dim / 3 }))
 ```
 
+## Skill Derived Active Defence
+Type: Script
+
+Contributor: Farmeroz
+
+Description: Choose a skill on the selected actor, derive an active defence value from it,
+then roll against that derived value.
+
+Usage: Select one token, run the macro, choose a skill, and roll a derived active defence based on the configured formula. The default formula is floor(skill / 2) + 3, but this can be changed in the configuration block. The “Tagged modifiers as” option controls whether GGA treats the roll as Dodge, Parry, Block, or an untagged custom roll for modifier purposes including Effect Modifiers that are tagged as #defense #dodge #parry or #block as appropriate
+
+```js
+/*
+Skill-Derived Active Defence
+Type: Script
+For: GURPS Game Aid for Foundry VTT
+
+Purpose:
+Choose a skill on the selected actor, derive an active defence value from it,
+then roll against that derived value.
+
+Default formula:
+floor(skill / 2) + 3
+
+Notes:
+This macro does not reproduce any official GURPS rules table.  It simply lets a
+GM or player apply a table-defined formula to an actor's existing skill level.
+Change the formula in the configuration section below to suit your own campaign.
+*/
+
+// ==================================================
+// USER CONFIGURATION
+// ==================================================
+
+const CONFIG = {
+  title: "Skill-Derived Active Defence",
+
+  // Change these together if your table uses a different derivation.
+  formulaText: "floor(skill / 2) + 3",
+  calculateDefence: skillLevel => Math.floor(skillLevel / 2) + 3,
+
+  // Set to true if you also want spells included in the drop-down.
+  includeSpells: false,
+
+  // Default GGA modifier tag behaviour.
+  // Dodge is usually the safest default because it is an active defence and
+  // avoids Parry/Block item-reference handling unless deliberately selected.
+  defaultTaggedRollAs: "Dodge",
+
+  // Prevent a very large actor sheet from producing an unwieldy dialogue.
+  maxDisplayedSkills: 300,
+
+  // Set true while troubleshooting.
+  debug: false
+};
+
+// ==================================================
+// BASIC CHECKS
+// ==================================================
+
+const selected = canvas.tokens.controlled;
+
+if (!selected || selected.length === 0) {
+  ui.notifications.warn("Select one token first.");
+  return;
+}
+
+if (selected.length > 1) {
+  ui.notifications.warn("Select only one token for this macro.");
+  return;
+}
+
+const token = selected[0];
+const actor = token.actor;
+
+if (!actor) {
+  ui.notifications.warn("Selected token has no actor.");
+  return;
+}
+
+if (!globalThis.GURPS) {
+  ui.notifications.error("GGA was not found.");
+  return;
+}
+
+GURPS.SetLastActor(actor);
+
+// ==================================================
+// HELPERS
+// ==================================================
+
+function log(...args) {
+  if (CONFIG.debug) console.log(`${CONFIG.title}:`, ...args);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#039;"
+  }[ch]));
+}
+
+function collectNamedLevels(root, source, path = "", out = []) {
+  if (!root || typeof root !== "object") return out;
+
+  for (const [key, value] of Object.entries(root)) {
+    if (!value || typeof value !== "object") continue;
+
+    const thisPath = path ? `${path}.${key}` : key;
+    const level = Number.parseInt(value.level ?? value.import);
+
+    if (value.name && !Number.isNaN(level)) {
+      out.push({
+        name: value.name,
+        level,
+        relative: value.relativelevel ?? "",
+        source,
+        path: thisPath
+      });
+    }
+
+    collectNamedLevels(value, source, thisPath, out);
+  }
+
+  return out;
+}
+
+function getFormElement(html) {
+  if (html instanceof HTMLElement) return html;
+  if (html?.[0] instanceof HTMLElement) return html[0];
+  if (html?.element instanceof HTMLElement) return html.element;
+  if (html?.currentTarget instanceof HTMLElement) return html.currentTarget;
+  return document;
+}
+
+function fieldValue(html, selector, fallback = "") {
+  const root = getFormElement(html);
+  const element = root.querySelector(selector);
+  return element ? element.value : fallback;
+}
+
+function fieldChecked(html, selector) {
+  const root = getFormElement(html);
+  const element = root.querySelector(selector);
+  return !!element?.checked;
+}
+
+async function rollWithGga(actor, target, rollName, desc, blind, taggedRollAs) {
+  if (!GURPS.actionFuncs?.attribute) {
+    throw new Error("GURPS.actionFuncs.attribute was not found.");
+  }
+
+  const action = {
+    type: "attribute",
+
+    // These make the action sufficiently attribute-like for GGA internals.
+    attrkey: "DODGE",
+    attribute: "dodge",
+    path: "dodge.value",
+
+    // We supply the target ourselves, so this does not use the actor's Dodge value.
+    target: String(target),
+
+    // Avoid colons here.  GGA may treat colon-bearing check text as an item reference.
+    name: rollName,
+    overridetxt: rollName,
+
+    desc,
+    blindroll: blind
+  };
+
+  const event = {
+    shiftKey: blind,
+    ctrlKey: false,
+    altKey: false,
+    metaKey: false,
+    data: {}
+  };
+
+  const originalOtf = taggedRollAs || null;
+
+  log("Rolling with action:", action);
+  log("Tagged as:", originalOtf || "None");
+
+  const result = await GURPS.actionFuncs.attribute({
+    action,
+    actor,
+    event,
+    originalOtf,
+    calcOnly: false
+  });
+
+  log("Roll result:", result);
+  return result;
+}
+
+// ==================================================
+// BUILD SKILL LIST
+// ==================================================
+
+let choices = collectNamedLevels(actor.system.skills, "Skill");
+
+if (CONFIG.includeSpells) {
+  choices = choices.concat(collectNamedLevels(actor.system.spells, "Spell"));
+}
+
+choices.sort((a, b) => {
+  const byName = a.name.localeCompare(b.name);
+  if (byName !== 0) return byName;
+  return String(a.relative).localeCompare(String(b.relative));
+});
+
+choices = choices.slice(0, CONFIG.maxDisplayedSkills);
+
+const options = choices.map((skill, index) => {
+  const rel = skill.relative ? `, ${skill.relative}` : "";
+  const label = `${skill.name} — ${skill.level}${rel}`;
+  return `<option value="${index}">${escapeHtml(label)}</option>`;
+}).join("");
+
+const content = `
+<form>
+  <div style="display: grid; grid-template-columns: 155px 1fr; gap: 6px; align-items: center;">
+    <label>Actor</label>
+    <div><strong>${escapeHtml(actor.name)}</strong></div>
+
+    <label for="skill-index">Skill</label>
+    <select id="skill-index">
+      ${options || `<option value="">No skills found</option>`}
+    </select>
+
+    <label for="manual-skill">Manual skill name</label>
+    <input id="manual-skill" type="text" placeholder="Optional. Overrides drop-down." />
+
+    <label for="defence-adjustment">Defence adjustment</label>
+    <input id="defence-adjustment" type="number" value="0" />
+
+    <label for="target-override">Target override</label>
+    <input id="target-override" type="number" placeholder="Optional. Ignores formula." />
+
+    <label for="tagged-roll-as">Tagged modifiers as</label>
+    <select id="tagged-roll-as">
+      <option value="Dodge" ${CONFIG.defaultTaggedRollAs === "Dodge" ? "selected" : ""}>Dodge</option>
+      <option value="Parry" ${CONFIG.defaultTaggedRollAs === "Parry" ? "selected" : ""}>Parry</option>
+      <option value="Block" ${CONFIG.defaultTaggedRollAs === "Block" ? "selected" : ""}>Block</option>
+      <option value="" ${CONFIG.defaultTaggedRollAs === "" ? "selected" : ""}>None</option>
+    </select>
+
+    <label for="blind-roll">Blind roll</label>
+    <input id="blind-roll" type="checkbox" />
+  </div>
+
+  <p style="margin-top: 8px; font-size: 0.9em;">
+    Formula: <code>${escapeHtml(CONFIG.formulaText)}</code>.
+  </p>
+</form>
+`;
+
+// ==================================================
+// ROLL HANDLER
+// ==================================================
+
+async function rollSkillDefence(html) {
+  try {
+    const manualName = String(fieldValue(html, "#manual-skill", "")).trim();
+    const indexValue = fieldValue(html, "#skill-index", "");
+    const adjustmentRaw = fieldValue(html, "#defence-adjustment", "0");
+    const overrideRaw = String(fieldValue(html, "#target-override", "")).trim();
+    const taggedRollAs = String(fieldValue(html, "#tagged-roll-as", CONFIG.defaultTaggedRollAs)).trim();
+    const blind = fieldChecked(html, "#blind-roll");
+
+    let skill = null;
+
+    if (manualName) {
+      const found = GURPS.findSkillSpell(
+        actor,
+        manualName,
+        !CONFIG.includeSpells,
+        false
+      );
+
+      if (found) {
+        skill = {
+          name: found.name,
+          level: Number.parseInt(found.level ?? found.import),
+          relative: found.relativelevel ?? "",
+          source: CONFIG.includeSpells ? "Skill/Spell" : "Skill"
+        };
+      }
+    } else if (indexValue !== "") {
+      skill = choices[Number.parseInt(indexValue)];
+    }
+
+    if (!skill || Number.isNaN(Number.parseInt(skill.level))) {
+      ui.notifications.warn("Could not find a usable skill level.");
+      return;
+    }
+
+    const skillLevel = Number.parseInt(skill.level);
+    const derivedTarget = CONFIG.calculateDefence(skillLevel);
+
+    const adjustment = Number.parseInt(adjustmentRaw || 0);
+    if (Number.isNaN(adjustment)) {
+      ui.notifications.warn("Defence adjustment is not a number.");
+      return;
+    }
+
+    const overrideTarget = overrideRaw === "" ? null : Number.parseInt(overrideRaw);
+    if (overrideRaw !== "" && Number.isNaN(overrideTarget)) {
+      ui.notifications.warn("Target override is not a number.");
+      return;
+    }
+
+    const finalTarget = overrideTarget ?? (derivedTarget + adjustment);
+
+    if (Number.isNaN(finalTarget)) {
+      ui.notifications.warn("Derived defence target is not a number.");
+      return;
+    }
+
+    const adjustmentText = adjustment === 0
+      ? ""
+      : `, adjustment ${adjustment > 0 ? "+" : ""}${adjustment}`;
+
+    const overrideText = overrideTarget === null
+      ? ""
+      : `, override target ${overrideTarget}`;
+
+    // No colon.  This avoids GGA parsing the text as a Parry/Block item reference.
+    const rollName = `Active Defence - ${skill.name}`;
+
+    // The final space after the period prevents GGA's chat output from running
+    // this description into the displayed roll name.
+    const desc = `${skill.name} ${skillLevel}. ${CONFIG.formulaText} = ${derivedTarget}${adjustmentText}${overrideText}. `;
+
+    log({
+      actor: actor.name,
+      skill,
+      skillLevel,
+      derivedTarget,
+      adjustment,
+      overrideTarget,
+      finalTarget,
+      taggedRollAs,
+      blind
+    });
+
+    await rollWithGga(actor, finalTarget, rollName, desc, blind, taggedRollAs);
+
+  } catch (err) {
+    console.error(`${CONFIG.title} failed:`, err);
+    ui.notifications.error(`${CONFIG.title} failed. Check the console for details.`);
+  }
+}
+
+// ==================================================
+// DIALOGUE
+// ==================================================
+
+new Dialog({
+  title: CONFIG.title,
+  content,
+  buttons: {
+    roll: {
+      label: "Roll Defence",
+      callback: html => rollSkillDefence(html)
+    },
+    cancel: {
+      label: "Cancel"
+    }
+  },
+  default: "roll"
+}, {
+  width: 540
+}).render(true);
+```
+
+
 ## Spell Damage
 Type: Script
 
