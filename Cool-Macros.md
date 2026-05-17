@@ -7,7 +7,7 @@ Contributor: Farmeroz
 
 Description: Helps players and GMs manage ammunition, arrows, charges, power cells, magazines, batteries, spell charges, or any other expendable quantity stored in GGA Resource Trackers that is consumed via a ranged weapon attack.
 
-####User Guide:  **Read This Before Installing or Using!**
+#### User Guide:  **Read This Before Installing or Using!**
 
 _This macro has a lot of options, so please read the below thoroughly to understand how to use it._
 
