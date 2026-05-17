@@ -1,5 +1,2076 @@
 Use this page to share any cool macros you've created for NaN's GURPS 4th Ed. Game Aid for Foundry.
 
+## Ammunition / Resource Spend Assistant
+Type: Script
+
+Contributor: Farmeroz
+
+Description: Helps players and GMs manage ammunition, arrows, charges, power cells, magazines, batteries, spell charges, or any other expendable quantity stored in GGA Resource Trackers that is consumed via a ranged weapon attack.
+
+User Guide:  **Read This Before Installing or Using!**
+
+_This macro has a lot of options, so please read the below thoroughly to understand how to use it._
+
+ GGA Ammunition / Resource Spend Assistant – User and Configuration Guide
+
+ Purpose
+
+The **Ammunition / Resource Spend Assistant** is a Foundry VTT macro for **GURPS Game Aid (GGA)**.  It helps players and GMs manage ammunition, arrows, charges, power cells, magazines, batteries, spell charges, or any other expendable quantity stored in GGA Resource Trackers.
+
+The macro can work as:
+
+1. a fully generic assistant
+2. a preconfigured weapon helper
+3. a silent one-click weapon macro
+
+It does **not** include official GURPS weapon statistics, rules tables, or paid rules content.  It only uses data already present on the actor sheet and values configured by the GM or player.
+
+---
+
+ Requirements
+
+Before using the macro:
+
+1. Select exactly one token.
+2. The selected token must have an actor.
+3. The actor must have at least one GGA Resource Tracker.
+4. To roll attacks, the actor must have a matching ranged weapon/attack in GGA.
+
+Resource Trackers are the intended place to store values such as:
+
+- pistol magazine
+- rifle magazine
+- spare rounds
+- arrows
+- bolts
+- power cells
+- blaster packs
+- battery charge
+- grenades
+- spell charges
+- hero points or other custom expendables
+
+---
+
+ Main modes
+
+ Generic mode
+
+Use generic mode when you want the macro to ask what to do each time.
+
+Set:
+
+```js
+const PRECONFIG = {
+  enabled: false,
+  ...
+};
+```
+
+The macro opens a dialogue where the user chooses:
+
+- ranged weapon, if any
+- ammo/resource tracker
+- spend amount
+- low-ammo warning
+- reload mode
+- spare tracker, if needed
+- attack roll option
+- attack timing
+- private/GM whisper option
+
+ Preconfigured dialogue mode
+
+Use this when you want the macro to preselect a known weapon and tracker, but still let the user review or edit the choices.
+
+Set:
+
+```js
+const PRECONFIG = {
+  enabled: true,
+  showDialog: true,
+  ...
+};
+```
+
+ Silent one-click mode
+
+Use this when you want the macro to run immediately.
+
+Set:
+
+```js
+const PRECONFIG = {
+  enabled: true,
+  showDialog: false,
+  ...
+};
+```
+
+Use silent mode only after testing with `showDialog: true`.
+
+---
+
+ CONFIG block
+
+`CONFIG` controls general macro behaviour.
+
+ title
+
+```js
+title: "Ammunition / Resource Spend Assistant"
+```
+
+The default macro title.
+
+ defaultSpend
+
+```js
+defaultSpend: 1
+```
+
+The default spend amount in generic mode.
+
+ defaultReloadAmount
+
+```js
+defaultReloadAmount: 0
+```
+
+The default reload amount in generic mode.
+
+ defaultLowWarningAt
+
+```js
+defaultLowWarningAt: 0
+```
+
+A value of `0` means automatic:
+
+1. selected weapon RoF, if found
+2. spend amount
+3. 1
+
+ attackTiming
+
+```js
+attackTiming: "after-spend"
+```
+
+Options:
+
+- `"after-spend"`
+- `"before-spend"`
+
+Use `"after-spend"` for the simpler workflow.  Use `"before-spend"` to roll first and spend the actual chosen RoF shots.
+
+ debug
+
+```js
+debug: false
+```
+
+Set to `true` only while troubleshooting.  It writes extra details to the browser console.
+
+ showTrackerPaths
+
+```js
+showTrackerPaths: false
+```
+
+Set to `true` if you need to see tracker paths in the dialogue, for example:
+
+```text
+Pistol Magazine – 8 / 15 [additionalresources.tracker.0001]
+```
+
+For normal use, leave this as `false`.
+
+---
+
+ PRECONFIG block
+
+`PRECONFIG` controls optional weapon-specific setup.
+
+ Generic macro
+
+```js
+const PRECONFIG = {
+  enabled: false,
+  ...
+};
+```
+
+This gives the normal generic dialogue.
+
+ Preconfigured fire button
+
+```js
+const PRECONFIG = {
+  enabled: true,
+  title: "Auto Pistol - Fire",
+
+  weaponName: "Auto Pistol",
+  ammoTrackerName: "Auto Pistol Magazine",
+  spareTrackerName: "9mm Spare Rounds",
+
+  defaultSpend: "auto",
+  defaultReloadMode: "none",
+  defaultReloadAmount: 0,
+
+  lowWarningAt: 0,
+
+  rollAttack: true,
+  attackTiming: "before-spend",
+
+  privateMessage: false,
+  allowNegative: false,
+
+  showDialog: true
+};
+```
+
+This preselects the pistol and magazine, rolls the attack, captures the chosen RoF shots, and spends that number.
+
+ Silent fire button
+
+```js
+const PRECONFIG = {
+  enabled: true,
+  title: "Auto Pistol - Fire",
+
+  weaponName: "Auto Pistol",
+  ammoTrackerName: "Auto Pistol Magazine",
+  spareTrackerName: "9mm Spare Rounds",
+
+  defaultSpend: "auto",
+  defaultReloadMode: "none",
+  defaultReloadAmount: 0,
+
+  lowWarningAt: 0,
+
+  rollAttack: true,
+  attackTiming: "before-spend",
+
+  privateMessage: false,
+  allowNegative: false,
+
+  showDialog: false
+};
+```
+
+This runs immediately.  Test with `showDialog: true` first.
+
+ Silent reload button
+
+```js
+const PRECONFIG = {
+  enabled: true,
+  title: "Auto Pistol - Reload",
+
+  weaponName: "Auto Pistol",
+  ammoTrackerName: "Auto Pistol Magazine",
+  spareTrackerName: "9mm Spare Rounds",
+
+  defaultSpend: 0,
+  defaultReloadMode: "transfer",
+  defaultReloadAmount: "to-full",
+
+  lowWarningAt: 0,
+
+  rollAttack: false,
+  attackTiming: "after-spend",
+
+  privateMessage: false,
+  allowNegative: false,
+
+  showDialog: false
+};
+```
+
+This fills the magazine from spare rounds.
+
+---
+
+ Matching weapons and trackers
+
+The macro searches the selected actor.
+
+ Weapon matching
+
+`weaponName` may be an exact or partial match.
+
+```js
+weaponName: "Auto Pistol"
+```
+
+This may match:
+
+```text
+Auto Pistol, .40/TL8
+```
+
+Exact names are safer.  Partial names are convenient but can be ambiguous if an actor has several similar weapons.
+
+ Tracker matching
+
+`ammoTrackerName` and `spareTrackerName` may also be exact or partial matches.
+
+```js
+ammoTrackerName: "Pistol Magazine"
+spareTrackerName: "9mm Spare"
+```
+
+If a configured weapon or tracker is not found, silent mode falls back to opening the dialogue instead of doing something risky.
+
+---
+
+ Spend amount
+
+The spend amount can be a number or a special value.
+
+ Number
+
+```js
+defaultSpend: 1
+```
+
+Spends 1.
+
+```js
+defaultSpend: 3
+```
+
+Spends 3.
+
+ RoF / auto
+
+```js
+defaultSpend: "rof"
+```
+
+or
+
+```js
+defaultSpend: "auto"
+```
+
+Uses the selected weapon’s parsed RoF.  If RoF cannot be found, it falls back to `CONFIG.defaultSpend`.
+
+This is useful for burst-fire buttons.
+
+---
+
+ Low-ammo warning
+
+The low-warning field controls when the macro posts a visible **LOW AMMO** warning.
+
+A value greater than 0 uses that exact threshold.
+
+```js
+lowWarningAt: 5
+```
+
+Warns when the remaining tracker value is 5 or lower.
+
+A value of 0 means automatic:
+
+1. weapon RoF, if available
+2. spend amount
+3. 1
+
+```js
+lowWarningAt: 0
+```
+
+This answers the practical question: “Do I have enough left for one more full firing action?”
+
+---
+
+ Reload modes
+
+The macro supports four reload modes.
+
+ none
+
+```js
+defaultReloadMode: "none"
+```
+
+No reload occurs.  The macro only spends from the ammo tracker.
+
+ add
+
+```js
+defaultReloadMode: "add"
+defaultReloadAmount: 5
+```
+
+Adds the reload amount to the ammo tracker.
+
+This is useful for abstract charge restoration or partial reloads not drawn from a spare tracker.
+
+ set-max
+
+```js
+defaultReloadMode: "set-max"
+```
+
+Sets the ammo tracker to its maximum value.
+
+This does not subtract from spare ammunition.
+
+ transfer
+
+```js
+defaultReloadMode: "transfer"
+defaultReloadAmount: "to-full"
+spareTrackerName: "9mm Spare Rounds"
+```
+
+Transfers ammunition from the spare tracker to the ammo tracker.
+
+If there is not enough in the spare tracker, the macro transfers what is available and warns the user.
+
+---
+
+ Reload amount
+
+`defaultReloadAmount` may be a number or `"to-full"`.
+
+ Number
+
+```js
+defaultReloadAmount: 6
+```
+
+Reloads or transfers 6.
+
+ to-full
+
+```js
+defaultReloadAmount: "to-full"
+```
+
+Calculates enough ammunition to fill the ammo tracker after any spend.
+
+Example:
+
+- magazine max: 15
+- current magazine: 4
+- spend amount: 0
+- reload amount: `"to-full"`
+
+The macro transfers 11 from the spare tracker, if available.
+
+---
+
+ Attack timing
+
+ Spend first, then roll attack
+
+```js
+attackTiming: "after-spend"
+```
+
+Order:
+
+1. Spend configured amount.
+2. Update tracker.
+3. Post summary.
+4. Roll selected ranged attack via GGA.
+
+This is useful when the player already knows how many shots they are firing.
+
+ Roll attack first, then spend captured shots
+
+```js
+attackTiming: "before-spend"
+```
+
+Order:
+
+1. Roll selected ranged attack through GGA.
+2. If GGA asks how many shots are fired, capture the chosen number.
+3. Spend that captured number from the ammo tracker.
+4. Post summary.
+
+This is useful for ranged weapons where the user chooses the RoF during the normal GGA attack workflow.
+
+---
+
+ Insufficient ammo handling in fire-first mode
+
+When using:
+
+```js
+attackTiming: "before-spend"
+```
+
+and selected shots exceed available ammo, the macro shows a warning dialogue before the attack roll is made.
+
+ Fire available ammo only
+
+Changes the attack to the number of shots actually available.
+
+Example:
+
+- selected shots: 3
+- ammo available: 2
+
+The macro tells GGA to proceed with 2 shots.
+
+ Fire selected shots anyway
+
+Keeps the selected number of shots and posts a clear chat warning that the attack used more shots than were available.
+
+This gives the GM enough information to adjust manually.
+
+ Cancel attack
+
+Stops the attack and spends no ammo.
+
+Closing the warning dialogue also counts as cancelling.
+
+---
+
+ RoF 1 weapons and no-prompt attacks
+
+Some weapons do not trigger a GGA number-of-shots dialogue.  For these, the macro cannot capture a chosen RoF because there is no RoF prompt.
+
+In fire-first mode, if the weapon has RoF 1 or no detectable RoF and there is no ammo available, the macro stops before rolling and posts an insufficient-ammo warning.
+
+---
+
+ Private / GM whisper
+
+Tick **Private / GM whisper** or set:
+
+```js
+privateMessage: true
+```
+
+to whisper the macro’s summary and warnings to the GM.
+
+The attack roll itself follows GGA’s normal attack roll handling.
+
+---
+
+ Allow negative ammo
+
+```js
+allowNegative: false
+```
+
+Prevents tracker values from going below zero.
+
+```js
+allowNegative: true
+```
+
+Allows the macro to spend below zero if the tracker itself permits it.
+
+For normal ammunition, leave this as `false`.
+
+---
+
+ Worked examples
+
+ Blaster power pack
+
+```js
+const PRECONFIG = {
+  enabled: true,
+  title: "Blaster Carbine - Fire",
+
+  weaponName: "Blaster Carbine",
+  ammoTrackerName: "Blaster Power Pack",
+  spareTrackerName: "Spare Power Packs",
+
+  defaultSpend: "auto",
+  defaultReloadMode: "none",
+  defaultReloadAmount: 0,
+
+  lowWarningAt: 0,
+
+  rollAttack: true,
+  attackTiming: "before-spend",
+
+  privateMessage: false,
+  allowNegative: false,
+
+  showDialog: true
+};
+```
+
+ Bow and arrows
+
+```js
+const PRECONFIG = {
+  enabled: true,
+  title: "Bow - Shoot Arrow",
+
+  weaponName: "Bow",
+  ammoTrackerName: "Arrows",
+  spareTrackerName: "",
+
+  defaultSpend: 1,
+  defaultReloadMode: "none",
+  defaultReloadAmount: 0,
+
+  lowWarningAt: 3,
+
+  rollAttack: true,
+  attackTiming: "after-spend",
+
+  privateMessage: false,
+  allowNegative: false,
+
+  showDialog: true
+};
+```
+
+---
+
+ Recommended setup pattern
+
+For each commonly used weapon, consider making two macros:
+
+1. Fire macro
+2. Reload macro
+
+Example:
+
+- `Auto Pistol - Fire`
+- `Auto Pistol - Reload`
+- `M4A1 - Fire`
+- `M4A1 - Reload`
+- `Bow - Shoot`
+- `Bow - Restock`
+
+Use the generic macro for unusual situations.
+
+---
+
+ Troubleshooting
+
+ The tracker list shows technical paths
+
+Set:
+
+```js
+showTrackerPaths: false
+```
+
+Technical paths are useful for debugging but not needed in normal play.
+
+ The macro says the configured weapon was not found
+
+Check `weaponName`.
+
+Use a distinctive part of the attack name, or copy the exact ranged attack name from the actor sheet.
+
+ The macro says the configured tracker was not found
+
+Check `ammoTrackerName` and `spareTrackerName`.
+
+The names must match Resource Trackers on the selected actor.
+
+ The wrong tracker is selected
+
+Use a more specific tracker name.
+
+For example, use:
+
+```js
+ammoTrackerName: "Auto Pistol Magazine"
+```
+
+instead of:
+
+```js
+ammoTrackerName: "Magazine"
+```
+
+ The attack does not roll
+
+Confirm:
+
+- a ranged weapon is selected or configured
+- `rollAttack: true`
+- GGA is active
+- the weapon name matches an actor ranged attack
+
+ RoF is not detected
+
+The macro reads the leading number from the weapon’s RoF field.
+
+If the RoF field is missing or unusual, the macro falls back to the spend amount.
+
+ Fire-first mode does not capture shots
+
+Use spend-first mode:
+
+```js
+attackTiming: "after-spend"
+```
+
+Fire-first mode depends on the current GGA RoF prompt workflow.  If GGA changes that workflow in a future version, spend-first remains the safer fallback.
+
+ I cancelled the roll and ammo was not spent
+
+That is expected in fire-first mode.  If the attack is not rolled, the macro does not spend ammo.
+
+ I fired more shots than available
+
+If you choose **Fire selected shots anyway**, the macro posts a clear insufficient-ammo warning.  The GM can manually adjust the attack result if needed.
+
+---
+
+ Release notes
+
+Tested behaviours during development included:
+
+- generic mode
+- preconfigured mode with dialogue
+- silent preconfigured mode
+- tracker de-duplication
+- spend handling
+- reload add
+- reload to max
+- reload transfer
+- insufficient spare ammo transfer
+- insufficient-ammo notification
+- private/GM whisper output
+- red LOW AMMO output
+- RoF-derived low-warning behaviour
+- RoF-derived default spend
+- generic/no-weapon behaviour
+- optional ranged attack rolling through GGA OtF execution
+- safe fallback to dialogue when configured names are not found
+- fire-first actual RoF capture
+- insufficient-ammo interception before the attack roll
+- clear choices for insufficient ammo
+
+---
+
+ IP safety note
+
+This macro is a table utility.  It does not provide GURPS rules text, weapon statistics, equipment tables, or any paid sourcebook content.
+
+Users must create their own actor weapons and Resource Trackers using material they own or their own campaign rules.
+
+**The macro**
+
+```js
+
+/*
+Ammunition / Resource Spend Assistant
+Type: Script
+For: GURPS Game Aid for Foundry VTT
+
+One macro, two modes:
+- PRECONFIG.enabled = false: generic dialogue.
+- PRECONFIG.enabled = true: preconfigured weapon/tracker defaults.
+- PRECONFIG.showDialog = false: silent one-click mode.
+
+Attack timing:
+- "after-spend": spend selected amount first, then roll attack.
+- "before-spend": roll attack first, capture GGA's chosen RoF shots, then spend ammo.
+
+IP note:
+This macro does not provide GURPS weapon stats, rules tables, or paid rules content.
+It only uses existing actor data and user-created Resource Trackers.
+*/
+
+// ==================================================
+// USER CONFIGURATION
+// ==================================================
+
+const CONFIG = {
+  title: "Ammunition / Resource Spend Assistant",
+
+  defaultSpend: 1,
+  defaultReloadAmount: 0,
+  defaultLowWarningAt: 0,
+
+  // "after-spend" is simpler.  "before-spend" captures the chosen GGA RoF shots.
+  attackTiming: "after-spend",
+
+  fallbackBroadTrackerSearch: true,
+  includePrimaryTrackers: false,
+
+  ammoNameHints: [
+    "ammo", "ammunition", "magazine", "clip", "rounds", "bullets",
+    "bolts", "arrows", "shots", "charges", "battery", "cell",
+    "power pack", "pack"
+  ],
+
+  debug: false,
+  showTrackerPaths: false
+};
+
+const PRECONFIG = {
+  enabled: false,
+
+  title: "",
+
+  weaponName: "",
+  ammoTrackerName: "",
+  spareTrackerName: "",
+
+  defaultSpend: "auto",
+  defaultReloadMode: "none",
+  defaultReloadAmount: 0,
+
+  lowWarningAt: 0,
+
+  rollAttack: false,
+  attackTiming: "",
+
+  privateMessage: false,
+  allowNegative: false,
+
+  showDialog: true
+};
+
+// ==================================================
+// BASIC CHECKS
+// ==================================================
+
+const selected = canvas.tokens.controlled;
+
+if (!selected || selected.length === 0) {
+  ui.notifications.warn("Select one token first.");
+  return;
+}
+
+if (selected.length > 1) {
+  ui.notifications.warn("Select only one token for this macro.");
+  return;
+}
+
+const token = selected[0];
+const actor = token.actor;
+
+if (!actor) {
+  ui.notifications.warn("Selected token has no actor.");
+  return;
+}
+
+if (!globalThis.GURPS) {
+  ui.notifications.warn("GGA was not found.  Tracker changes may still work, but attack rolling will not.");
+}
+
+// ==================================================
+// HELPERS
+// ==================================================
+
+function titleText() {
+  return PRECONFIG.enabled && PRECONFIG.title ? PRECONFIG.title : CONFIG.title;
+}
+
+function log(...args) {
+  if (CONFIG.debug) console.log(`${titleText()}:`, ...args);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;"
+  }[ch]));
+}
+
+function normalise(value) {
+  return String(value ?? "").trim().toLowerCase();
+}
+
+function toNumber(value, fallback = 0) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function getFormElement(html) {
+  if (html instanceof HTMLElement) return html;
+  if (html?.[0] instanceof HTMLElement) return html[0];
+  if (html?.element instanceof HTMLElement) return html.element;
+  if (html?.currentTarget instanceof HTMLElement) return html.currentTarget;
+  return document;
+}
+
+function fieldValue(html, selector, fallback = "") {
+  const root = getFormElement(html);
+  const element = root.querySelector(selector);
+  return element ? element.value : fallback;
+}
+
+function fieldChecked(html, selector) {
+  const root = getFormElement(html);
+  const element = root.querySelector(selector);
+  return !!element?.checked;
+}
+
+function trackerDisplayName(tracker, path) {
+  return tracker.name || tracker.alias || tracker.label || path;
+}
+
+function isLikelyTracker(obj) {
+  if (!obj || typeof obj !== "object") return false;
+  return (!!obj.name || !!obj.alias || !!obj.label) &&
+    Object.prototype.hasOwnProperty.call(obj, "value") &&
+    Object.prototype.hasOwnProperty.call(obj, "max");
+}
+
+function isPrimaryTracker(name, path) {
+  const n = normalise(name);
+  const p = normalise(path);
+  return ["hp", "fp"].includes(n) || p === "hp" || p === "fp" || p.endsWith(".hp") || p.endsWith(".fp");
+}
+
+function trackerSortScore(tracker) {
+  const name = normalise(tracker.name);
+  const path = normalise(tracker.path);
+  let score = 0;
+  if (path.startsWith("additionalresources.tracker.")) score += 100;
+  for (const hint of CONFIG.ammoNameHints) {
+    if (name.includes(hint)) score += 10;
+  }
+  return score;
+}
+
+function trackerOptionText(tracker) {
+  const pathHint = CONFIG.showTrackerPaths ? ` [${tracker.path}]` : "";
+  return `${tracker.name} — ${tracker.value} / ${tracker.max}${pathHint}`;
+}
+
+function attackOptionText(attack) {
+  const rof = getWeaponRof(attack);
+  return rof > 0 ? `${attack.name} — RoF ${rof}` : attack.name;
+}
+
+function optionList(items, formatter, includeBlank = false, blankText = "None", selectedIndex = "") {
+  const blankSelected = selectedIndex === "" ? "selected" : "";
+  const blank = includeBlank ? `<option value="" ${blankSelected}>${escapeHtml(blankText)}</option>` : "";
+  return blank + items.map((item, index) => {
+    const selected = String(index) === String(selectedIndex) ? "selected" : "";
+    return `<option value="${index}" ${selected}>${escapeHtml(formatter(item))}</option>`;
+  }).join("");
+}
+
+function clampTrackerValue(tracker, value) {
+  let newValue = toNumber(value, 0);
+  if (tracker?.isMinimumEnforced && Number.isFinite(Number(tracker.min))) {
+    newValue = Math.max(newValue, Number(tracker.min));
+  }
+  if (tracker?.isMaximumEnforced && Number.isFinite(Number(tracker.max))) {
+    newValue = Math.min(newValue, Number(tracker.max));
+  }
+  return newValue;
+}
+
+function makeTrackerRecord(obj, path) {
+  return {
+    name: trackerDisplayName(obj, path),
+    path,
+    value: toNumber(obj.value, 0),
+    max: toNumber(obj.max, 0),
+    min: toNumber(obj.min, 0),
+    tracker: obj
+  };
+}
+
+function deDuplicateTrackers(trackers) {
+  const seenPaths = new Set();
+  const seenNameValues = new Set();
+  const out = [];
+
+  for (const tracker of trackers) {
+    const pathKey = normalise(tracker.path);
+    const nameValueKey = `${normalise(tracker.name)}|${tracker.value}|${tracker.max}`;
+
+    if (seenPaths.has(pathKey)) continue;
+    if (seenNameValues.has(nameValueKey)) continue;
+
+    seenPaths.add(pathKey);
+    seenNameValues.add(nameValueKey);
+    out.push(tracker);
+  }
+
+  return out;
+}
+
+function sortTrackers(trackers) {
+  return trackers.sort((a, b) => {
+    const score = trackerSortScore(b) - trackerSortScore(a);
+    if (score !== 0) return score;
+    return a.name.localeCompare(b.name);
+  });
+}
+
+function collectCustomResourceTrackers(actor) {
+  const root = actor.system?.additionalresources?.tracker;
+  const found = [];
+
+  if (!root || typeof root !== "object") return found;
+
+  function visit(obj, path) {
+    if (!obj || typeof obj !== "object") return;
+
+    if (isLikelyTracker(obj)) {
+      found.push(makeTrackerRecord(obj, path));
+    }
+
+    for (const [key, value] of Object.entries(obj)) {
+      if (!value || typeof value !== "object") continue;
+      visit(value, path ? `${path}.${key}` : key);
+    }
+  }
+
+  visit(root, "additionalresources.tracker");
+  return sortTrackers(deDuplicateTrackers(found));
+}
+
+function collectBroadResourceTrackers(actor) {
+  const found = [];
+
+  function visit(obj, path) {
+    if (!obj || typeof obj !== "object") return;
+
+    if (isLikelyTracker(obj)) {
+      const record = makeTrackerRecord(obj, path);
+      if (CONFIG.includePrimaryTrackers || !isPrimaryTracker(record.name, record.path)) {
+        found.push(record);
+      }
+    }
+
+    for (const [key, value] of Object.entries(obj)) {
+      if (!value || typeof value !== "object") continue;
+      visit(value, path ? `${path}.${key}` : key);
+    }
+  }
+
+  visit(actor.system, "");
+  return sortTrackers(deDuplicateTrackers(found));
+}
+
+function collectResourceTrackers(actor) {
+  const custom = collectCustomResourceTrackers(actor);
+
+  if (custom.length) {
+    log("Using custom additional resource trackers:", custom);
+    return custom;
+  }
+
+  if (!CONFIG.fallbackBroadTrackerSearch) return [];
+
+  const broad = collectBroadResourceTrackers(actor);
+  log("Using broad fallback trackers:", broad);
+  return broad;
+}
+
+function collectNamedObjects(root, basePath, out = []) {
+  if (!root || typeof root !== "object") return out;
+
+  for (const [key, value] of Object.entries(root)) {
+    if (!value || typeof value !== "object") continue;
+
+    const path = basePath ? `${basePath}.${key}` : key;
+
+    if (value.name) {
+      out.push({ name: value.name, path, object: value });
+    }
+
+    collectNamedObjects(value, path, out);
+  }
+
+  return out;
+}
+
+function collectRangedAttacks(actor) {
+  const attacks = collectNamedObjects(actor.system.ranged, "ranged");
+  attacks.sort((a, b) => a.name.localeCompare(b.name));
+  return attacks;
+}
+
+function findIndexByName(items, wantedName, getName) {
+  const wanted = normalise(wantedName);
+  if (!wanted) return "";
+
+  const exactIndex = items.findIndex(item => normalise(getName(item)) === wanted);
+  if (exactIndex >= 0) return exactIndex;
+
+  const containsIndex = items.findIndex(item => normalise(getName(item)).includes(wanted));
+  if (containsIndex >= 0) return containsIndex;
+
+  return "";
+}
+
+function getWeaponRof(weapon) {
+  const rofText = weapon?.object?.rof ?? weapon?.object?.rclrof ?? weapon?.rof ?? "";
+  const rof = parseInt(rofText);
+  return Number.isFinite(rof) && rof > 0 ? rof : 0;
+}
+
+function resolveSpendAmount(rawValue, weapon) {
+  if (typeof rawValue === "number") return rawValue;
+
+  const text = normalise(rawValue);
+  if (text === "rof" || text === "auto") {
+    const rof = getWeaponRof(weapon);
+    return rof > 0 ? rof : CONFIG.defaultSpend;
+  }
+
+  const numeric = Number(rawValue);
+  return Number.isFinite(numeric) ? numeric : CONFIG.defaultSpend;
+}
+
+function calculateLowWarningAt(rawValue, weapon, spendAmount) {
+  const raw = Number(rawValue);
+  if (Number.isFinite(raw) && raw > 0) return raw;
+
+  const rof = getWeaponRof(weapon);
+  if (rof > 0) return rof;
+
+  if (spendAmount > 0) return spendAmount;
+  return 1;
+}
+
+function calculateReloadAmount(rawValue, ammoTracker, workingAmmo) {
+  if (String(rawValue).toLowerCase() === "to-full") {
+    return Math.max(ammoTracker.max - workingAmmo, 0);
+  }
+
+  const amount = Number(rawValue);
+  return Number.isFinite(amount) && amount > 0 ? amount : 0;
+}
+
+function getAttackTiming(rawTiming) {
+  const t = normalise(rawTiming || CONFIG.attackTiming || "after-spend");
+  return t === "before-spend" ? "before-spend" : "after-spend";
+}
+
+async function updateTracker(actor, tracker, newValue) {
+  const value = clampTrackerValue(tracker.tracker, newValue);
+
+  if (actor.internalUpdate) {
+    await actor.internalUpdate({ [`system.${tracker.path}.value`]: value });
+  } else {
+    await actor.update({ [`system.${tracker.path}.value`]: value });
+  }
+
+  return value;
+}
+
+function quoteForOtf(value) {
+  return String(value ?? "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+}
+
+function getLastRollForActorOrToken(actor, token) {
+  if (!globalThis.GURPS?.lastTargetedRolls) return null;
+
+  return (
+    GURPS.lastTargetedRolls[token?.id] ??
+    GURPS.lastTargetedRolls[token?.document?.id] ??
+    GURPS.lastTargetedRolls[actor?.id] ??
+    null
+  );
+}
+
+function getLatestChatMessageId() {
+  const messages = Array.from(game.messages ?? []);
+  return messages.length ? messages[messages.length - 1].id : null;
+}
+
+function chatMessageChanged(beforeId) {
+  const afterId = getLatestChatMessageId();
+  return !!afterId && afterId !== beforeId;
+}
+
+function lastRollChanged(beforeRoll, afterRoll) {
+  return !!afterRoll && afterRoll !== beforeRoll;
+}
+
+async function rollSelectedRangedAttack(actor, weapon) {
+  if (!weapon) {
+    ui.notifications.warn("No ranged weapon selected.");
+    return false;
+  }
+
+  if (!globalThis.GURPS?.executeOTF) {
+    ui.notifications.warn("GGA OtF execution was not found.  Ammo was changed, but no attack was rolled.");
+    return false;
+  }
+
+  const event = {
+    shiftKey: false,
+    ctrlKey: false,
+    altKey: false,
+    metaKey: false,
+    data: {}
+  };
+
+  const otf = `[R:"${quoteForOtf(weapon.name)}"]`;
+
+  log("Rolling ranged attack via OtF:", otf);
+
+  GURPS.SetLastActor?.(actor);
+
+  const result = await GURPS.executeOTF(otf, false, event, actor);
+
+  log("Attack roll result:", result);
+  return result;
+}
+
+class AmmoAttackCancelled extends Error {
+  constructor(message = "Ammo attack cancelled.") {
+    super(message);
+    this.name = "AmmoAttackCancelled";
+  }
+}
+
+async function chooseInsufficientAmmoAction({ requestedShots, availableAmmo, trackerName, weaponName }) {
+  const safeAvailable = Math.max(Number(availableAmmo) || 0, 0);
+
+  const content = `
+    <div>
+      <h3 style="margin-top: 0; color: #b00020;">⚠ Not enough ammo</h3>
+      <p>
+        <strong>Weapon:</strong> ${escapeHtml(weaponName)}<br>
+        <strong>Tracker:</strong> ${escapeHtml(trackerName)}<br>
+        <strong>Shots selected:</strong> ${requestedShots}<br>
+        <strong>Ammo available:</strong> ${safeAvailable}
+      </p>
+      <p>Choose how to proceed before the attack roll is made.</p>
+      <ul>
+        ${
+          safeAvailable > 0
+            ? `<li><strong>Fire available ammo only</strong> changes the attack to ${safeAvailable} shot${safeAvailable === 1 ? "" : "s"}.</li>`
+            : ""
+        }
+        <li><strong>Fire selected shots anyway</strong> keeps the attack at ${requestedShots} shots and posts an insufficient-ammo warning.</li>
+        <li><strong>Cancel attack</strong> stops the attack and spends no ammo.</li>
+      </ul>
+    </div>
+  `;
+
+  return await new Promise(resolve => {
+    let resolved = false;
+
+    const done = value => {
+      if (resolved) return;
+      resolved = true;
+      resolve(value);
+    };
+
+    const buttons = {};
+
+    if (safeAvailable > 0) {
+      buttons.available = {
+        icon: '<i class="fas fa-bullseye"></i>',
+        label: `Fire available ammo only (${safeAvailable})`,
+        callback: () => done("available")
+      };
+    }
+
+    buttons.anyway = {
+      icon: '<i class="fas fa-exclamation-triangle"></i>',
+      label: `Fire selected shots anyway (${requestedShots})`,
+      callback: () => done("anyway")
+    };
+
+    buttons.cancel = {
+      icon: '<i class="fas fa-times"></i>',
+      label: "Cancel attack",
+      callback: () => done("cancel")
+    };
+
+    new Dialog({
+      title: "Not Enough Ammo",
+      content,
+      buttons,
+      default: safeAvailable > 0 ? "available" : "cancel",
+      close: () => done("cancel")
+    }, {
+      width: 560
+    }).render(true);
+  });
+}
+
+async function postInsufficientAmmoChat({
+  actor,
+  weaponName,
+  trackerName,
+  requestedShots,
+  availableAmmo,
+  spent,
+  actionTaken,
+  privateMessage
+}) {
+  const actionText = {
+    available: "Fired available ammo only.",
+    anyway: "Attack was rolled despite insufficient ammo.",
+    cancel: "Attack cancelled."
+  }[actionTaken] ?? "Insufficient ammo detected.";
+
+  const content = `
+    <h3 style="color: #b00020;">⚠ Insufficient Ammo</h3>
+    <p>
+      <strong>Actor:</strong> ${escapeHtml(actor.name)}<br>
+      <strong>Weapon:</strong> ${escapeHtml(weaponName || "Generic attack")}<br>
+      <strong>Tracker:</strong> ${escapeHtml(trackerName)}<br>
+      <strong>Shots requested:</strong> ${requestedShots}<br>
+      <strong>Ammo available before attack:</strong> ${availableAmmo}<br>
+      <strong>Ammo spent:</strong> ${spent}<br>
+      <strong>Result:</strong> ${escapeHtml(actionText)}
+    </p>
+    ${
+      actionTaken === "anyway"
+        ? `<p style="border: 2px solid #aa0000; border-radius: 5px; padding: 0.5em;">
+             <strong>GM note:</strong> The attack was rolled for more shots than were available.  Review the attack manually if needed.
+           </p>`
+        : ""
+    }
+  `;
+
+  const messageData = {
+    user: game.user.id,
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content
+  };
+
+  if (privateMessage) {
+    messageData.whisper = ChatMessage.getWhisperRecipients("GM").map(user => user.id);
+  }
+
+  await ChatMessage.create(messageData);
+}
+
+async function rollAttackAndCaptureShots(actor, token, weapon, ammoContext) {
+  if (!weapon) {
+    ui.notifications.warn("No ranged weapon selected.");
+    return { rolled: false, shots: 0, cancelled: true };
+  }
+
+  if (!globalThis.GURPS?.executeOTF) {
+    ui.notifications.warn("GGA OtF execution was not found.");
+    return { rolled: false, shots: 0, cancelled: true };
+  }
+
+  const dialogApi = foundry?.applications?.api?.DialogV2;
+
+  if (!dialogApi?.wait) {
+    ui.notifications.warn("Foundry DialogV2.wait was not found.  Cannot capture RoF shots safely.");
+    return { rolled: false, shots: 0, cancelled: true };
+  }
+
+  const rofTitle = game.i18n.localize("GURPS.combat.rof.numberOfShotsTitle");
+  const originalWait = dialogApi.wait.bind(dialogApi);
+
+  let capturedShots = null;
+  let requestedShots = null;
+  let insufficientAction = null;
+  let insufficientWasHandled = false;
+
+  dialogApi.wait = async function patchedDialogWait(options, ...args) {
+    const result = await originalWait(options, ...args);
+    const title = options?.window?.title ?? options?.title ?? "";
+
+    log("DialogV2.wait observed:", { title, result });
+
+    if (title === rofTitle) {
+      const n = Number.parseInt(result);
+
+      if (Number.isFinite(n) && n > 0) {
+        requestedShots = n;
+
+        if (!ammoContext.allowNegative && n > ammoContext.availableAmmo) {
+          insufficientWasHandled = true;
+
+          const decision = await chooseInsufficientAmmoAction({
+            requestedShots: n,
+            availableAmmo: ammoContext.availableAmmo,
+            trackerName: ammoContext.trackerName,
+            weaponName: weapon.name
+          });
+
+          insufficientAction = decision;
+
+          if (decision === "cancel") {
+            throw new AmmoAttackCancelled();
+          }
+
+          if (decision === "available") {
+            capturedShots = Math.max(ammoContext.availableAmmo, 0);
+            return String(capturedShots);
+          }
+
+          if (decision === "anyway") {
+            capturedShots = n;
+            return result;
+          }
+        }
+
+        capturedShots = n;
+      }
+    }
+
+    return result;
+  };
+
+  const beforeRoll = getLastRollForActorOrToken(actor, token);
+  const beforeMessageId = getLatestChatMessageId();
+
+  try {
+    const otf = `[R:"${quoteForOtf(weapon.name)}"]`;
+
+    GURPS.SetLastActor?.(actor);
+
+    await GURPS.executeOTF(otf, false, {
+      shiftKey: false,
+      ctrlKey: false,
+      altKey: false,
+      metaKey: false,
+      data: {}
+    }, actor);
+
+  } catch (err) {
+    if (err instanceof AmmoAttackCancelled) {
+      return {
+        rolled: false,
+        shots: 0,
+        cancelled: true,
+        requestedShots,
+        insufficientAction: "cancel",
+        insufficientWasHandled: true
+      };
+    }
+
+    throw err;
+
+  } finally {
+    dialogApi.wait = originalWait;
+  }
+
+  const afterRoll = getLastRollForActorOrToken(actor, token);
+  const rollChanged = lastRollChanged(beforeRoll, afterRoll);
+  const messageChanged = chatMessageChanged(beforeMessageId);
+  const rolled = rollChanged || messageChanged;
+
+  log("Fire-first roll detection:", {
+    capturedShots,
+    requestedShots,
+    insufficientAction,
+    insufficientWasHandled,
+    rollChanged,
+    messageChanged,
+    rolled
+  });
+
+  if (!rolled) {
+    return {
+      rolled: false,
+      shots: 0,
+      cancelled: true,
+      requestedShots,
+      insufficientAction,
+      insufficientWasHandled
+    };
+  }
+
+  const fallbackShots = getWeaponRof(weapon) > 1 ? getWeaponRof(weapon) : 1;
+
+  return {
+    rolled: true,
+    shots: capturedShots ?? fallbackShots,
+    requestedShots: requestedShots ?? capturedShots ?? fallbackShots,
+    cancelled: false,
+    roll: afterRoll,
+    insufficientAction,
+    insufficientWasHandled
+  };
+}
+
+function lowAmmoWarningHtml(warning) {
+  if (!warning) return "";
+
+  return `
+    <div style="
+      border: 2px solid #aa0000;
+      border-radius: 5px;
+      padding: 0.55em;
+      margin: 0.5em 0;
+      font-size: 1.05em;
+      font-weight: bold;
+      background: rgba(170, 0, 0, 0.08);
+    ">
+      <span style="color: #b00020;">⚠ LOW AMMO</span><br>
+      <span style="font-weight: normal;">${escapeHtml(warning)}</span>
+    </div>
+  `;
+}
+
+async function postSummary({
+  actor,
+  weaponName,
+  weaponRof,
+  ammoTrackerName,
+  beforeAmmo,
+  afterAmmo,
+  spent,
+  attackTiming,
+  capturedShots,
+  reloadMode,
+  reloadAmount,
+  actualReloadAmount,
+  spareTrackerName,
+  beforeSpare,
+  afterSpare,
+  lowWarningAt,
+  warning,
+  rolledAttack,
+  privateMessage
+}) {
+  const reloadHtml = reloadMode === "none" ? "" : `
+    <p>
+      <strong>Reload mode:</strong> ${escapeHtml(reloadMode)}<br>
+      <strong>Reload requested:</strong> ${reloadAmount}<br>
+      <strong>Reload applied:</strong> ${actualReloadAmount}<br>
+      ${
+        spareTrackerName
+          ? `<strong>Spare tracker:</strong> ${escapeHtml(spareTrackerName)}<br>
+             <strong>Spare:</strong> ${beforeSpare} → ${afterSpare}`
+          : ""
+      }
+    </p>
+  `;
+
+  const fireFirstHtml = attackTiming === "before-spend" && rolledAttack
+    ? `<br><strong>Captured shots:</strong> ${capturedShots ?? "None"}`
+    : "";
+
+  const content = `
+    <h3>${escapeHtml(titleText())}</h3>
+    <p>
+      <strong>Actor:</strong> ${escapeHtml(actor.name)}<br>
+      <strong>Weapon:</strong> ${escapeHtml(weaponName || "Generic spend")}${weaponRof ? `, RoF ${weaponRof}` : ""}<br>
+      <strong>Tracker:</strong> ${escapeHtml(ammoTrackerName)}<br>
+      <strong>Spent:</strong> ${spent}<br>
+      <strong>Ammo:</strong> ${beforeAmmo} → ${afterAmmo}<br>
+      <strong>Attack roll:</strong> ${rolledAttack ? "Requested" : "No"}<br>
+      <strong>Attack timing:</strong> ${escapeHtml(attackTiming)}
+      ${fireFirstHtml}
+    </p>
+    ${reloadHtml}
+    ${lowAmmoWarningHtml(warning)}
+    <p><em>Low warning threshold: ${lowWarningAt}</em></p>
+  `;
+
+  const messageData = {
+    user: game.user.id,
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content
+  };
+
+  if (privateMessage) {
+    messageData.whisper = ChatMessage.getWhisperRecipients("GM").map(user => user.id);
+  }
+
+  await ChatMessage.create(messageData);
+}
+
+// ==================================================
+// DETECT DATA
+// ==================================================
+
+const trackers = collectResourceTrackers(actor);
+const rangedAttacks = collectRangedAttacks(actor);
+
+log("Resource trackers:", trackers);
+log("Ranged attacks:", rangedAttacks);
+
+if (!trackers.length) {
+  ui.notifications.warn("No resource trackers found on the selected actor.");
+  return;
+}
+
+const preWeaponIndex = PRECONFIG.enabled
+  ? findIndexByName(rangedAttacks, PRECONFIG.weaponName, item => item.name)
+  : "";
+
+const preAmmoIndex = PRECONFIG.enabled
+  ? findIndexByName(trackers, PRECONFIG.ammoTrackerName, item => item.name)
+  : "";
+
+const preSpareIndex = PRECONFIG.enabled
+  ? findIndexByName(trackers, PRECONFIG.spareTrackerName, item => item.name)
+  : "";
+
+const preWeapon = preWeaponIndex === "" ? null : rangedAttacks[preWeaponIndex];
+const preAmmo = preAmmoIndex === "" ? null : trackers[preAmmoIndex];
+
+const initialSpend = PRECONFIG.enabled
+  ? resolveSpendAmount(PRECONFIG.defaultSpend, preWeapon)
+  : CONFIG.defaultSpend;
+
+const initialReloadMode = PRECONFIG.enabled
+  ? PRECONFIG.defaultReloadMode
+  : "none";
+
+const initialReloadAmount = PRECONFIG.enabled && preAmmo
+  ? (
+      String(PRECONFIG.defaultReloadAmount).toLowerCase() === "to-full"
+        ? Math.max(preAmmo.max - Math.max(preAmmo.value - initialSpend, 0), 0)
+        : toNumber(PRECONFIG.defaultReloadAmount, CONFIG.defaultReloadAmount)
+    )
+  : CONFIG.defaultReloadAmount;
+
+const initialLowWarning = PRECONFIG.enabled ? PRECONFIG.lowWarningAt : CONFIG.defaultLowWarningAt;
+
+const initialAttackTiming = PRECONFIG.enabled && PRECONFIG.attackTiming
+  ? PRECONFIG.attackTiming
+  : CONFIG.attackTiming;
+
+// ==================================================
+// CORE APPLY LOGIC
+// ==================================================
+
+async function performAmmoChange(values) {
+  const {
+    weaponIndexRaw,
+    ammoIndexRaw,
+    spareIndexRaw,
+    spendAmountRaw,
+    reloadAmountRaw,
+    lowWarningRaw,
+    reloadMode,
+    allowNegative,
+    privateMessage,
+    rollAttack,
+    attackTimingRaw
+  } = values;
+
+  const ammoIndex = Number.parseInt(ammoIndexRaw);
+  const spareIndex = spareIndexRaw === "" ? null : Number.parseInt(spareIndexRaw);
+  const weaponIndex = weaponIndexRaw === "" ? null : Number.parseInt(weaponIndexRaw);
+
+  if (Number.isNaN(ammoIndex) || !trackers[ammoIndex]) {
+    ui.notifications.warn("Choose a valid ammo tracker.");
+    return false;
+  }
+
+  const weapon = weaponIndex === null ? null : rangedAttacks[weaponIndex];
+  const ammoTracker = trackers[ammoIndex];
+  const spareTracker = spareIndex === null ? null : trackers[spareIndex];
+
+  let spendAmount = resolveSpendAmount(spendAmountRaw, weapon);
+
+  if (Number.isNaN(spendAmount) || spendAmount < 0) {
+    ui.notifications.warn("Spend amount must be zero or greater.");
+    return false;
+  }
+
+  const attackTiming = getAttackTiming(attackTimingRaw);
+
+  if (rollAttack && !weapon) {
+    ui.notifications.warn("Choose a ranged weapon before rolling an attack.");
+    return false;
+  }
+
+  if (reloadMode === "transfer" && !spareTracker) {
+    ui.notifications.warn("Transfer reload requires a spare tracker.");
+    return false;
+  }
+
+  if (spareTracker && spareTracker.path === ammoTracker.path) {
+    ui.notifications.warn("Spare tracker must be different from the ammo tracker.");
+    return false;
+  }
+
+  const beforeAmmo = ammoTracker.value;
+  const beforeSpare = spareTracker ? spareTracker.value : null;
+
+  let capturedShots = null;
+  let insufficientAttackInfo = null;
+
+  if (rollAttack && attackTiming === "before-spend") {
+    const rof = getWeaponRof(weapon);
+
+    // RoF 1 weapons may not trigger GGA's number-of-shots prompt, so pre-check them.
+    if (!allowNegative && rof <= 1 && beforeAmmo < 1) {
+      await postInsufficientAmmoChat({
+        actor,
+        weaponName: weapon?.name ?? "",
+        trackerName: ammoTracker.name,
+        requestedShots: 1,
+        availableAmmo: beforeAmmo,
+        spent: 0,
+        actionTaken: "cancel",
+        privateMessage
+      });
+
+      ui.notifications.warn("Not enough ammo in the selected tracker.");
+      return false;
+    }
+
+    const attackResult = await rollAttackAndCaptureShots(actor, token, weapon, {
+      availableAmmo: beforeAmmo,
+      trackerName: ammoTracker.name,
+      allowNegative
+    });
+
+    if (!attackResult.rolled) {
+      if (attackResult.insufficientWasHandled && attackResult.insufficientAction === "cancel") {
+        await postInsufficientAmmoChat({
+          actor,
+          weaponName: weapon?.name ?? "",
+          trackerName: ammoTracker.name,
+          requestedShots: attackResult.requestedShots ?? "Unknown",
+          availableAmmo: beforeAmmo,
+          spent: 0,
+          actionTaken: "cancel",
+          privateMessage
+        });
+      }
+
+      ui.notifications.warn("Attack was not rolled.  Ammo was not spent.");
+      return false;
+    }
+
+    capturedShots = attackResult.shots;
+    spendAmount = attackResult.shots;
+
+    if (attackResult.insufficientWasHandled) {
+      insufficientAttackInfo = {
+        requestedShots: attackResult.requestedShots,
+        availableAmmo: beforeAmmo,
+        spent: attackResult.shots,
+        actionTaken: attackResult.insufficientAction
+      };
+    }
+  }
+
+  // Normal spend-first or non-attack spend safety check.
+  if (!(rollAttack && attackTiming === "before-spend") && !allowNegative && beforeAmmo < spendAmount) {
+    if (rollAttack) {
+      await postInsufficientAmmoChat({
+        actor,
+        weaponName: weapon?.name ?? "",
+        trackerName: ammoTracker.name,
+        requestedShots: spendAmount,
+        availableAmmo: beforeAmmo,
+        spent: 0,
+        actionTaken: "cancel",
+        privateMessage
+      });
+    }
+
+    ui.notifications.warn("Not enough ammo in the selected tracker.");
+    return false;
+  }
+
+  const lowWarningAt = calculateLowWarningAt(lowWarningRaw, weapon, spendAmount);
+
+  let workingAmmo = beforeAmmo - spendAmount;
+
+  if (!allowNegative && workingAmmo < 0) {
+    // This can still happen if the user chose "Fire selected shots anyway".
+    workingAmmo = 0;
+  }
+
+  const reloadAmount = calculateReloadAmount(reloadAmountRaw, ammoTracker, workingAmmo);
+
+  let workingSpare = beforeSpare;
+  let actualReloadAmount = 0;
+
+  if (reloadMode === "add") {
+    actualReloadAmount = reloadAmount;
+    workingAmmo += reloadAmount;
+  }
+
+  if (reloadMode === "set-max") {
+    actualReloadAmount = Math.max(ammoTracker.max - workingAmmo, 0);
+    workingAmmo = ammoTracker.max;
+  }
+
+  if (reloadMode === "transfer") {
+    actualReloadAmount = Math.min(reloadAmount, workingSpare);
+    workingAmmo += actualReloadAmount;
+    workingSpare -= actualReloadAmount;
+
+    if (actualReloadAmount < reloadAmount) {
+      ui.notifications.warn(`Only ${actualReloadAmount} available in spare tracker.`);
+    }
+  }
+
+  if (!allowNegative && workingAmmo < 0) workingAmmo = 0;
+
+  const afterAmmo = await updateTracker(actor, ammoTracker, workingAmmo);
+  let afterSpare = null;
+
+  if (reloadMode === "transfer" && spareTracker) {
+    afterSpare = await updateTracker(actor, spareTracker, workingSpare);
+  }
+
+  let warning = "";
+
+  if (lowWarningAt > 0 && afterAmmo <= lowWarningAt) {
+    warning = `${ammoTracker.name} is at ${afterAmmo}, which is at or below the warning threshold.`;
+  }
+
+  await postSummary({
+    actor,
+    weaponName: weapon?.name ?? "",
+    weaponRof: getWeaponRof(weapon),
+    ammoTrackerName: ammoTracker.name,
+    beforeAmmo,
+    afterAmmo,
+    spent: spendAmount,
+    attackTiming,
+    capturedShots,
+    reloadMode,
+    reloadAmount,
+    actualReloadAmount,
+    spareTrackerName: spareTracker?.name ?? "",
+    beforeSpare,
+    afterSpare,
+    lowWarningAt,
+    warning,
+    rolledAttack: rollAttack,
+    privateMessage
+  });
+
+  if (insufficientAttackInfo) {
+    await postInsufficientAmmoChat({
+      actor,
+      weaponName: weapon?.name ?? "",
+      trackerName: ammoTracker.name,
+      requestedShots: insufficientAttackInfo.requestedShots,
+      availableAmmo: insufficientAttackInfo.availableAmmo,
+      spent: insufficientAttackInfo.spent,
+      actionTaken: insufficientAttackInfo.actionTaken,
+      privateMessage
+    });
+  }
+
+  if (rollAttack && attackTiming === "after-spend") {
+    await rollSelectedRangedAttack(actor, weapon);
+  }
+
+  ui.notifications.info(`${titleText()} complete.`);
+  return true;
+}
+
+// ==================================================
+// DIALOGUE
+// ==================================================
+
+const content = `
+<form>
+  <div style="display: grid; grid-template-columns: 210px 1fr; gap: 6px; align-items: center;">
+    <label for="weapon-index">Ranged weapon</label>
+    <select id="weapon-index">
+      ${optionList(rangedAttacks, attackOptionText, true, "Generic / no weapon", preWeaponIndex)}
+    </select>
+
+    <label for="ammo-index">Ammo tracker</label>
+    <select id="ammo-index">
+      ${optionList(trackers, trackerOptionText, false, "None", preAmmoIndex === "" ? 0 : preAmmoIndex)}
+    </select>
+
+    <label for="spend-amount">Spend amount</label>
+    <input id="spend-amount" type="number" value="${initialSpend}" min="0" />
+
+    <label for="low-warning-at">Low warning at</label>
+    <input id="low-warning-at" type="number" value="${initialLowWarning}" min="0" />
+
+    <label for="reload-mode">Reload mode</label>
+    <select id="reload-mode">
+      <option value="none" ${initialReloadMode === "none" ? "selected" : ""}>No reload</option>
+      <option value="add" ${initialReloadMode === "add" ? "selected" : ""}>Add reload amount to ammo tracker</option>
+      <option value="set-max" ${initialReloadMode === "set-max" ? "selected" : ""}>Set ammo tracker to max</option>
+      <option value="transfer" ${initialReloadMode === "transfer" ? "selected" : ""}>Transfer reload amount from spare tracker</option>
+    </select>
+
+    <label for="reload-amount">Reload amount</label>
+    <input id="reload-amount" type="number" value="${initialReloadAmount}" min="0" />
+
+    <label for="spare-index">Spare tracker</label>
+    <select id="spare-index">
+      ${optionList(trackers, trackerOptionText, true, "None", preSpareIndex)}
+    </select>
+
+    <label for="roll-attack">Roll selected ranged attack</label>
+    <input id="roll-attack" type="checkbox" ${PRECONFIG.enabled && PRECONFIG.rollAttack ? "checked" : ""} />
+
+    <label for="attack-timing">Attack timing</label>
+    <select id="attack-timing">
+      <option value="after-spend" ${initialAttackTiming === "after-spend" ? "selected" : ""}>Spend first, then roll attack</option>
+      <option value="before-spend" ${initialAttackTiming === "before-spend" ? "selected" : ""}>Roll attack first, then spend captured shots</option>
+    </select>
+
+    <label for="allow-negative">Allow negative ammo</label>
+    <input id="allow-negative" type="checkbox" ${PRECONFIG.enabled && PRECONFIG.allowNegative ? "checked" : ""} />
+
+    <label for="private-message">Private / GM whisper</label>
+    <input id="private-message" type="checkbox" ${PRECONFIG.enabled && PRECONFIG.privateMessage ? "checked" : ""} />
+  </div>
+
+  <p style="margin-top: 8px; font-size: 0.9em;">
+    The selected resource tracker is what gets changed.  Ranged weapon is used for labelling unless attack rolling is enabled.
+    A low-warning value of <strong>0</strong> means automatic: weapon RoF, then spend amount, then 1.
+    <br>
+    <strong>Advanced:</strong> “Roll attack first” tries to capture the actual GGA RoF shots selected before spending ammo.
+  </p>
+</form>
+`;
+
+function applyDialogBehaviour(html) {
+  const root = getFormElement(html);
+
+  const weaponIndex = root.querySelector("#weapon-index");
+  const spendAmount = root.querySelector("#spend-amount");
+  const lowWarningAt = root.querySelector("#low-warning-at");
+  const rollAttack = root.querySelector("#roll-attack");
+  const attackTiming = root.querySelector("#attack-timing");
+  const reloadMode = root.querySelector("#reload-mode");
+  const reloadAmount = root.querySelector("#reload-amount");
+  const spareIndex = root.querySelector("#spare-index");
+
+  const sync = () => {
+    const hasWeapon = weaponIndex && weaponIndex.value !== "";
+
+    if (rollAttack) {
+      rollAttack.disabled = !hasWeapon;
+      if (!hasWeapon) rollAttack.checked = false;
+    }
+
+    if (attackTiming) {
+      attackTiming.disabled = !hasWeapon || !rollAttack?.checked;
+    }
+
+    const selectedWeapon = hasWeapon ? rangedAttacks[Number.parseInt(weaponIndex.value)] : null;
+
+    if (PRECONFIG.enabled && (PRECONFIG.defaultSpend === "rof" || PRECONFIG.defaultSpend === "auto")) {
+      const resolvedSpend = resolveSpendAmount(PRECONFIG.defaultSpend, selectedWeapon);
+      if (spendAmount && Number(spendAmount.value) !== resolvedSpend) {
+        spendAmount.value = resolvedSpend;
+      }
+    }
+
+    if (lowWarningAt && Number(lowWarningAt.value) === 0) {
+      lowWarningAt.title = `Automatic threshold: ${calculateLowWarningAt(0, selectedWeapon, Number(spendAmount?.value ?? 1))}`;
+    }
+
+    const mode = reloadMode?.value ?? "none";
+
+    if (reloadAmount) {
+      reloadAmount.disabled = mode === "none" || mode === "set-max";
+    }
+
+    if (spareIndex) {
+      spareIndex.disabled = mode !== "transfer";
+      if (mode !== "transfer") spareIndex.value = "";
+    }
+  };
+
+  weaponIndex?.addEventListener("change", sync);
+  rollAttack?.addEventListener("change", sync);
+  reloadMode?.addEventListener("change", sync);
+  spendAmount?.addEventListener("change", sync);
+  sync();
+}
+
+async function applyAmmoChangeFromDialog(html) {
+  try {
+    await performAmmoChange({
+      weaponIndexRaw: fieldValue(html, "#weapon-index", ""),
+      ammoIndexRaw: fieldValue(html, "#ammo-index", ""),
+      spareIndexRaw: fieldValue(html, "#spare-index", ""),
+      spendAmountRaw: Number.parseInt(fieldValue(html, "#spend-amount", "0")),
+      reloadAmountRaw: Number.parseInt(fieldValue(html, "#reload-amount", "0")),
+      lowWarningRaw: Number.parseInt(fieldValue(html, "#low-warning-at", "0")),
+      reloadMode: fieldValue(html, "#reload-mode", "none"),
+      allowNegative: fieldChecked(html, "#allow-negative"),
+      privateMessage: fieldChecked(html, "#private-message"),
+      rollAttack: fieldChecked(html, "#roll-attack"),
+      attackTimingRaw: fieldValue(html, "#attack-timing", CONFIG.attackTiming)
+    });
+  } catch (err) {
+    console.error(`${titleText()} failed:`, err);
+    ui.notifications.error(`${titleText()} failed. Check the console for details.`);
+  }
+}
+
+function renderDialog() {
+  new Dialog({
+    title: titleText(),
+    content,
+    buttons: {
+      apply: {
+        label: "Apply",
+        callback: html => applyAmmoChangeFromDialog(html)
+      },
+      cancel: {
+        label: "Cancel"
+      }
+    },
+    default: "apply",
+    render: html => applyDialogBehaviour(html)
+  }, {
+    width: 650
+  }).render(true);
+}
+
+// ==================================================
+// START
+// ==================================================
+
+async function runPreconfiguredSilent() {
+  if (preAmmoIndex === "") {
+    ui.notifications.warn(`Configured ammo tracker "${PRECONFIG.ammoTrackerName}" was not found.  Opening dialogue instead.`);
+    renderDialog();
+    return;
+  }
+
+  if (PRECONFIG.rollAttack && preWeaponIndex === "") {
+    ui.notifications.warn(`Configured weapon "${PRECONFIG.weaponName}" was not found.  Opening dialogue instead.`);
+    renderDialog();
+    return;
+  }
+
+  if (PRECONFIG.defaultReloadMode === "transfer" && preSpareIndex === "") {
+    ui.notifications.warn(`Configured spare tracker "${PRECONFIG.spareTrackerName}" was not found.  Opening dialogue instead.`);
+    renderDialog();
+    return;
+  }
+
+  try {
+    await performAmmoChange({
+      weaponIndexRaw: preWeaponIndex,
+      ammoIndexRaw: preAmmoIndex,
+      spareIndexRaw: preSpareIndex,
+      spendAmountRaw: PRECONFIG.defaultSpend,
+      reloadAmountRaw: PRECONFIG.defaultReloadAmount,
+      lowWarningRaw: PRECONFIG.lowWarningAt,
+      reloadMode: PRECONFIG.defaultReloadMode,
+      allowNegative: PRECONFIG.allowNegative,
+      privateMessage: PRECONFIG.privateMessage,
+      rollAttack: PRECONFIG.rollAttack,
+      attackTimingRaw: PRECONFIG.attackTiming || CONFIG.attackTiming
+    });
+  } catch (err) {
+    console.error(`${titleText()} failed:`, err);
+    ui.notifications.error(`${titleText()} failed. Check the console for details.`);
+  }
+}
+
+if (PRECONFIG.enabled && !PRECONFIG.showDialog) {
+  await runPreconfiguredSilent();
+} else {
+  renderDialog();
+}
+
+```
+
 ## Alternate Form
 Type: Script
 
