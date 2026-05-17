@@ -15,6 +15,7 @@
 7. [**Cool Macros**](Cool-Macros)
    * [Ammunition Resource Spend Assistant](Cool-Macros#ammunition--resource-spend-assistant)
       * [User Guide](Cool-Macros#user-guide--read-this-before-installing-or-using)
+      * [The Macro](Cool-Macros#the-macro)
    * [Alternate Form](Cool-Macros#alternate-form)
    * [Bad Footing Active Effect](Cool-Macros#bad-footing-active-effect)
    * [Clear All Active Effects](Cool-Macros#clear-all-active-effects)
