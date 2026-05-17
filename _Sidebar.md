@@ -33,7 +33,7 @@
    * [Roll Attack and Critical Hit](Cool-Macros#roll-an-attack-and-automatically-roll-on-critical-hit-table)
    * [Roll Table Dialogue](https://github.com/crnormand/gurps/wiki/Cool-Macros#roll-table-dialogue)
    * [Scale Lighting](Cool-Macros#scale-lighting)
-   * [Scale Lighting](Cool-Macros#skill-derived-active-defence)
+   * [Skill Derived Active Defence](Cool-Macros#skill-derived-active-defence)
    * [Spell Damage](Cool-Macros#spell-damage)
    * [Toggle Reeling or Exhausted](Cool-Macros#toggle-reeling-or-exhausted)
 8. [**Advanced Features**](Advanced-Features)
