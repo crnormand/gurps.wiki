@@ -16,7 +16,7 @@
    * [Alternate Form](Cool-Macros#alternate-form)
    * [Bad Footing Active Effect](Cool-Macros#bad-footing-active-effect)
    * [Clear All Active Effects](Cool-Macros#clear-all-active-effects)
-   * [Combat Reset]Cool-Macros#combat-reset
+   * [Combat Reset](Cool-Macros#combat-reset)
    * [Create and Toggle Active Effect](Cool-Macros#create-and-toggle-an-active-effect)
    * [Fireball Damage](Cool-Macros#fireball-damage)
    * [Invisibility](https://github.com/crnormand/gurps/wiki/Cool-Macros#invisibilty)
