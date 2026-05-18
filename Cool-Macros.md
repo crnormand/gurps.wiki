@@ -3,7 +3,7 @@ Use this page to share any cool macros you've created for NaN's GURPS 4th Ed. Ga
 ## Ammunition / Resource Spend Assistant
 Type: Script
 
-Contributor: Farmeroz
+Contributor: Farmeroz (Discord)
 
 Description: Helps players and GMs manage ammunition, arrows, charges, power cells, magazines, batteries, spell charges, or any other expendable quantity stored in GGA Resource Trackers that is consumed via a ranged weapon attack.
 
@@ -2215,7 +2215,7 @@ effect();
 ## Combat Reset
 Type: Script
 
-Contributor: Farmeroz
+Contributor: Farmeroz (Discord)
 
 Description: Clean up temporary combat Active Effects after a fight, without deleting long-term effects such as poison, disease, blessings, curses, injuries, etc.
 
@@ -3584,7 +3584,7 @@ canvas.lighting.updateAll(light => ({"config.bright": light.document.config.brig
 ## Skill Derived Active Defence
 Type: Script
 
-Contributor: Farmeroz
+Contributor: Farmeroz (Discord)
 
 Description: Choose a skill on the selected actor, derive an active defence value from it,
 then roll against that derived value.
@@ -4128,7 +4128,7 @@ The second creates an OTF button that does 1d cr damage per 2 points of energy.
 
 Type: Script
 
-Contributor: Farmeroz
+Contributor: Farmeroz (Discord)
 
 Description: Automates ordinary GURPS throwing of improvised, non-weapon objects. Uses the selected token's actor for ST, DX, Basic Lift, thrust damage, Throwing, and Throwing Art.
 
