@@ -40,6 +40,7 @@
    * [Skill Derived Active Defence](Cool-Macros#skill-derived-active-defence)
    * [Spell Damage](Cool-Macros#spell-damage)
    * [Spell and Power Casting Assistant](Cool-Macros#spell-and-power-casting-assistant)
+      * [User Guide](Cool-Macros#user-guide2--read-this-before-installing-or-using)
    * [Throwing](Cool-Macros#throwing)
    * [Toggle Reeling or Exhausted](Cool-Macros#toggle-reeling-or-exhausted)
 8. [**Advanced Features**](Advanced-Features)
