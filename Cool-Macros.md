@@ -4124,6 +4124,3469 @@ The first one creates an OTF button that does 1d burn per point of energy, and c
 
 The second creates an OTF button that does 1d cr damage per 2 points of energy.
 
+## Spell and Power Casting Assistant
+Type: Script
+
+Contributor: Farmeroz (Discord)
+
+Description: The GGA Spell / Power Casting Assistant helps run spells, powers, RPM effects, threshold magic, and similar actor-sheet abilities in GURPS Game Aid for Foundry VTT.
+
+#### User Guide2  **Read This Before Installing or Using!**
+
+_This macro has a lot of options, so please read the below thoroughly to understand how to use it._
+
+ GGA Spell / Power Casting Assistant v1.2.5 Guide
+
+Type: Script Macro  
+For: GURPS Game Aid for Foundry VTT  
+Status: Full unified release package with consolidated documentation
+
+ Purpose
+
+The GGA Spell / Power Casting Assistant helps run spells, powers, RPM effects, threshold magic, and similar actor-sheet abilities in GURPS Game Aid for Foundry VTT.
+
+It provides:
+
+- spell, power, and relevant skill browsing
+- actor-sheet metadata display
+- FP, HP, Energy Reserve, Powerstone, Threshold, Tally, and custom Resource Tracker handling
+- cost and energy calculation
+- standard spell skill cost reduction where appropriate
+- critical success free-cost handling
+- failure and critical failure spend policies
+- linked melee and ranged attack support
+- Innate Attack skill support
+- native GGA damage follow-on support
+- first-pass scaled damage
+- parsed/custom damage output
+- practical HP healing and FP recovery output
+- RollTable helper buttons
+- GGA PDF page-reference links
+- PRECONFIG favourite/profile support
+- RPM / Power profile parsing
+
+The macro reuses GGA’s own spell, skill, attack, damage, PDF reference, RollTable, and chat-card behaviour wherever practical.  It does not ship official spell text, spell rules, damage tables, critical tables, or book content.
+
+ Installation
+
+1. Create a new Foundry macro.
+2. Set the macro type to **Script**.
+3. Paste in `GGA_Spell_Power_Casting_Assistant_v1_2_5.js`.
+4. Save.
+5. Select a token with spells, powers, or relevant skills.
+6. Run the macro.
+
+The `.txt` file contains the same source and is provided as a fallback for systems that handle `.js` downloads cautiously.
+
+ Basic workflow
+
+1. Select a token.
+2. Run the macro.
+3. Search or filter the actor’s spells, powers, or power-relevant skills.
+4. Select the spell, power, or activation skill.
+5. Review metadata and page references.
+6. Enter base energy or cost.
+7. Choose whether to apply standard skill-based cost reduction.
+8. Assign final cost across FP, HP, Energy Reserve, Powerstone, Threshold, Tally, or other Resource Trackers.
+9. Roll the activation spell or skill.
+10. Resolve linked attack or Innate Attack skill if applicable.
+11. Roll native, scaled, or parsed/custom damage if applicable.
+12. Apply healing or FP recovery output if applicable.
+
+ Interface overview
+
+The dialogue is organised around the following work areas:
+
+ Spell / power selection
+
+Use the browser and filters to find actor spells, spell-like powers, or relevant power/RPM skills.  The selection panel shows useful actor-sheet metadata, including level, class, college, cost, casting time, duration, resistance, and page reference.
+
+ Cost and resources
+
+Set the base cost or energy, apply optional skill reduction, and assign the final cost across available actor resources.
+
+ Linked attack and damage
+
+Choose a linked ranged attack, melee attack, or attack skill where appropriate.  The macro can then roll the linked attack and damage after the casting/activation roll succeeds.
+
+ Healing and recovery output
+
+For healing and FP recovery spells or powers, choose the effect type, amount, and recipient behaviour.
+
+ RPM / Power parser
+
+Paste RPM or power profile text, parse it, and apply the extracted values to the assistant.  Parsed values can also be copied into a PRECONFIG favourite.
+
+ Resource handling
+
+The macro distinguishes ordinary expendable resources from Threshold/Tally-style accumulators.
+
+ Ordinary resources
+
+Ordinary resources spend downward:
+
+- FP
+- HP
+- Energy Reserve
+- Powerstones
+- ordinary custom Resource Trackers
+
+Example:
+
+```text
+FP: 12 → 8
+```
+
+ Threshold / Tally resources
+
+Threshold-like resources build upward.  For these, `value` is the current tally and `max` is treated as the threshold limit.
+
+Example:
+
+```text
+Threshold: 5 → 38
+```
+
+If the post-cast tally exceeds the limit, the summary offers a Threshold/Calamity table button and adds the overage to the table roll.
+
+Example:
+
+```text
+Current tally: 8
+Limit: 10
+Cost: 5
+New tally: 13
+Over limit by: 3
+Threshold/Calamity table modifier: +3
+```
+
+Detection is name/path-based.  A Resource Tracker with a name such as `Threshold`, `Tally`, or `Calamity` will be treated as a threshold-style accumulator.
+
+ Cost handling
+
+The macro can detect simple cost ranges from actor spell data, such as:
+
+```text
+1 to 4
+1-3
+1 to Magery
+```
+
+Where the limit is numeric, the macro can warn when a base cost is outside the range.  Where the limit is non-numeric, it warns less aggressively and leaves final judgement to the GM/player.
+
+For standard spells, skill-based cost reduction can be enabled.  For RPM/threshold-style profiles, the parser disables standard spell skill reduction by default so parsed energy remains intact unless deliberately changed.
+
+ Criticals and failure policies
+
+The macro can:
+
+- make critical success cost free
+- spend nothing, one point, or full calculated cost on ordinary failure
+- spend nothing, one point, or full calculated cost on critical failure
+- show configured RollTable buttons for spell critical success/failure
+- show configured RollTable buttons for attack critical success/failure
+- show a Threshold/Calamity table button only when a threshold-style tally exceeds its limit
+
+RollTable contents must already exist in your world.
+
+ Linked attacks
+
+The macro can link a spell or power to:
+
+- a ranged attack
+- a melee attack
+- an Innate Attack skill
+- another attack-relevant skill
+
+Native actor attacks can provide GGA damage follow-ons such as:
+
+```text
+D:"Lightning"
+```
+
+Skill-based linked attacks roll as skill rolls, for example:
+
+```text
+[S:"Innate Attack (Beam)"]
+```
+
+If the same Innate Attack skill is selected as both the activation roll and linked attack roll, the macro reuses the activation roll instead of rolling the same skill twice.
+
+ Damage output
+
+The macro can use three damage routes:
+
+1. **Parsed/custom damage formula** – highest priority when filled.
+2. **Scaled linked-attack damage** – for simple parseable actor attack strings.
+3. **Native GGA damage follow-on** – fallback, such as `D:"Lightning"`.
+
+Custom parsed damage examples:
+
+```text
+4d+2 burn
+3d cr ex
+2d cor
+```
+
+If the custom damage field is filled and damage rolling is enabled, it takes priority over scaled or native linked-attack damage.  Clear the custom damage field to return to actor-sheet/native linked-attack behaviour.
+
+ Healing and recovery output
+
+The macro has practical first-pass support for HP healing and FP recovery.
+
+It can infer common cases:
+
+- Major Healing: HP healing based on base cost
+- Minor Healing: HP healing based on base cost
+- Lend Energy: FP recovery based on base cost
+- Lend Vitality: HP healing based on base cost
+
+It can apply output to selected or targeted recipient tokens.  Self/caster application is off by default but can be enabled.
+
+If a recipient is already at maximum HP or FP, the macro posts a no-change message.
+
+ Page references
+
+Actor spell page references such as:
+
+```text
+M91, B248
+M196
+```
+
+render as inline clickable reference text using GGA’s `PDF:` OtF behaviour where available.
+
+They are clickable spans rather than HTML anchors, preserving the browser-navigation fix from v1.0.1.
+
+ RPM / Power Profile Parser
+
+ What the parser does
+
+The parser turns pasted RPM or power-profile text into assistant settings.  It can populate:
+
+- title/name
+- base energy/cost
+- resource split
+- threshold/tally resource preference
+- custom damage formula
+- healing/recovery output
+- PRECONFIG favourites
+
+It is a helper, not a rules-construction engine.
+
+ Good input examples
+
+ RPM damage profile
+
+```text
+Power of Auri
+Spell Effects: Greater Destroy Matter.
+Inherent Modifiers: Damage, External Burning.
+Typical Casting: Greater Destroy Matter (5) + Damage, External Burning 4d+2 (2). 33 energy (11×3).
+```
+
+Expected extracted values:
+
+```text
+Cost: 33
+Damage: 4d+2 burn
+```
+
+ Simple power profile
+
+```text
+Psychic Burst
+Cost: 8
+Damage: 2d cr
+```
+
+Expected extracted values:
+
+```text
+Cost: 8
+Damage: 2d cr
+```
+
+ Healing profile
+
+```text
+Restore Vitality
+Cost: 5
+Effect: Heal 5 HP
+```
+
+Expected extracted values:
+
+```text
+Cost: 5
+Effect: Heal HP
+Amount: 5
+```
+
+ FP recovery profile
+
+```text
+Lend Energy
+Cost: 6
+Restore 6 FP
+```
+
+Expected extracted values:
+
+```text
+Cost: 6
+Effect: Restore FP
+Amount: 6
+```
+
+ Parser workflow
+
+1. Select the actor.
+2. Select the closest spell, power, ritual, or activation skill.
+3. Paste the RPM/power text.
+4. Click **Parse and apply profile**.
+5. Review parsed cost, damage, effect output, and resource split.
+6. Cast, or copy a PRECONFIG favourite.
+
+ Threshold preference
+
+For RPM/ritual-looking text, v1.2.5 should prefer a Threshold/Tally/Calamity-like resource over default FP.  The parser looks for signs such as:
+
+- RPM
+- ritual
+- threshold
+- tally
+- calamity
+- Greater/Lesser effects
+- Typical Casting
+
+If the first resource row is still the ordinary default FP/HP pool, the parser may replace it with Threshold/Tally.  If you have already selected a custom non-FP resource, the parser is more conservative unless the text explicitly says Threshold/Tally/Calamity.
+
+ Innate Attack skill workflow
+
+For actors that do not have a separate ranged/melee attack entry, use an Innate Attack skill as the linked attack.
+
+Workflow:
+
+1. Select the actor.
+2. Select the RPM/power activation skill.
+3. Paste and parse the profile.
+4. Select `Innate Attack (...)` as the linked attack.
+5. Ensure custom parsed damage is filled.
+6. Cast.
+
+The macro will roll activation, roll Innate Attack unless it was already the same activation roll, then roll custom parsed damage on success.
+
+ Profiles and favourites
+
+The `PRECONFIG` block near the top of the macro can make a favourite version of a spell, power, RPM profile, or threshold effect.
+
+Use:
+
+```js
+showDialog: true
+```
+
+for a prefilled dialogue.
+
+Use:
+
+```js
+showDialog: false
+```
+
+for a silent favourite macro after testing.
+
+The dialogue includes:
+
+- **Copy current PRECONFIG block**
+- **Copy parsed PRECONFIG**
+
+These helpers generate copy-paste configuration blocks for duplicate macros.
+
+ Suggested first tests
+
+1. Major Healing with base cost 4 and healing output.
+2. Minor Healing with base cost 3.
+3. Lend Energy with FP recovery.
+4. Lightning with linked attack, scaled damage, and critical hit table.
+5. Fireball with linked attack where available.
+6. RPM/threshold profile with parsed cost and custom damage.
+7. RPM/threshold profile using a Threshold/Tally tracker.
+8. Innate Attack skill with custom parsed damage.
+9. PRECONFIG favourite with `showDialog: true`.
+10. PRECONFIG favourite with `showDialog: false`.
+
+ Known limits
+
+- This is a table helper, not a complete spell-rules engine.
+- The parser is conservative and works best with clear text.
+- The parser does not create or edit actor-sheet spells, skills, or attacks.
+- The parser does not validate full RPM construction legality.
+- Damage scaling works only with simple parseable actor damage strings.
+- Custom parsed damage must be GGA-friendly.
+- Healing/recovery is practical HP/FP handling, not a complete healing spell rules engine.
+- Magery limits, charging time, and spell-specific exceptions remain GM/player judgement points.
+- Threshold/Tally detection is name/path-based.
+- World-specific RollTables may still require GM judgement about exact modifier handling.
+
+### The Macro2
+
+```js
+/*
+GGA Spell / Power Casting Assistant v1.2.5
+Type: Script Macro
+For: GURPS Game Aid for Foundry VTT
+
+Purpose:
+A working release for selecting a spell/power, rolling the casting
+spell/skill through GGA, spending FP/HP/ER/resource trackers, optionally rolling
+a linked melee/ranged attack, optionally triggering or scaling damage, applying
+healing/recovery output, and exporting favourite PRECONFIG profiles.
+
+Design notes:
+- Reuses GGA spell, attack, and damage OtFs instead of recreating damage logic.
+- Spell objects are treated as casting/cost metadata.
+- Melee/ranged attacks are treated as delivery/damage objects.
+- Cost/rule handling is configurable and deliberately visible to the user.
+- This macro does not ship official spell text, damage tables, or roll tables.
+- v1.1 added RPM / Power Profile parsing helpers on top of the stable v1.0.1 release.
+- v1.2 adds parser-to-resource sync and Innate Attack skill support as linked attack skills.
+- v1.2.1 prevents duplicate skill rolls when the same skill is selected as both activation and linked attack.
+- v1.2.3 fixes Threshold/Tally table modifiers so overage is added to the roll rather than subtracted.
+- v1.2.5 improves RPM/threshold parser resource preference so threshold-like profiles prefer a threshold/tally tracker even when FP was the default source.
+*/
+
+// ==================================================
+// USER CONFIGURATION
+// ==================================================
+
+const CONFIG = {
+  title: "GGA Spell / Power Casting Assistant v1.2.5",
+
+  defaultCost: 1,
+  defaultApplySkillCostReduction: true,
+  criticalSuccessMakesCostFree: true,
+
+  // Failure spend policies:
+  // "none"  = spend nothing on failure
+  // "full"  = spend the calculated cost on failure
+  // "one"   = spend 1 point on failure, limited by calculated cost
+  defaultFailureCostPolicy: "none",
+  defaultCriticalFailureCostPolicy: "full",
+
+  // Attack/damage workflow defaults.
+  defaultAutoRollLinkedAttack: false,
+  defaultAutoRollDamageFollowOn: false,
+  defaultScaleDamageFromEnergy: true,
+
+  // Healing/recovery output.  This is intentionally a lightweight helper, not a full healing rules engine.
+  defaultCreateEffectOutput: true,
+  defaultAutoApplyEffectOutput: false,
+  // Default false because many healing/recovery spells should not affect the caster under RAW.
+  // Enable in the dialogue for powers, house rules, or effects that can affect self.
+  defaultAllowSelfEffectRecipient: false,
+
+  // When true, the first resource split row tracks calculated cost until the user edits resource split manually.
+  defaultAutoSyncResourceSplit: true,
+
+  // Warn before rolling when a numeric cost range such as "1 to 4" is exceeded.
+  warnWhenCostOutsideDetectedRange: true,
+
+  // Warn before rolling if the resource split assigns more than the final calculated cost.
+  warnWhenResourceSplitExceedsCost: true,
+
+  // If true, exact name matches are selected before fuzzy matches.
+  preferExactAttackNameMatch: true,
+
+  // Default roll tables by name. Blank means no default.
+  defaultCriticalSuccessTable: "",
+  defaultCriticalFailureTable: "Critical Spell Failure Table",
+  defaultThresholdTable: "Threshold Calamity Table",
+  defaultAttackCriticalSuccessTable: "Critical Hit Table",
+  defaultAttackCriticalFailureTable: "Critical Miss Table",
+
+  // Show system paths in lists while debugging.
+  showPaths: false,
+
+  // Page references render as inline hyperlink-style spans and use the native GGA PDF: OtF where available.  No href is used, to avoid browser-tab navigation side effects.
+  showReferenceButtons: true,
+
+  debug: true,
+
+  // Include skill-based attack rolls such as Innate Attack in the linked attack dropdown.
+  includeSkillAttackRolls: true,
+
+  // Include power/RPM-relevant skills in the main spell/power browser so actors without spell entries can still use the assistant.
+  includePowerSkillsInBrowser: true,
+
+  waitAfterRollMs: 700
+};
+
+/*
+Preconfigured / favourite mode.
+
+Use this to make a dedicated macro copy for a favourite spell or power.  Leave
+PRECONFIG.enabled false for the normal browser/dialogue mode.
+
+Examples:
+- Lightning favourite: set spellName "Lightning", baseCost 4, linkedAttackName
+  "Lightning", rollLinkedAttack true, rollDamageFollowOn true, and
+  scaleDamageFromEnergy true.
+- Major Healing favourite: set spellName "Major Healing", baseCost 4,
+  effectType "heal-hp", effectAmount "auto", and no linked attack.
+
+Special values:
+- baseCost: "auto", "min", "max", number, or blank.
+- effectType: "auto", "none", "heal-hp", or "restore-fp".
+- effectAmount: "auto" or number.
+- resourceDefaults amount: "auto" means use the calculated final cost for the
+  first matching row; later rows default to 0 unless given a number.
+*/
+const PRECONFIG = {
+  enabled: false,
+  title: "",
+  showDialog: true,
+
+  spellName: "",
+  initialSearch: "",
+  initialFilter: "all",
+
+  baseCost: "auto",
+  applySkillReduction: null,
+  criticalSuccessMakesCostFree: null,
+  failureCostPolicy: "",
+  criticalFailureCostPolicy: "",
+
+  linkedAttackName: "",
+  rollLinkedAttack: null,
+  rollDamageFollowOn: null,
+  scaleDamageFromEnergy: null,
+
+  // Optional free-form damage/effect profile support.
+  // customDamageFormula examples: "4d+2 burn", "3d cr ex".
+  // The assistant wraps it as a GGA damage OtF when auto damage is enabled.
+  customDamageFormula: "",
+  parserText: "",
+
+  createEffectOutput: null,
+  effectType: "auto",
+  effectAmount: "auto",
+  autoApplyEffectOutput: null,
+  allowSelfEffectRecipient: null,
+
+  resourceDefaults: [
+    { name: "FP", amount: "auto" },
+    { name: "", amount: 0 },
+    { name: "", amount: 0 },
+    { name: "", amount: 0 }
+  ],
+
+  criticalSuccessTable: "",
+  criticalFailureTable: "",
+  attackCriticalSuccessTable: "",
+  attackCriticalFailureTable: "",
+  thresholdTable: ""
+};
+
+if (PRECONFIG.enabled && PRECONFIG.title) {
+  CONFIG.title = PRECONFIG.title;
+}
+
+// ==================================================
+// BASIC CHECKS
+// ==================================================
+
+const selected = canvas.tokens.controlled;
+
+if (!selected || selected.length === 0) {
+  ui.notifications.warn("Select one token first.");
+  return;
+}
+
+if (selected.length > 1) {
+  ui.notifications.warn("Select only one token for this macro.");
+  return;
+}
+
+const token = selected[0];
+const actor = token.actor;
+
+if (!actor) {
+  ui.notifications.warn("Selected token has no actor.");
+  return;
+}
+
+if (!globalThis.GURPS?.executeOTF) {
+  ui.notifications.warn("GGA executeOTF was not found.");
+  return;
+}
+
+// ==================================================
+// HELPERS
+// ==================================================
+
+function log(...args) {
+  if (CONFIG.debug) console.log(`${CONFIG.title}:`, ...args);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>\"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#039;"
+  }[ch]));
+}
+
+function normalise(value) {
+  return String(value ?? "").trim().toLowerCase();
+}
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function toNumber(value, fallback = 0) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function quoteForOtf(value) {
+  return String(value ?? "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+}
+
+function parsePageRefs(raw) {
+  const text = String(raw ?? "").trim();
+  if (!text) return [];
+
+  const refs = [];
+  const seen = new Set();
+
+  const urls = text.match(/https?:\/\/[^\s,;]+/gi) ?? [];
+  for (const url of urls) {
+    const key = `url:${url}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      refs.push({ type: "url", ref: url, label: "Link" });
+    }
+  }
+
+  // Common GURPS/GGA page refs: B248, M91, P145, HT12, etc.
+  const pageRefs = text.match(/\b[A-Z]{1,5}\s*\d+[A-Z]?\b/g) ?? [];
+  for (const ref of pageRefs) {
+    const clean = ref.replace(/\s+/g, "").toUpperCase();
+    const key = `pdf:${clean}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      refs.push({ type: "pdf", ref: clean, label: clean });
+    }
+  }
+
+  return refs;
+}
+
+function referenceLinksHtml(raw, className = "gga-spell-ref-link") {
+  const text = String(raw ?? "").trim();
+  if (!text) return "-";
+  if (!CONFIG.showReferenceButtons) return escapeHtml(text);
+
+  const refRegex = /https?:\/\/[^\s,;]+|\b[A-Z]{1,5}\s*\d+[A-Z]?\b/gi;
+  let result = "";
+  let lastIndex = 0;
+
+  text.replace(refRegex, (match, offset) => {
+    result += escapeHtml(text.slice(lastIndex, offset));
+
+    if (/^https?:\/\//i.test(match)) {
+      result += `<span role="button" tabindex="0" class="${className}" data-ref-type="url" data-ref="${escapeHtml(match)}" style="color: var(--color-text-hyperlink, #3a8fd9); text-decoration: underline; cursor: pointer;">${escapeHtml(match)}</span>`;
+    } else {
+      const clean = match.replace(/\s+/g, "").toUpperCase();
+      result += `<span role="button" tabindex="0" class="${className}" data-ref-type="pdf" data-ref="${escapeHtml(clean)}" style="color: var(--color-text-hyperlink, #3a8fd9); text-decoration: underline; cursor: pointer;">${escapeHtml(match)}</span>`;
+    }
+
+    lastIndex = offset + match.length;
+    return match;
+  });
+
+  result += escapeHtml(text.slice(lastIndex));
+  return result;
+}
+
+// Backwards-compatible name for older internal calls.  v1.0 renders inline hyperlinks, not separate buttons.
+function referenceButtonsHtml(raw, className = "gga-spell-ref-link") {
+  return referenceLinksHtml(raw, className);
+}
+
+async function openPageReference(refType, ref) {
+  if (!ref) return;
+
+  if (refType === "url") {
+    window.open(ref, "_blank", "noopener");
+    return;
+  }
+
+  const otf = `[PDF:${quoteForOtf(ref)}]`;
+
+  try {
+    await GURPS.executeOTF(otf, false, {
+      shiftKey: false,
+      ctrlKey: false,
+      altKey: false,
+      metaKey: false,
+      data: {}
+    }, actor);
+  } catch (err) {
+    console.error(`${CONFIG.title} page reference failed:`, err);
+    ui.notifications.warn(`Could not open page reference ${ref}.`);
+  }
+}
+
+
+function getFormElement(html) {
+  if (html instanceof HTMLElement) return html;
+  if (html?.[0] instanceof HTMLElement) return html[0];
+  if (html?.element instanceof HTMLElement) return html.element;
+  return document;
+}
+
+function fieldValue(html, selector, fallback = "") {
+  const root = getFormElement(html);
+  const element = root.querySelector(selector);
+  return element ? element.value : fallback;
+}
+
+function fieldChecked(html, selector) {
+  const root = getFormElement(html);
+  const element = root.querySelector(selector);
+  return !!element?.checked;
+}
+
+function safeClone(value, depth = 5, seen = new WeakSet()) {
+  if (value === null || ["string", "number", "boolean"].includes(typeof value)) return value;
+  if (typeof value === "undefined") return "[undefined]";
+  if (typeof value === "function") return "[Function]";
+  if (typeof value !== "object") return String(value);
+
+  if (seen.has(value)) return "[Circular]";
+  seen.add(value);
+
+  if (depth <= 0) {
+    if (Array.isArray(value)) return `[Array(${value.length})]`;
+    return "[Object]";
+  }
+
+  if (Array.isArray(value)) {
+    return value.slice(0, 80).map(v => safeClone(v, depth - 1, seen));
+  }
+
+  const out = {};
+  for (const [key, child] of Object.entries(value).slice(0, 160)) {
+    out[key] = safeClone(child, depth - 1, seen);
+  }
+  return out;
+}
+
+function collectNamedObjects(root, basePath = "") {
+  const out = [];
+  const seen = new WeakSet();
+
+  function visit(obj, path, depth) {
+    if (!obj || typeof obj !== "object") return;
+    if (seen.has(obj)) return;
+    seen.add(obj);
+    if (depth > 10) return;
+
+    if (typeof obj.name === "string" && obj.name.trim()) {
+      out.push({
+        name: obj.name,
+        path,
+        object: obj
+      });
+    }
+
+    for (const [key, value] of Object.entries(obj)) {
+      if (!value || typeof value !== "object") continue;
+      visit(value, path ? `${path}.${key}` : key, depth + 1);
+    }
+  }
+
+  visit(root, basePath, 0);
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function isLikelyTracker(obj) {
+  if (!obj || typeof obj !== "object") return false;
+
+  const hasValue = Object.prototype.hasOwnProperty.call(obj, "value");
+  const hasMax = Object.prototype.hasOwnProperty.call(obj, "max");
+  const hasName = !!obj.name || !!obj.alias || !!obj.label;
+
+  return hasName && hasValue && hasMax;
+}
+
+function trackerName(obj, path) {
+  return obj.name || obj.alias || obj.label || path;
+}
+
+function resourceValue(obj) {
+  if (!obj || typeof obj !== "object") return null;
+
+  const raw = obj.value ?? obj.current ?? obj.points ?? obj.score;
+  const max = obj.max ?? obj.maximum ?? obj.value;
+  const min = obj.min ?? obj.minimum ?? 0;
+
+  if (!Number.isFinite(Number(raw))) return null;
+
+  return {
+    value: Number(raw),
+    max: Number.isFinite(Number(max)) ? Number(max) : Number(raw),
+    min: Number.isFinite(Number(min)) ? Number(min) : 0
+  };
+}
+
+function makeSource({ name, kind, path, object, priority = 50 }) {
+  const values = resourceValue(object);
+  if (!values) return null;
+
+  return {
+    name,
+    kind,
+    path,
+    value: values.value,
+    max: values.max,
+    min: values.min,
+    object,
+    priority
+  };
+}
+
+function collectResourceSources(actor) {
+  const sources = [];
+
+  const hp = makeSource({
+    name: "HP",
+    kind: "attribute",
+    path: "HP",
+    object: actor.system?.HP,
+    priority: 20
+  });
+
+  const fp = makeSource({
+    name: "FP",
+    kind: "attribute",
+    path: "FP",
+    object: actor.system?.FP,
+    priority: 10
+  });
+
+  if (fp) sources.push(fp);
+  if (hp) sources.push(hp);
+
+  const seen = new WeakSet();
+
+  function visit(obj, path, depth) {
+    if (!obj || typeof obj !== "object") return;
+    if (seen.has(obj)) return;
+    seen.add(obj);
+    if (depth > 10) return;
+
+    if (isLikelyTracker(obj)) {
+      const record = makeSource({
+        name: trackerName(obj, path),
+        kind: "tracker",
+        path,
+        object: obj,
+        priority: path.startsWith("additionalresources.tracker") ? 30 : 60
+      });
+
+      if (record) sources.push(record);
+    }
+
+    for (const [key, value] of Object.entries(obj)) {
+      if (!value || typeof value !== "object") continue;
+      visit(value, path ? `${path}.${key}` : key, depth + 1);
+    }
+  }
+
+  visit(actor.system?.additionalresources, "additionalresources", 0);
+
+  const unique = [];
+  const keys = new Set();
+
+  for (const source of sources.sort((a, b) => a.priority - b.priority || a.name.localeCompare(b.name))) {
+    const key = `${normalise(source.name)}|${source.path}`;
+    if (keys.has(key)) continue;
+    keys.add(key);
+    unique.push(source);
+  }
+
+  return unique;
+}
+
+
+function isLikelyAttackSkill(entry) {
+  const name = normalise(entry?.name);
+  const path = normalise(entry?.path);
+  return /innate\s+attack|throwing\s+art|throwing\s+skill/.test(`${name} ${path}`);
+}
+
+function isLikelyPowerBrowserSkill(entry) {
+  const name = normalise(entry?.name);
+  const path = normalise(entry?.path);
+  return CONFIG.includePowerSkillsInBrowser && /innate\s+attack|thaumatology|ritual\s+magic|ritual\s+path|path\s+of|symbol\s+drawing|body\s+control|breath\s+control|mental\s+strength/.test(`${name} ${path}`);
+}
+
+function asPowerSkillEntry(entry) {
+  const cloned = {
+    ...(entry.object ?? {}),
+    name: entry.name,
+    class: entry.object?.class || "Skill / Power",
+    college: entry.object?.college || "Power/RPM",
+    cost: entry.object?.cost || "Varies",
+    maintain: entry.object?.maintain || "-",
+    duration: entry.object?.duration || "-",
+    casttime: entry.object?.casttime || "-",
+    pageref: entry.object?.pageref || entry.object?.reference || "",
+    level: entry.object?.level ?? entry.object?.import ?? entry.object?.relativelevel ?? 0
+  };
+
+  return {
+    ...entry,
+    sourceKind: "skill",
+    object: cloned
+  };
+}
+
+function preferParsedResourceSource(root, parsed) {
+  const sourceSelect = root.querySelector("#source-1");
+  if (!sourceSelect || !sources.length) return;
+
+  const raw = normalise(parsed?.raw ?? "");
+  const looksRpm = !!(parsed?.greaterEffects?.length || parsed?.lesserEffects?.length || parsed?.typicalCasting || /(^|[^a-z])rpm([^a-z]|$)|ritual|threshold|tally|calamity/.test(raw));
+
+  function findSource(patterns, { preferThresholdLimit = false } = {}) {
+    const matches = sources
+      .map((source, index) => ({ source, index }))
+      .filter(row => patterns.some(pattern => pattern.test(`${row.source.name} ${row.source.path}`)));
+
+    if (preferThresholdLimit) {
+      const withLimit = matches.find(row => Number(row.source.max) > Number(row.source.min ?? 0));
+      if (withLimit) return withLimit.index;
+    }
+
+    return matches.length ? matches[0].index : -1;
+  }
+
+  const current = sourceSelect.value;
+  const currentSource = current !== "" ? sources[Number(current)] : null;
+  const currentText = normalise(`${currentSource?.name ?? ""} ${currentSource?.path ?? ""}`);
+  const currentIsDefaultSpendPool = !currentSource || /(^|[^a-z])fp([^a-z]|$)|fatigue|(^|[^a-z])hp([^a-z]|$)/.test(currentText);
+  const currentIsThresholdLike = currentSource ? isThresholdLikeSource(currentSource) : false;
+
+  // RPM/ritual profiles usually use Threshold/Tally in this workflow.  Prefer a
+  // threshold-like tracker even if FP was preselected as the normal default,
+  // but avoid overwriting an already selected non-FP custom pool unless the
+  // pasted text explicitly says Threshold/Tally/Calamity.
+  const forceThreshold = /threshold|tally|calamity/.test(raw);
+  const shouldPreferThreshold = (forceThreshold || looksRpm) && !currentIsThresholdLike && (forceThreshold || currentIsDefaultSpendPool);
+
+  if (shouldPreferThreshold && sources.length) {
+    const thresholdIndex = findSource([/threshold/i, /tally/i, /calamity/i], { preferThresholdLimit: true });
+    if (thresholdIndex >= 0) {
+      sourceSelect.value = String(thresholdIndex);
+      return;
+    }
+  }
+
+  if (!currentSource) {
+    const fpIndex = findSource([/(^|[^a-z])fp([^a-z]|$)/i, /fatigue/i]);
+    if (fpIndex >= 0) sourceSelect.value = String(fpIndex);
+  }
+}
+
+function forceFirstResourceToCalculatedCost(root) {
+  const amount1 = root.querySelector("#amount-1");
+  if (!amount1) return;
+  amount1.dataset.autoSync = "true";
+  syncFirstResourceToCalculatedCost(root, true);
+}
+
+function sourceOptionList(sources, selectedIndex = "") {
+  const blank = `<option value="">None</option>`;
+  return blank + sources.map((source, index) => {
+    const selected = String(index) === String(selectedIndex) ? "selected" : "";
+    const path = CONFIG.showPaths ? ` [${source.path}]` : "";
+    return `<option value="${index}" ${selected}>${escapeHtml(source.name)} — ${source.value}/${source.max}${path}</option>`;
+  }).join("");
+}
+
+function attackOptionList(attacks, selectedIndex = "") {
+  const blank = `<option value="">None</option>`;
+  return blank + attacks.map((attack, index) => {
+    const selected = String(index) === String(selectedIndex) ? "selected" : "";
+    const mode = attack.kind === "ranged" ? "R" : (attack.kind === "skill" ? "S" : "M");
+    const damage = attack.object?.damage ? `, ${attack.object.damage}` : (attack.kind === "skill" ? ", skill roll" : "");
+    const level = typeof attack.object?.level !== "undefined" ? ` (${attack.object.level})` : "";
+    const path = CONFIG.showPaths ? ` [${attack.path}]` : "";
+    return `<option value="${index}" ${selected}>${escapeHtml(mode + ":" + attack.name + level + damage + path)}</option>`;
+  }).join("");
+}
+
+function tableOptionList(tables, selectedName = "") {
+  const blankSelected = !selectedName ? "selected" : "";
+  const blank = `<option value="" ${blankSelected}>None</option>`;
+  return blank + tables.map(table => {
+    const selected = table.name === selectedName ? "selected" : "";
+    return `<option value="${escapeHtml(table.id)}" ${selected}>${escapeHtml(table.name)}</option>`;
+  }).join("");
+}
+
+function findTableById(id) {
+  if (!id) return null;
+  return game.tables.get(id) ?? null;
+}
+
+function getSpellLevel(spell) {
+  return toNumber(spell?.object?.level ?? spell?.object?.import, 0);
+}
+
+function getSpellClass(spell) {
+  return String(spell?.object?.class ?? "");
+}
+
+function getSpellCollege(spell) {
+  const c = spell?.object?.college;
+  if (Array.isArray(c)) return c.join(", ");
+  return String(c ?? "");
+}
+
+function parseCostHint(costText) {
+  const text = String(costText ?? "");
+  const match = text.match(/\d+/);
+  return match ? Number(match[0]) : CONFIG.defaultCost;
+}
+
+function parseCostBounds(costText) {
+  const text = String(costText ?? "").trim();
+  if (!text) return null;
+
+  // Safe numeric ranges, e.g. "1 to 4", "1-3", "6 or 10".
+  // Avoid treating formulas such as "2-2xMagery" or "1-Magery" as bounded ranges.
+  let match = text.match(/(\d+)\s+to\s+(\d+)\b/i);
+  if (!match) match = text.match(/(\d+)\s*-\s*(\d+)\b(?!\s*[x×])/i);
+  if (!match) match = text.match(/(\d+)\s+or\s+(\d+)\b/i);
+
+  if (!match) return null;
+
+  const a = Number(match[1]);
+  const b = Number(match[2]);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+
+  return {
+    min: Math.min(a, b),
+    max: Math.max(a, b),
+    text
+  };
+}
+
+function costIsVariable(costText) {
+  const text = normalise(costText);
+  return /\bto\b|\bor\b|\d\s*-\s*\d|magery|varies|per/.test(text);
+}
+
+function standardSpellCostReduction(level) {
+  // Toggleable helper for the common Basic/Magic spell-skill reduction.
+  if (level >= 20) return 2;
+  if (level >= 15) return 1;
+  return 0;
+}
+
+function calculateBaseCost({ enteredCost, applyReduction, spell }) {
+  const base = Math.max(toNumber(enteredCost, 0), 0);
+  const reduction = applyReduction ? standardSpellCostReduction(getSpellLevel(spell)) : 0;
+  const final = Math.max(base - reduction, 0);
+  return { base, reduction, final };
+}
+
+function attackMatchesSpell(attack, spell) {
+  const a = normalise(attack.name);
+  const s = normalise(spell.name);
+  if (!a || !s) return 0;
+  if (a === s) return 100;
+  if (a.includes(s) || s.includes(a)) return 70;
+
+  const spellWords = s.split(/\s+/).filter(w => w.length >= 4);
+  const attackWords = new Set(a.split(/\s+/).filter(w => w.length >= 4));
+  const shared = spellWords.filter(w => attackWords.has(w)).length;
+  return shared ? 30 + shared : 0;
+}
+
+function bestLinkedAttackIndex(spell, attacks) {
+  let best = { index: "", score: 0 };
+
+  attacks.forEach((attack, index) => {
+    const score = attackMatchesSpell(attack, spell);
+    if (score > best.score) best = { index, score };
+  });
+
+  return best.score > 0 ? best.index : "";
+}
+
+
+function findIndexByName(items, wantedName, getName = item => item?.name) {
+  const wanted = normalise(wantedName);
+  if (!wanted) return "";
+
+  const exact = items.findIndex(item => normalise(getName(item)) === wanted);
+  if (exact >= 0) return exact;
+
+  const contains = items.findIndex(item => normalise(getName(item)).includes(wanted));
+  if (contains >= 0) return contains;
+
+  const reverseContains = items.findIndex(item => wanted.includes(normalise(getName(item))));
+  if (reverseContains >= 0) return reverseContains;
+
+  return "";
+}
+
+function configuredValue(value, fallback) {
+  return value === null || typeof value === "undefined" || value === "" ? fallback : value;
+}
+
+function configuredBool(value, fallback) {
+  return typeof value === "boolean" ? value : fallback;
+}
+
+function resolveConfiguredBaseCost(spell) {
+  const raw = PRECONFIG.enabled ? PRECONFIG.baseCost : "auto";
+  const text = normalise(raw);
+  const bounds = parseCostBounds(spell?.object?.cost);
+
+  if (raw === "" || text === "auto") return spell ? parseCostHint(spell.object?.cost) : CONFIG.defaultCost;
+  if (text === "min" && bounds) return bounds.min;
+  if (text === "max" && bounds) return bounds.max;
+
+  const n = Number(raw);
+  return Number.isFinite(n) ? Math.max(n, 0) : (spell ? parseCostHint(spell.object?.cost) : CONFIG.defaultCost);
+}
+
+function resolveConfiguredSpellIndex() {
+  if (!PRECONFIG.enabled || !PRECONFIG.spellName) return spells.length ? 0 : "";
+  const index = findIndexByName(spells, PRECONFIG.spellName);
+  return index === "" ? (spells.length ? 0 : "") : index;
+}
+
+function resolveConfiguredAttackIndex(spell) {
+  if (PRECONFIG.enabled && PRECONFIG.linkedAttackName) {
+    const configured = findIndexByName(attacks, PRECONFIG.linkedAttackName);
+    if (configured !== "") return configured;
+  }
+  return spell ? bestLinkedAttackIndex(spell, attacks) : "";
+}
+
+function resolveConfiguredSourceIndex(row, fallbackName = "") {
+  const wanted = row?.name || fallbackName;
+  if (!wanted) return "";
+
+  const exact = sources.findIndex(source => normalise(source.name) === normalise(wanted));
+  if (exact >= 0) return exact;
+
+  const contains = sources.findIndex(source => normalise(source.name).includes(normalise(wanted)) || normalise(source.path).includes(normalise(wanted)));
+  return contains >= 0 ? contains : "";
+}
+
+function resolveConfiguredAmount(row, calculatedFinal, isFirstAutoRow) {
+  const raw = row?.amount;
+  if (normalise(raw) === "auto") return isFirstAutoRow ? calculatedFinal : 0;
+  const n = Number(raw);
+  return Number.isFinite(n) ? Math.max(n, 0) : 0;
+}
+
+function resolveConfiguredTableName(configuredName, defaultName) {
+  if (PRECONFIG.enabled && configuredName) return configuredName;
+  return defaultName;
+}
+
+function damageCapability(attack) {
+  if (!attack) return "No linked attack.";
+
+  const damage = String(attack.object?.damage ?? "").trim();
+  if (!damage) return attack.kind === "skill" ? "Skill roll only; use parsed/custom damage for output." : "Linked attack has no damage string.";
+
+  const traits = [];
+  if (damage.startsWith("+")) traits.push("variable/build-up");
+  if (/\/\s*point/i.test(damage) || /\bper\b/i.test(damage)) traits.push("per-point");
+  if (/\d+d/i.test(damage)) traits.push("dice");
+
+  return traits.length ? `${damage} (${traits.join(", ")})` : damage;
+}
+
+function getLastRollForActorOrToken(actor, token) {
+  if (!globalThis.GURPS?.lastTargetedRolls) return null;
+
+  return (
+    GURPS.lastTargetedRolls[token?.id] ??
+    GURPS.lastTargetedRolls[token?.document?.id] ??
+    GURPS.lastTargetedRolls[actor?.id] ??
+    null
+  );
+}
+
+function rollLooksLike(lastRoll, name) {
+  if (!lastRoll) return false;
+  return normalise(lastRoll.thing) === normalise(name) || String(lastRoll.chatthing ?? "").includes(name);
+}
+
+function getMessageIds() {
+  return new Set(Array.from(game.messages ?? []).map(message => message.id));
+}
+
+function getNewMessages(beforeIds) {
+  return Array.from(game.messages ?? []).filter(message => !beforeIds.has(message.id));
+}
+
+async function executeOtfAndCapture(otf, expectedName) {
+  const beforeIds = getMessageIds();
+  const beforeRoll = getLastRollForActorOrToken(actor, token);
+
+  let executeResult = null;
+  let executeError = null;
+
+  try {
+    GURPS.SetLastActor?.(actor);
+
+    executeResult = await GURPS.executeOTF(otf, false, {
+      shiftKey: false,
+      ctrlKey: false,
+      altKey: false,
+      metaKey: false,
+      data: {}
+    }, actor);
+
+    await wait(CONFIG.waitAfterRollMs);
+  } catch (err) {
+    executeError = err;
+    console.error(`${CONFIG.title} OTF failed:`, err);
+  }
+
+  const afterRoll = getLastRollForActorOrToken(actor, token);
+  const newMessages = getNewMessages(beforeIds);
+
+  const rollChanged = !!afterRoll && afterRoll !== beforeRoll;
+  const expectedRoll = rollLooksLike(afterRoll, expectedName);
+  const messageCreated = newMessages.length > 0;
+
+  return {
+    otf,
+    executeResult,
+    executeError,
+    beforeRoll,
+    afterRoll,
+    newMessages,
+    rollChanged,
+    expectedRoll,
+    messageCreated,
+    happened: expectedRoll || rollChanged || messageCreated
+  };
+}
+
+function buildSpellOtf(spell) {
+  return `[S:"${quoteForOtf(spell.name)}"]`;
+}
+
+function buildAttackOtf(attack) {
+  if (attack.kind === "skill") return `[S:"${quoteForOtf(attack.name)}"]`;
+  const prefix = attack.kind === "ranged" ? "R" : "M";
+  return `[${prefix}:"${quoteForOtf(attack.name)}"]`;
+}
+
+function activationRollCanServeAsLinkedAttack(spell, attack) {
+  if (!spell || !attack) return false;
+  if (attack.kind !== "skill") return false;
+  if (spell.sourceKind !== "skill") return false;
+
+  const samePath = !!spell.path && !!attack.path && spell.path === attack.path;
+  const sameName = normalise(spell.name) === normalise(attack.name);
+
+  return samePath || sameName;
+}
+
+function buildDamageOtf(attack) {
+  return `[D:"${quoteForOtf(attack.name)}"]`;
+}
+
+function formatDiceFormula(dice, adds, damageType) {
+  const d = Math.max(Number(dice) || 0, 0);
+  const a = Number(adds) || 0;
+  const addText = a === 0 ? "" : (a > 0 ? `+${a}` : `${a}`);
+  return `${d}d${addText} ${damageType}`.trim();
+}
+
+function buildScaledDamageOtf(attack, spell, energy) {
+  const damage = String(attack?.object?.damage ?? "").trim();
+  const n = Math.max(Math.floor(Number(energy) || 0), 1);
+  if (!damage || n <= 1) return null;
+
+  const variableDamage =
+    damage.startsWith("+") ||
+    /\/\s*point/i.test(damage) ||
+    /\bper\b/i.test(damage) ||
+    costIsVariable(spell?.object?.cost);
+
+  if (!variableDamage) return null;
+
+  const cleaned = damage
+    .replace(/^\+\s*/, "")
+    .replace(/\/\s*point.*$/i, "")
+    .replace(/\bper\s+point.*$/i, "")
+    .trim();
+
+  const match = cleaned.match(/^(\d*)d([+-]\d+)?\s+(.+)$/i);
+  if (!match) return null;
+
+  const dicePerPoint = match[1] ? Number(match[1]) : 1;
+  const addsPerPoint = match[2] ? Number(match[2]) : 0;
+  const damageType = match[3].trim();
+
+  if (!Number.isFinite(dicePerPoint) || !Number.isFinite(addsPerPoint) || !damageType) return null;
+
+  const formula = formatDiceFormula(dicePerPoint * n, addsPerPoint * n, damageType);
+  return `[${formula}]`;
+}
+
+function thresholdLimitForSource(source) {
+  if (!isThresholdLikeSource(source)) return null;
+  const limit = Number(source?.max);
+  if (!Number.isFinite(limit)) return null;
+  return limit;
+}
+
+function thresholdOverByForValues(source, value) {
+  const limit = thresholdLimitForSource(source);
+  if (limit === null) return 0;
+  return Math.max((Number(value) || 0) - limit, 0);
+}
+
+function clampSourceValue(source, value) {
+  let out = Number(value);
+  if (!Number.isFinite(out)) out = source.value;
+
+  if (isThresholdLikeSource(source)) {
+    // Threshold/tally resources build upward.  Do not clamp to max; max is the Threshold limit, not an expendable capacity.
+    return Math.max(out, source.min ?? 0);
+  }
+
+  if (source.object?.isMinimumEnforced || source.kind === "attribute") {
+    out = Math.max(out, source.min ?? 0);
+  }
+
+  if (source.object?.isMaximumEnforced) {
+    out = Math.min(out, source.max);
+  }
+
+  return out;
+}
+
+async function updateSource(source, newValue) {
+  const value = clampSourceValue(source, newValue);
+  const updatePath = `system.${source.path}.value`;
+
+  if (actor.internalUpdate) {
+    await actor.internalUpdate({ [updatePath]: value });
+  } else {
+    await actor.update({ [updatePath]: value });
+  }
+
+  source.value = value;
+  return value;
+}
+
+function collectSpendPlan(values, sources) {
+  const rows = [
+    { sourceIndex: values.source1, amount: values.amount1 },
+    { sourceIndex: values.source2, amount: values.amount2 },
+    { sourceIndex: values.source3, amount: values.amount3 },
+    { sourceIndex: values.source4, amount: values.amount4 }
+  ];
+
+  const plan = [];
+
+  for (const row of rows) {
+    if (row.sourceIndex === "") continue;
+
+    const source = sources[Number(row.sourceIndex)];
+    const amount = Math.max(toNumber(row.amount, 0), 0);
+
+    if (!source || amount <= 0) continue;
+
+    const existing = plan.find(p => p.source.path === source.path);
+    if (existing) existing.amount += amount;
+    else plan.push({ source, amount });
+  }
+
+  return plan;
+}
+
+function planTotal(plan) {
+  return plan.reduce((sum, row) => sum + row.amount, 0);
+}
+
+async function spendResources(plan, costToSpend) {
+  const spent = [];
+  let remaining = Math.max(costToSpend, 0);
+
+  for (const row of plan) {
+    if (remaining <= 0) break;
+
+    const requested = Math.min(row.amount, remaining);
+    const before = row.source.value;
+    const thresholdLike = isThresholdLikeSource(row.source);
+    const limit = thresholdLimitForSource(row.source);
+    const beforeOverBy = thresholdLike ? thresholdOverByForValues(row.source, before) : 0;
+
+    // Normal pools are spent downward.  Threshold/Tally resources accumulate upward.
+    const targetValue = thresholdLike ? before + requested : before - requested;
+    const after = await updateSource(row.source, targetValue);
+    const actual = thresholdLike ? Math.max(after - before, 0) : Math.max(before - after, 0);
+    const afterOverBy = thresholdLike ? thresholdOverByForValues(row.source, after) : 0;
+
+    spent.push({
+      name: row.source.name,
+      path: row.source.path,
+      before,
+      amount: actual,
+      requested,
+      after,
+      thresholdLike,
+      thresholdLimit: limit,
+      thresholdBeforeOverBy: beforeOverBy,
+      thresholdAfterOverBy: afterOverBy,
+      thresholdNewOverBy: Math.max(afterOverBy - beforeOverBy, 0)
+    });
+
+    remaining -= actual;
+  }
+
+  return { spent, unspentCost: remaining };
+}
+
+function outcomeFromRoll(lastRoll) {
+  if (!lastRoll) return "unknown";
+  if (lastRoll.isCritSuccess) return "criticalSuccess";
+  if (lastRoll.isCritFailure) return "criticalFailure";
+  if (lastRoll.failure) return "failure";
+  return "success";
+}
+
+function costForOutcome({ outcome, calculatedCost, values }) {
+  if (outcome === "criticalSuccess" && values.critFree) return 0;
+
+  if (outcome === "criticalFailure") {
+    if (values.criticalFailurePolicy === "none") return 0;
+    if (values.criticalFailurePolicy === "one") return Math.min(1, calculatedCost.final);
+    return calculatedCost.final;
+  }
+
+  if (outcome === "failure") {
+    if (values.failurePolicy === "none") return 0;
+    if (values.failurePolicy === "one") return Math.min(1, calculatedCost.final);
+    return calculatedCost.final;
+  }
+
+  return calculatedCost.final;
+}
+
+async function rollConfiguredTable(tableId, { modifier = 0, note = "" } = {}) {
+  const table = findTableById(tableId);
+  if (!table) return null;
+
+  const rollMode = game.settings.get("core", "rollMode");
+  const mod = Number(modifier) || 0;
+
+  if (note) {
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor, token }),
+      content: `<p><strong>${escapeHtml(table.name)}:</strong> ${escapeHtml(note)}</p>`,
+      whisper: []
+    });
+  }
+
+  if (mod) {
+    const baseFormula = String(table.formula || "3d6").trim();
+    const formula = `${baseFormula} ${mod >= 0 ? "+" : "-"} ${Math.abs(mod)}`;
+    const roll = await new Roll(formula).evaluate();
+    return table.draw({ roll, rollMode });
+  }
+
+  return table.draw({ rollMode });
+}
+
+
+function resolveDialogChoice(value) {
+  return new Promise(resolve => resolve(value));
+}
+
+async function chooseCostRangeAction({ enteredCost, bounds, spellName }) {
+  const content = `
+    <div>
+      <h3 style="margin-top: 0; color: #9a5b00;">Cost outside detected range</h3>
+      <p>
+        <strong>Spell:</strong> ${escapeHtml(spellName)}<br>
+        <strong>Entered base cost / energy:</strong> ${enteredCost}<br>
+        <strong>Detected range:</strong> ${bounds.min} to ${bounds.max}<br>
+        <strong>Cost field:</strong> ${escapeHtml(bounds.text)}
+      </p>
+      <p>The spell's data suggests a bounded cost.  Choose how to proceed before rolling.</p>
+    </div>
+  `;
+
+  return await new Promise(resolve => {
+    let resolved = false;
+    const done = value => {
+      if (resolved) return;
+      resolved = true;
+      resolve(value);
+    };
+
+    const label = Number(enteredCost) > bounds.max
+      ? `Adjust to maximum (${bounds.max})`
+      : `Adjust to minimum (${bounds.min})`;
+
+    new Dialog({
+      title: "Cost Range Warning",
+      content,
+      buttons: {
+        adjust: {
+          icon: '<i class="fas fa-arrows-left-right-to-line"></i>',
+          label,
+          callback: () => done("adjust")
+        },
+        proceed: {
+          icon: '<i class="fas fa-exclamation-triangle"></i>',
+          label: "Cast anyway",
+          callback: () => done("proceed")
+        },
+        cancel: {
+          icon: '<i class="fas fa-times"></i>',
+          label: "Cancel cast",
+          callback: () => done("cancel")
+        }
+      },
+      default: "adjust",
+      close: () => done("cancel")
+    }, { width: 560 }).render(true);
+  });
+}
+
+async function chooseResourceSplitAction({ calculatedCost, assigned }) {
+  const missing = Math.max(calculatedCost - assigned, 0);
+
+  const content = `
+    <div>
+      <h3 style="margin-top: 0; color: #9a5b00;">Resource split is short</h3>
+      <p>
+        <strong>Calculated cost:</strong> ${calculatedCost}<br>
+        <strong>Assigned to resources:</strong> ${assigned}<br>
+        <strong>Missing:</strong> ${missing}
+      </p>
+      <p>Choose how to proceed before rolling.</p>
+    </div>
+  `;
+
+  return await new Promise(resolve => {
+    let resolved = false;
+    const done = value => {
+      if (resolved) return;
+      resolved = true;
+      resolve(value);
+    };
+
+    new Dialog({
+      title: "Resource Split Warning",
+      content,
+      buttons: {
+        assign: {
+          icon: '<i class="fas fa-wand-magic-sparkles"></i>',
+          label: "Auto-assign missing cost to first resource",
+          callback: () => done("assign")
+        },
+        partial: {
+          icon: '<i class="fas fa-exclamation-triangle"></i>',
+          label: "Cast with assigned resources only",
+          callback: () => done("partial")
+        },
+        cancel: {
+          icon: '<i class="fas fa-times"></i>',
+          label: "Cancel cast",
+          callback: () => done("cancel")
+        }
+      },
+      default: "assign",
+      close: () => done("cancel")
+    }, { width: 560 }).render(true);
+  });
+}
+
+async function chooseResourceOverAssignAction({ calculatedCost, assigned }) {
+  const excess = Math.max(assigned - calculatedCost, 0);
+
+  const content = `
+    <div>
+      <h3 style="margin-top: 0; color: #9a5b00;">Resource split exceeds cost</h3>
+      <p>
+        <strong>Calculated cost:</strong> ${calculatedCost}<br>
+        <strong>Assigned to resources:</strong> ${assigned}<br>
+        <strong>Excess assigned:</strong> ${excess}
+      </p>
+      <p>
+        The macro will never spend more than the calculated cost, but this split is confusing.
+        Choose how to proceed before rolling.
+      </p>
+    </div>
+  `;
+
+  return await new Promise(resolve => {
+    let resolved = false;
+    const done = value => {
+      if (resolved) return;
+      resolved = true;
+      resolve(value);
+    };
+
+    new Dialog({
+      title: "Resource Split Warning",
+      content,
+      buttons: {
+        trim: {
+          icon: '<i class="fas fa-scissors"></i>',
+          label: "Trim split to calculated cost",
+          callback: () => done("trim")
+        },
+        proceed: {
+          icon: '<i class="fas fa-exclamation-triangle"></i>',
+          label: "Cast anyway, spend calculated cost only",
+          callback: () => done("proceed")
+        },
+        cancel: {
+          icon: '<i class="fas fa-times"></i>',
+          label: "Cancel cast",
+          callback: () => done("cancel")
+        }
+      },
+      default: "trim",
+      close: () => done("cancel")
+    }, { width: 590 }).render(true);
+  });
+}
+
+function trimResourceSplitToCost(values, calculatedCost) {
+  let remaining = Math.max(Number(calculatedCost) || 0, 0);
+
+  for (const n of [1, 2, 3, 4]) {
+    const sourceKey = `source${n}`;
+    const amountKey = `amount${n}`;
+
+    if (values[sourceKey] === "") {
+      values[amountKey] = "0";
+      continue;
+    }
+
+    const current = Math.max(toNumber(values[amountKey], 0), 0);
+    const keep = Math.min(current, remaining);
+    values[amountKey] = String(keep);
+    remaining -= keep;
+  }
+}
+
+function firstResourceIndex(preferredName = "FP") {
+  const preferred = sources.findIndex(s => normalise(s.name) === normalise(preferredName));
+  if (preferred >= 0) return String(preferred);
+  return sources.length ? "0" : "";
+}
+
+function autoAssignMissingCost(values, calculatedCost, assigned) {
+  const missing = Math.max(calculatedCost - assigned, 0);
+  if (missing <= 0) return;
+
+  if (values.source1 === "") values.source1 = firstResourceIndex("FP");
+  values.amount1 = String(toNumber(values.amount1, 0) + missing);
+}
+
+function isThresholdLikeSource(source) {
+  const text = normalise(`${source?.name ?? ""} ${source?.path ?? ""}`);
+  return text.includes("threshold") || text.includes("tally") || text.includes("calamity");
+}
+
+function thresholdOverrunFromSpend(spendResult) {
+  const rows = spendResult?.spent ?? [];
+  const overruns = [];
+
+  for (const row of rows) {
+    if (!row.thresholdLike || row.amount <= 0) continue;
+    const source = sources.find(s => s.path === row.path || s.name === row.name);
+    const limit = row.thresholdLimit ?? thresholdLimitForSource(source);
+    const afterOverBy = row.thresholdAfterOverBy ?? thresholdOverByForValues(source, row.after);
+
+    if (afterOverBy > 0) {
+      overruns.push({
+        name: row.name,
+        limit,
+        before: row.before,
+        after: row.after,
+        overBy: afterOverBy,
+        newOverBy: row.thresholdNewOverBy ?? Math.max(afterOverBy - (row.thresholdBeforeOverBy ?? 0), 0)
+      });
+    }
+  }
+
+  if (!overruns.length) return null;
+
+  const totalOverBy = overruns.reduce((sum, row) => sum + row.overBy, 0);
+  const maxOverBy = Math.max(...overruns.map(row => row.overBy));
+
+  return { rows: overruns, totalOverBy, maxOverBy, modifier: maxOverBy };
+}
+
+function thresholdWillOverrun(plan, costToSpend) {
+  let remaining = Math.max(costToSpend, 0);
+  let maxOverBy = 0;
+
+  for (const row of plan) {
+    if (remaining <= 0) break;
+    const requested = Math.min(row.amount, remaining);
+    if (isThresholdLikeSource(row.source)) {
+      const projected = row.source.value + requested;
+      maxOverBy = Math.max(maxOverBy, thresholdOverByForValues(row.source, projected));
+    }
+    remaining -= requested;
+  }
+
+  return maxOverBy > 0 ? { maxOverBy, modifier: maxOverBy } : null;
+}
+
+function inferEffectType(spell) {
+  const name = normalise(spell?.name);
+  const college = normalise(getSpellCollege(spell));
+
+  if (name.includes("lend energy")) return "restore-fp";
+  if (name.includes("recover energy")) return "restore-fp";
+
+  if (name.includes("healing") || name.includes("lend vitality") || college.includes("healing")) {
+    return "heal-hp";
+  }
+
+  return "none";
+}
+
+function inferEffectMultiplier(spell) {
+  const name = normalise(spell?.name);
+
+  if (name.includes("major healing")) return 2;
+  if (name.includes("minor healing")) return 1;
+  if (name.includes("lend energy")) return 1;
+  if (name.includes("lend vitality")) return 1;
+
+  return 1;
+}
+
+function inferEffectAmount(spell, baseCost) {
+  const amount = Math.max(Math.floor(toNumber(baseCost, 0) * inferEffectMultiplier(spell)), 0);
+  return amount;
+}
+
+function effectTypeLabel(effectType) {
+  if (effectType === "heal-hp") return "Heal HP";
+  if (effectType === "restore-fp") return "Restore FP";
+  return "None";
+}
+
+function effectTargetKey(effectType) {
+  if (effectType === "heal-hp") return "HP";
+  if (effectType === "restore-fp") return "FP";
+  return "";
+}
+
+function collectEffectTargetTokens(allowSelf = false) {
+  const targeted = Array.from(game.user?.targets ?? []);
+  const candidates = targeted.length
+    ? targeted
+    : Array.from(canvas.tokens?.controlled ?? []);
+
+  return candidates.filter(t => {
+    if (!t?.actor) return false;
+    if (allowSelf) return true;
+    return t.actor.id !== actor.id;
+  });
+}
+
+async function applyRecoveryToActor(targetActor, key, amount) {
+  if (!targetActor || !key || amount <= 0) return null;
+
+  const resource = targetActor.system?.[key];
+  if (!resource || typeof resource !== "object") return null;
+
+  const before = Number(resource.value ?? 0);
+  const max = Number(resource.max ?? before);
+
+  if (!Number.isFinite(before)) return null;
+
+  if (Number.isFinite(max) && before >= max) {
+    return {
+      actorName: targetActor.name,
+      key,
+      before,
+      after: before,
+      max,
+      amountApplied: 0,
+      requested: amount,
+      alreadyFull: true
+    };
+  }
+
+  const after = Number.isFinite(max)
+    ? Math.min(before + amount, max)
+    : before + amount;
+
+  if (after !== before) {
+    if (targetActor.internalUpdate) {
+      await targetActor.internalUpdate({ [`system.${key}.value`]: after });
+    } else {
+      await targetActor.update({ [`system.${key}.value`]: after });
+    }
+  }
+
+  return {
+    actorName: targetActor.name,
+    key,
+    before,
+    after,
+    max,
+    amountApplied: after - before,
+    requested: amount,
+    alreadyFull: false
+  };
+}
+
+async function applyEffectOutput(effectType, amount, options = {}) {
+  const key = effectTargetKey(effectType);
+  const allowSelf = !!options.allowSelf;
+  const n = Math.max(Math.floor(Number(amount) || 0), 0);
+
+  if (!key || n <= 0) {
+    ui.notifications.warn("No healing/recovery effect is available to apply.");
+    return;
+  }
+
+  const targets = collectEffectTargetTokens(allowSelf);
+
+  if (!targets.length) {
+    ui.notifications.warn(allowSelf
+      ? "Target or select one or more recipient tokens before applying the effect."
+      : "Target one or more recipient tokens, or enable self/caster recipients for effects that can affect the caster.");
+    return;
+  }
+
+  const results = [];
+
+  for (const token of targets) {
+    const result = await applyRecoveryToActor(token.actor, key, n);
+    if (result) results.push(result);
+  }
+
+  if (!results.length) {
+    ui.notifications.warn(`No valid ${key} resources found on the selected/targeted recipients.`);
+    return;
+  }
+
+  const changedCount = results.filter(r => r.amountApplied !== 0).length;
+  const fullCount = results.filter(r => r.alreadyFull).length;
+
+  await ChatMessage.create({
+    user: game.user.id,
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `
+      <h3>${changedCount ? "Healing / Recovery Applied" : "Healing / Recovery – No Change"}</h3>
+      <p><strong>Effect:</strong> ${escapeHtml(effectTypeLabel(effectType))} ${n}</p>
+      ${!changedCount && fullCount ? `<p><strong>No change:</strong> selected/targeted recipient${results.length === 1 ? " was" : "s were"} already at maximum ${escapeHtml(key)}.</p>` : ""}
+      <ul>
+        ${results.map(r => `<li>${escapeHtml(r.actorName)}: ${r.key} ${r.before} → ${r.after} (${r.amountApplied >= 0 ? "+" : ""}${r.amountApplied})${r.alreadyFull ? " – already at maximum" : ""}</li>`).join("")}
+      </ul>
+    `
+  });
+
+  if (changedCount) {
+    ui.notifications.info(`${effectTypeLabel(effectType)} applied to ${changedCount} recipient(s).`);
+  } else {
+    ui.notifications.info(`${effectTypeLabel(effectType)} made no change; recipient already at maximum.`);
+  }
+}
+
+function attachSummaryButtonHandlers(messageId) {
+  window.setTimeout(() => {
+    const element = document.querySelector(`[data-message-id="${messageId}"]`) ??
+      document.querySelector(`[data-message-id='${messageId}']`);
+
+    if (!element) return;
+
+    element.querySelectorAll(".gga-spell-table-button").forEach(button => {
+      if (button.dataset.bound === "true") return;
+      button.dataset.bound = "true";
+      button.addEventListener("click", async event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const tableId = event.currentTarget.dataset.tableId;
+        const modifier = Number(event.currentTarget.dataset.tableModifier ?? 0);
+        const note = event.currentTarget.dataset.tableNote ?? "";
+        await rollConfiguredTable(tableId, { modifier, note });
+      });
+    });
+
+    element.querySelectorAll(".gga-spell-ref-link").forEach(button => {
+      if (button.dataset.bound === "true") return;
+      button.dataset.bound = "true";
+      button.addEventListener("click", async event => {
+        event.preventDefault();
+        event.stopPropagation();
+        await openPageReference(event.currentTarget.dataset.refType, event.currentTarget.dataset.ref);
+      });
+      button.addEventListener("keydown", async event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        event.stopPropagation();
+        await openPageReference(event.currentTarget.dataset.refType, event.currentTarget.dataset.ref);
+      });
+    });
+
+    element.querySelectorAll(".gga-spell-effect-button").forEach(button => {
+      if (button.dataset.bound === "true") return;
+      button.dataset.bound = "true";
+      button.addEventListener("click", async event => {
+        const effectType = event.currentTarget.dataset.effectType;
+        const amount = Number(event.currentTarget.dataset.effectAmount ?? 0);
+        await applyEffectOutput(effectType, amount, { allowSelf: event.currentTarget.dataset.allowSelf === "true" });
+      });
+    });
+  }, 250);
+}
+
+async function postSummary({
+  spell,
+  attack,
+  calculatedCost,
+  costSpent,
+  spendResult,
+  spellRoll,
+  attackRoll,
+  damageRoll,
+  damageOtfUsed,
+  effectOutput,
+  values
+}) {
+  const spellLast = spellRoll?.afterRoll;
+  const attackLast = attackRoll?.afterRoll;
+  const outcome = outcomeFromRoll(spellLast);
+
+  const spentHtml = spendResult?.spent?.length
+    ? `<ul>${spendResult.spent.map(s => {
+        const thresholdInfo = s.thresholdLike
+          ? `; threshold limit ${s.thresholdLimit ?? "?"}${s.thresholdAfterOverBy > 0 ? `, over by ${s.thresholdAfterOverBy}` : ", within limit"}`
+          : "";
+        return `<li>${escapeHtml(s.name)}: ${s.before} → ${s.after} (${s.amount})${escapeHtml(thresholdInfo)}</li>`;
+      }).join("")}</ul>`
+    : `<p><em>No resource cost spent.</em></p>`;
+
+  const attackHtml = attack
+    ? `<p><strong>Linked attack:</strong> ${escapeHtml(attack.kind)} – ${escapeHtml(attack.name)}<br>
+        <strong>Damage:</strong> ${escapeHtml(damageCapability(attack))}</p>`
+    : `<p><strong>Linked attack:</strong> None</p>`;
+
+  const tableButtons = [];
+  const attackOutcome = outcomeFromRoll(attackRoll?.afterRoll);
+
+  if (outcome === "criticalSuccess" && values.criticalSuccessTable) {
+    tableButtons.push(`<button type="button" class="gga-spell-table-button" data-table-id="${escapeHtml(values.criticalSuccessTable)}">Roll spell critical success table</button>`);
+  }
+  if (outcome === "criticalFailure" && values.criticalFailureTable) {
+    tableButtons.push(`<button type="button" class="gga-spell-table-button" data-table-id="${escapeHtml(values.criticalFailureTable)}">Roll spell critical failure table</button>`);
+  }
+  if (attackOutcome === "criticalSuccess" && values.attackCriticalSuccessTable) {
+    tableButtons.push(`<button type="button" class="gga-spell-table-button" data-table-id="${escapeHtml(values.attackCriticalSuccessTable)}">Roll attack critical success table</button>`);
+  }
+  if (attackOutcome === "criticalFailure" && values.attackCriticalFailureTable) {
+    tableButtons.push(`<button type="button" class="gga-spell-table-button" data-table-id="${escapeHtml(values.attackCriticalFailureTable)}">Roll attack critical failure table</button>`);
+  }
+  const thresholdOverrun = thresholdOverrunFromSpend(spendResult);
+  if (values.thresholdTable && thresholdOverrun) {
+    const note = `Threshold exceeded by ${thresholdOverrun.maxOverBy}; add +${thresholdOverrun.modifier} to the threshold/calamity roll.`;
+    tableButtons.push(`<button type="button" class="gga-spell-table-button" data-table-id="${escapeHtml(values.thresholdTable)}" data-table-modifier="${thresholdOverrun.modifier}" data-table-note="${escapeHtml(note)}">Roll threshold table (${escapeHtml(note)})</button>`);
+  }
+
+  const effectHtml = effectOutput?.enabled
+    ? `<p>
+         <strong>Healing / recovery output:</strong> ${escapeHtml(effectTypeLabel(effectOutput.type))} ${effectOutput.amount}<br>
+         <button type="button" class="gga-spell-effect-button" data-effect-type="${escapeHtml(effectOutput.type)}" data-effect-amount="${effectOutput.amount}" data-allow-self="${values.allowSelfEffectRecipient ? "true" : "false"}">Apply ${escapeHtml(effectTypeLabel(effectOutput.type))} ${effectOutput.amount} to selected/targeted recipient(s)</button><br>
+         <em>Target recipient token(s), or select recipient token(s). ${values.allowSelfEffectRecipient ? "Caster/self is allowed for this effect." : "Caster/self is excluded unless enabled in the casting dialogue."}</em>
+       </p>`
+    : `<p><strong>Healing / recovery output:</strong> None</p>`;
+
+  const followon = attackRoll?.afterRoll?.followon;
+  const followonText = followon && followon !== "[undefined]" ? followon : "";
+
+  const content = `
+    <h3>${escapeHtml(CONFIG.title)}</h3>
+    <p>
+      <strong>Actor:</strong> ${escapeHtml(actor.name)}<br>
+      <strong>Spell / Power:</strong> ${escapeHtml(spell.name)}<br>
+      <strong>Reference:</strong> ${referenceLinksHtml(spell.object?.pageref)}<br>
+      <strong>Outcome:</strong> ${escapeHtml(outcome)}<br>
+      <strong>Roll:</strong> ${spellLast ? `${spellLast.rtotal} vs ${spellLast.finaltarget}, margin ${spellLast.margin}` : "Unknown"}
+    </p>
+    <p>
+      <strong>Base cost:</strong> ${calculatedCost.base}<br>
+      <strong>Skill reduction:</strong> ${calculatedCost.reduction}<br>
+      <strong>Calculated cost:</strong> ${calculatedCost.final}<br>
+      <strong>Cost spent:</strong> ${costSpent}
+    </p>
+    ${spentHtml}
+    ${attackHtml}
+    <p>
+      <strong>Attack roll:</strong> ${attackRoll ? (attackLast ? `${attackRoll.reusedActivationRoll ? "same as activation roll; " : ""}${attackLast.rtotal} vs ${attackLast.finaltarget}, margin ${attackLast.margin}` : "Attempted") : "Not rolled"}<br>
+      <strong>Damage follow-on:</strong> ${followonText ? `<code>${escapeHtml(followonText)}</code>` : "None detected"}<br>
+      <strong>Damage OtF used:</strong> ${damageOtfUsed ? `<code>${escapeHtml(damageOtfUsed)}</code>` : "None"}<br>
+      <strong>Damage rolled:</strong> ${damageRoll ? "Yes" : "No"}
+    </p>
+    ${effectHtml}
+    ${tableButtons.length ? `<hr><p>${tableButtons.join(" ")}</p>` : ""}
+  `;
+
+  const message = await ChatMessage.create({
+    user: game.user.id,
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content
+  });
+
+  attachSummaryButtonHandlers(message.id);
+}
+
+// ==================================================
+// DATA
+// ==================================================
+
+const sheetSpells = collectNamedObjects(actor.system?.spells, "system.spells").map(a => ({ ...a, sourceKind: "spell" }));
+const skillEntries = collectNamedObjects(actor.system?.skills, "system.skills");
+const powerSkillEntries = skillEntries.filter(isLikelyPowerBrowserSkill).map(asPowerSkillEntry);
+const spells = [...sheetSpells, ...powerSkillEntries].sort((a, b) => a.name.localeCompare(b.name));
+const meleeAttacks = collectNamedObjects(actor.system?.melee, "system.melee").map(a => ({ ...a, kind: "melee" }));
+const rangedAttacks = collectNamedObjects(actor.system?.ranged, "system.ranged").map(a => ({ ...a, kind: "ranged" }));
+const skillAttacks = CONFIG.includeSkillAttackRolls
+  ? skillEntries.filter(isLikelyAttackSkill).map(a => ({ ...a, kind: "skill" }))
+  : [];
+const attacks = [...rangedAttacks, ...meleeAttacks, ...skillAttacks].sort((a, b) => a.name.localeCompare(b.name));
+const sources = collectResourceSources(actor);
+const tables = game.tables.contents.sort((a, b) => a.name.localeCompare(b.name));
+
+function defaultTableName(configuredName, patterns = []) {
+  if (configuredName && tables.some(t => t.name === configuredName)) return configuredName;
+
+  for (const pattern of patterns) {
+    const match = tables.find(t => pattern.test(t.name));
+    if (match) return match.name;
+  }
+
+  return "";
+}
+
+const defaultSpellCriticalSuccessTable = defaultTableName(resolveConfiguredTableName(PRECONFIG.criticalSuccessTable, CONFIG.defaultCriticalSuccessTable), [/critical.*spell.*success/i]);
+const defaultSpellCriticalFailureTable = defaultTableName(resolveConfiguredTableName(PRECONFIG.criticalFailureTable, CONFIG.defaultCriticalFailureTable), [/critical.*spell.*failure/i, /spell.*critical.*failure/i]);
+const defaultAttackCriticalSuccessTable = defaultTableName(resolveConfiguredTableName(PRECONFIG.attackCriticalSuccessTable, CONFIG.defaultAttackCriticalSuccessTable), [/critical.*hit/i, /critical.*success/i]);
+const defaultAttackCriticalFailureTable = defaultTableName(resolveConfiguredTableName(PRECONFIG.attackCriticalFailureTable, CONFIG.defaultAttackCriticalFailureTable), [/critical.*miss/i, /critical.*failure/i]);
+const defaultThresholdTable = defaultTableName(resolveConfiguredTableName(PRECONFIG.thresholdTable, CONFIG.defaultThresholdTable), [/threshold.*calamity/i, /calamity/i]);
+
+if (!spells.length) {
+  ui.notifications.warn("No spells or power-relevant skills were found on the selected actor.");
+}
+
+if (!sources.length) {
+  ui.notifications.warn("No FP/HP/resource sources were found. You can still roll spells, but not spend cost automatically.");
+}
+
+log("Spells", spells);
+log("Attacks", attacks);
+log("Sources", sources);
+
+
+// ==================================================
+// RPM / POWER PROFILE PARSER
+// ==================================================
+
+function sentenceCaseDamageType(text) {
+  const raw = normalise(text);
+  if (!raw) return "";
+
+  const map = [
+    [/burn|burning|fire|flame|heat|electric|lightning/, "burn"],
+    [/crush|crushing|impact|force|concussion/, "cr"],
+    [/cut|cutting|slash/, "cut"],
+    [/imp|impaling|pierc/, "imp"],
+    [/cor|corrosion|acid/, "cor"],
+    [/tox|toxic|poison/, "tox"],
+    [/fat|fatigue|fp/, "fat"],
+    [/affliction/, "aff"],
+    [/pi\+\+|huge piercing/, "pi++"],
+    [/pi\+|large piercing/, "pi+"],
+    [/pi-|small piercing/, "pi-"],
+    [/pi|piercing/, "pi"]
+  ];
+
+  for (const [rx, value] of map) {
+    if (rx.test(raw)) return value;
+  }
+
+  return "";
+}
+
+function normaliseDamageFormula(formula, context = "") {
+  const cleaned = String(formula ?? "").replace(/[–—−]/g, "-").replace(/\s+/g, " ").trim();
+  if (!cleaned) return "";
+
+  const diceMatch = cleaned.match(/([+]?\d+d(?:[+-]\d+)?)/i);
+  if (!diceMatch) return "";
+
+  let dice = diceMatch[1].replace(/^\+/, "");
+  let after = cleaned.slice(diceMatch.index + diceMatch[0].length).trim();
+
+  let typeMatch = after.match(/\b(burn|cr|cut|imp|pi\+\+|pi\+|pi-|pi|cor|tox|fat|aff)\b/i);
+  let type = typeMatch ? typeMatch[1].toLowerCase() : sentenceCaseDamageType(`${after} ${context}`);
+
+  const extras = [];
+  if (/\bex\b|explosive/i.test(`${after} ${context}`)) extras.push("ex");
+  if (/surge/i.test(`${after} ${context}`)) extras.push("surge");
+
+  return [dice, type, ...extras].filter(Boolean).join(" ").trim();
+}
+
+function extractFirstNumber(patterns, text) {
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (match) return Number(match[1]);
+  }
+  return null;
+}
+
+function parseProfileText(rawText) {
+  const raw = String(rawText ?? "").trim();
+  const text = raw.replace(/[–—−]/g, "-");
+  const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+
+  const firstPlainLine = lines.find(line => !/^\s*(spell effects|inherent modifiers|typical casting|cost|energy|damage|effect|name|title)\s*:/i.test(line));
+  const nameMatch = text.match(/^\s*(?:name|title|spell|power)\s*:\s*(.+)$/im);
+  const title = (nameMatch?.[1] ?? firstPlainLine ?? "Parsed Power").replace(/[.;:]+$/, "").trim();
+
+  const energy = extractFirstNumber([
+    /(?:^|\b)(\d+)\s*energy\b/i,
+    /\benergy\s*[:=]\s*(\d+)\b/i,
+    /\bcost\s*[:=]\s*(\d+)\b/i,
+    /\bfp\s*cost\s*[:=]\s*(\d+)\b/i,
+    /\bbase\s*(?:cost|energy)\s*[:=]\s*(\d+)\b/i
+  ], text);
+
+  const spellEffects = (text.match(/spell effects\s*:\s*([^\n]+)/i)?.[1] ?? "").replace(/[.;]+$/, "").trim();
+  const inherentModifiers = (text.match(/inherent modifiers\s*:\s*([^\n]+)/i)?.[1] ?? "").replace(/[.;]+$/, "").trim();
+  const typicalCasting = (text.match(/typical casting\s*:\s*([\s\S]+)/i)?.[1] ?? "").trim();
+
+  let damageFormula = "";
+  const existingDamage = text.match(/\b(\+?\d+d(?:[+-]\d+)?\s*(?:burn|cr|cut|imp|pi\+\+|pi\+|pi-|pi|cor|tox|fat)(?:\s+ex|\s+surge)?)\b/i);
+  if (existingDamage) {
+    damageFormula = normaliseDamageFormula(existingDamage[1], text);
+  }
+
+  if (!damageFormula) {
+    const damageLine = text.match(/damage[^\n.]*?([+]?\d+d(?:[+-]\d+)?)([^\n.]*)/i);
+    if (damageLine) {
+      damageFormula = normaliseDamageFormula(`${damageLine[1]} ${damageLine[2] ?? ""}`, `${spellEffects} ${inherentModifiers} ${typicalCasting}`);
+    }
+  }
+
+  let effectType = "none";
+  let effectAmount = "auto";
+  const lowered = normalise(text);
+  if (/\b(heal|healing|restore hp|cure|lend vitality)\b/.test(lowered)) {
+    effectType = "heal-hp";
+  }
+  if (/\b(restore fp|recover fp|recover fatigue|restore fatigue|lend energy|fatigue recovery)\b/.test(lowered)) {
+    effectType = "restore-fp";
+  }
+
+  const explicitEffectAmount = extractFirstNumber([
+    /(?:heal|healing|restore hp|restore fp|recover fp|lend energy)[^\d]{0,20}(\d+)\b/i,
+    /\beffect\s*amount\s*[:=]\s*(\d+)\b/i
+  ], text);
+  if (explicitEffectAmount !== null) effectAmount = explicitEffectAmount;
+
+  const greaterMatches = [...text.matchAll(/\bGreater\s+[A-Za-z]+\s+[A-Za-z]+/gi)].map(m => m[0]);
+  const lesserMatches = [...text.matchAll(/\bLesser\s+[A-Za-z]+\s+[A-Za-z]+/gi)].map(m => m[0]);
+  const multiplierMatch = text.match(/[x×]\s*(\d+)\b|\bmultiplier\s*[:=]\s*(\d+)\b/i);
+  const multiplier = multiplierMatch ? Number(multiplierMatch[1] ?? multiplierMatch[2]) : null;
+
+  const notes = [];
+  if (spellEffects) notes.push(`Spell Effects: ${spellEffects}`);
+  if (inherentModifiers) notes.push(`Inherent Modifiers: ${inherentModifiers}`);
+  if (greaterMatches.length) notes.push(`Greater effects detected: ${greaterMatches.length}`);
+  if (lesserMatches.length) notes.push(`Lesser effects detected: ${lesserMatches.length}`);
+  if (multiplier) notes.push(`Multiplier detected: ×${multiplier}`);
+
+  return {
+    title,
+    energy,
+    damageFormula,
+    effectType,
+    effectAmount,
+    spellEffects,
+    inherentModifiers,
+    typicalCasting,
+    greaterEffects: greaterMatches,
+    lesserEffects: lesserMatches,
+    multiplier,
+    notes,
+    raw
+  };
+}
+
+function profilePreviewHtml(parsed) {
+  if (!parsed || !parsed.raw) return "Paste an RPM or power profile, then parse it.";
+
+  const rows = [
+    ["Title", parsed.title || "-"],
+    ["Energy / cost", parsed.energy ?? "not detected"],
+    ["Damage", parsed.damageFormula || "not detected"],
+    ["Effect", parsed.effectType === "none" ? "none" : `${effectTypeLabel(parsed.effectType)} ${parsed.effectAmount}`],
+    ["Greater effects", parsed.greaterEffects?.length ?? 0],
+    ["Lesser effects", parsed.lesserEffects?.length ?? 0],
+    ["Multiplier", parsed.multiplier ? `×${parsed.multiplier}` : "not detected"]
+  ];
+
+  return `
+    <strong>Parsed profile preview</strong>
+    <table style="width:100%; margin-top:4px; border-collapse: collapse;">
+      ${rows.map(([k, v]) => `<tr><td style="padding:2px 6px 2px 0; width:130px;"><strong>${escapeHtml(k)}</strong></td><td>${escapeHtml(v)}</td></tr>`).join("")}
+    </table>
+    ${parsed.notes?.length ? `<div style="margin-top:4px; font-size:0.92em; opacity:0.86;">${parsed.notes.map(n => escapeHtml(n)).join("<br>")}</div>` : ""}
+  `;
+}
+
+function setSelectByText(select, wantedText) {
+  if (!select || !wantedText) return false;
+  const wanted = normalise(wantedText);
+  const options = Array.from(select.options);
+  const exact = options.find(option => normalise(option.textContent).includes(wanted) || normalise(option.value) === wanted);
+  if (exact) {
+    select.value = exact.value;
+    return true;
+  }
+  return false;
+}
+
+function applyParsedProfileToDialog(root, parsed) {
+  if (!parsed || !parsed.raw) return;
+
+  const search = root.querySelector("#spell-search");
+  const filter = root.querySelector("#spell-filter");
+  const spellSelect = root.querySelector("#spell-index");
+  const exactSpellIndex = findIndexByName(spells, parsed.title);
+
+  if (exactSpellIndex !== "") {
+    if (search && parsed.title) search.value = parsed.title;
+    if (filter) filter.value = "all";
+    refreshSpellList(root);
+    spellSelect.value = String(exactSpellIndex);
+    refreshSpellDetails(root);
+  } else {
+    // Keep the current selected actor spell/power if the pasted profile title is not on the sheet.
+    // The parser still applies cost, damage, and effect fields for use with the current selection.
+    refreshSpellDetails(root);
+  }
+
+  const cost = root.querySelector("#entered-cost");
+  const parsedHasEnergy = parsed.energy !== null && typeof parsed.energy !== "undefined";
+  if (cost && parsedHasEnergy) {
+    cost.value = parsed.energy;
+    cost.dataset.lastAuto = "false";
+  }
+
+  const looksLikeRpmProfile = !!(parsed.greaterEffects?.length || parsed.lesserEffects?.length || parsed.typicalCasting || /\brpm\b|ritual|threshold|tally|calamity/i.test(parsed.raw ?? ""));
+  const applyReduction = root.querySelector("#apply-reduction");
+  if (applyReduction && looksLikeRpmProfile) {
+    applyReduction.checked = false;
+  }
+
+  preferParsedResourceSource(root, parsed);
+
+  const customDamage = root.querySelector("#custom-damage-formula");
+  if (customDamage) customDamage.value = parsed.damageFormula || "";
+
+  const autoDamage = root.querySelector("#auto-roll-damage");
+  if (autoDamage && parsed.damageFormula) autoDamage.checked = true;
+
+  const scaleDamage = root.querySelector("#scale-damage");
+  if (scaleDamage && parsed.damageFormula) scaleDamage.checked = false;
+
+  const attackSelect = root.querySelector("#attack-index");
+  if (attackSelect && parsed.title) {
+    let attackIndex = findIndexByName(attacks, parsed.title);
+
+    // If the pasted profile has damage but no matching actor attack, prefer an Innate Attack skill as the linked attack roll.
+    if (attackIndex === "" && parsed.damageFormula) {
+      const innateIndex = attacks.findIndex(a => a.kind === "skill" && /innate\s+attack/i.test(a.name));
+      if (innateIndex >= 0) attackIndex = innateIndex;
+    }
+
+    if (attackIndex !== "") {
+      attackSelect.value = String(attackIndex);
+      const autoAttack = root.querySelector("#auto-roll-attack");
+      if (autoAttack) autoAttack.checked = true;
+    }
+  }
+
+  const effectType = root.querySelector("#effect-type");
+  const effectAmount = root.querySelector("#effect-amount");
+  const createEffect = root.querySelector("#create-effect-output");
+  const autoEffect = root.querySelector("#auto-effect-amount");
+
+  if (parsed.effectType && parsed.effectType !== "none") {
+    if (createEffect) createEffect.checked = true;
+    if (effectType) {
+      effectType.value = parsed.effectType;
+      effectType.dataset.userSet = "true";
+    }
+    if (effectAmount) {
+      if (parsed.effectAmount === "auto") {
+        if (autoEffect) autoEffect.checked = true;
+        effectAmount.dataset.autoSync = "true";
+        refreshEffectDefaults(root, false);
+      } else {
+        effectAmount.value = parsed.effectAmount;
+        effectAmount.dataset.autoSync = "false";
+        if (autoEffect) autoEffect.checked = false;
+      }
+    }
+  }
+
+  forceFirstResourceToCalculatedCost(root);
+  refreshCostPreview(root);
+  const preview = root.querySelector("#parser-preview");
+  if (preview) preview.innerHTML = profilePreviewHtml(parsed);
+}
+
+function parsedProfileFromDialog(root) {
+  return parseProfileText(root.querySelector("#profile-parser-text")?.value ?? "");
+}
+
+// ==================================================
+// CORE WORKFLOW
+// ==================================================
+
+async function runCastWorkflow(values) {
+  const spell = spells[Number(values.spellIndex)];
+  if (!spell) {
+    ui.notifications.warn("Choose a spell first.");
+    return;
+  }
+
+  const attack = values.attackIndex === "" ? null : attacks[Number(values.attackIndex)];
+  const customDamageFormula = String(values.customDamageFormula ?? "").trim();
+  let enteredCost = Math.max(toNumber(values.enteredCost, 0), 0);
+
+  if (CONFIG.warnWhenCostOutsideDetectedRange) {
+    const bounds = parseCostBounds(spell.object?.cost);
+    if (bounds && (enteredCost < bounds.min || enteredCost > bounds.max)) {
+      const action = await chooseCostRangeAction({
+        enteredCost,
+        bounds,
+        spellName: spell.name
+      });
+
+      if (action === "cancel") return;
+
+      if (action === "adjust") {
+        enteredCost = enteredCost > bounds.max ? bounds.max : bounds.min;
+        values.enteredCost = String(enteredCost);
+      }
+    }
+  }
+
+  const calculatedCost = calculateBaseCost({
+    enteredCost,
+    applyReduction: values.applyReduction,
+    spell
+  });
+
+  let plan = collectSpendPlan(values, sources);
+  let plannedTotal = planTotal(plan);
+
+  if (calculatedCost.final > 0 && plannedTotal < calculatedCost.final) {
+    const action = await chooseResourceSplitAction({
+      calculatedCost: calculatedCost.final,
+      assigned: plannedTotal
+    });
+
+    if (action === "cancel") return;
+
+    if (action === "assign") {
+      autoAssignMissingCost(values, calculatedCost.final, plannedTotal);
+      plan = collectSpendPlan(values, sources);
+      plannedTotal = planTotal(plan);
+    }
+  }
+
+  if (
+    CONFIG.warnWhenResourceSplitExceedsCost &&
+    calculatedCost.final > 0 &&
+    plannedTotal > calculatedCost.final
+  ) {
+    const action = await chooseResourceOverAssignAction({
+      calculatedCost: calculatedCost.final,
+      assigned: plannedTotal
+    });
+
+    if (action === "cancel") return;
+
+    if (action === "trim") {
+      trimResourceSplitToCost(values, calculatedCost.final);
+      plan = collectSpendPlan(values, sources);
+      plannedTotal = planTotal(plan);
+    }
+  }
+
+  const spellOtf = buildSpellOtf(spell);
+  const spellRoll = await executeOtfAndCapture(spellOtf, spell.name);
+
+  if (!spellRoll.happened || !spellRoll.afterRoll) {
+    ui.notifications.warn("Spell roll was not detected. No resources were spent.");
+    return;
+  }
+
+  const outcome = outcomeFromRoll(spellRoll.afterRoll);
+  const costSpent = costForOutcome({ outcome, calculatedCost, values });
+
+  let spendResult = { spent: [], unspentCost: 0 };
+
+  if (costSpent > 0) {
+    spendResult = await spendResources(plan, costSpent);
+
+    if (spendResult.unspentCost > 0) {
+      ui.notifications.warn(`Could not spend ${spendResult.unspentCost} point(s) because the resource split was short.`);
+    }
+  }
+
+  let attackRoll = null;
+  let damageRoll = null;
+  let damageOtfUsed = "";
+  let effectOutput = null;
+
+  const castingSucceeded = outcome === "success" || outcome === "criticalSuccess";
+
+  if (castingSucceeded && attack && values.autoRollAttack) {
+    const reuseActivationRoll = activationRollCanServeAsLinkedAttack(spell, attack);
+
+    if (reuseActivationRoll) {
+      attackRoll = {
+        ...spellRoll,
+        reusedActivationRoll: true,
+        otf: buildAttackOtf(attack)
+      };
+    } else {
+      attackRoll = await executeOtfAndCapture(buildAttackOtf(attack), attack.name);
+    }
+
+    const attackOutcome = outcomeFromRoll(attackRoll.afterRoll);
+    const attackSucceeded = attackOutcome === "success" || attackOutcome === "criticalSuccess";
+    const followon = attackRoll.afterRoll?.followon;
+
+    if (attackSucceeded && values.autoRollDamage) {
+      const custom = customDamageFormula ? `[${customDamageFormula}]` : "";
+      const scaled = values.scaleDamageFromEnergy
+        ? buildScaledDamageOtf(attack, spell, calculatedCost.base)
+        : null;
+
+      damageOtfUsed = custom || scaled || (followon && followon !== "[undefined]" ? followon : "");
+
+      if (damageOtfUsed) {
+        damageRoll = await executeOtfAndCapture(damageOtfUsed, attack.name);
+      }
+    }
+  } else if (castingSucceeded && !attack && values.autoRollDamage && customDamageFormula) {
+    damageOtfUsed = `[${customDamageFormula}]`;
+    damageRoll = await executeOtfAndCapture(damageOtfUsed, spell.name);
+  }
+
+  if (castingSucceeded && values.createEffectOutput && values.effectType !== "none") {
+    const amount = Math.max(Math.floor(toNumber(values.effectAmount, 0)), 0);
+    if (amount > 0) {
+      effectOutput = {
+        enabled: true,
+        type: values.effectType,
+        amount
+      };
+
+      if (values.autoApplyEffectOutput) {
+        await applyEffectOutput(values.effectType, amount, { allowSelf: values.allowSelfEffectRecipient });
+      }
+    }
+  }
+
+  await postSummary({
+    spell,
+    attack,
+    calculatedCost,
+    costSpent,
+    spendResult,
+    spellRoll,
+    attackRoll,
+    damageRoll,
+    damageOtfUsed,
+    effectOutput,
+    values
+  });
+
+  ui.notifications.info(`${CONFIG.title} complete.`);
+}
+
+// ==================================================
+// DIALOGUE
+// ==================================================
+
+const defaultSpellIndex = resolveConfiguredSpellIndex();
+const initialSpell = defaultSpellIndex === "" ? null : spells[Number(defaultSpellIndex)] ?? null;
+const suggestedAttackIndex = resolveConfiguredAttackIndex(initialSpell);
+const defaultCost = initialSpell ? resolveConfiguredBaseCost(initialSpell) : CONFIG.defaultCost;
+const defaultApplyReduction = configuredBool(PRECONFIG.applySkillReduction, CONFIG.defaultApplySkillCostReduction);
+const defaultCritFree = configuredBool(PRECONFIG.criticalSuccessMakesCostFree, CONFIG.criticalSuccessMakesCostFree);
+const defaultFailurePolicy = configuredValue(PRECONFIG.failureCostPolicy, CONFIG.defaultFailureCostPolicy);
+const defaultCriticalFailurePolicy = configuredValue(PRECONFIG.criticalFailureCostPolicy, CONFIG.defaultCriticalFailureCostPolicy);
+const defaultAutoRollAttack = configuredBool(PRECONFIG.rollLinkedAttack, CONFIG.defaultAutoRollLinkedAttack);
+const defaultAutoRollDamage = configuredBool(PRECONFIG.rollDamageFollowOn, CONFIG.defaultAutoRollDamageFollowOn);
+const defaultScaleDamage = configuredBool(PRECONFIG.scaleDamageFromEnergy, CONFIG.defaultScaleDamageFromEnergy);
+const defaultCustomDamageFormula = PRECONFIG.enabled ? String(PRECONFIG.customDamageFormula ?? "") : "";
+const defaultParserText = PRECONFIG.enabled ? String(PRECONFIG.parserText ?? "") : "";
+const defaultCreateEffect = configuredBool(PRECONFIG.createEffectOutput, CONFIG.defaultCreateEffectOutput);
+const defaultAutoApplyEffect = configuredBool(PRECONFIG.autoApplyEffectOutput, CONFIG.defaultAutoApplyEffectOutput);
+const defaultAllowSelfEffect = configuredBool(PRECONFIG.allowSelfEffectRecipient, CONFIG.defaultAllowSelfEffectRecipient);
+const defaultCalculatedCost = initialSpell
+  ? calculateBaseCost({
+      enteredCost: defaultCost,
+      applyReduction: defaultApplyReduction,
+      spell: initialSpell
+    }).final
+  : defaultCost;
+const initialSearch = PRECONFIG.enabled ? PRECONFIG.initialSearch : "";
+const initialFilter = PRECONFIG.enabled && PRECONFIG.initialFilter ? PRECONFIG.initialFilter : "all";
+const configuredResourceRows = PRECONFIG.enabled ? PRECONFIG.resourceDefaults ?? [] : [];
+const row1Config = configuredResourceRows[0] ?? { name: "FP", amount: "auto" };
+const row2Config = configuredResourceRows[1] ?? { name: "", amount: 0 };
+const row3Config = configuredResourceRows[2] ?? { name: "", amount: 0 };
+const row4Config = configuredResourceRows[3] ?? { name: "", amount: 0 };
+const source1Index = PRECONFIG.enabled ? resolveConfiguredSourceIndex(row1Config, "FP") : sources.findIndex(s => s.name === "FP");
+const source2Index = PRECONFIG.enabled ? resolveConfiguredSourceIndex(row2Config) : "";
+const source3Index = PRECONFIG.enabled ? resolveConfiguredSourceIndex(row3Config) : "";
+const source4Index = PRECONFIG.enabled ? resolveConfiguredSourceIndex(row4Config) : "";
+const amount1Default = PRECONFIG.enabled ? resolveConfiguredAmount(row1Config, defaultCalculatedCost, true) : defaultCalculatedCost;
+const amount2Default = PRECONFIG.enabled ? resolveConfiguredAmount(row2Config, defaultCalculatedCost, false) : 0;
+const amount3Default = PRECONFIG.enabled ? resolveConfiguredAmount(row3Config, defaultCalculatedCost, false) : 0;
+const amount4Default = PRECONFIG.enabled ? resolveConfiguredAmount(row4Config, defaultCalculatedCost, false) : 0;
+
+const content = `
+<form>
+  <div class="gga-spell-assistant" style="display: grid; grid-template-columns: 1.22fr 1.38fr; gap: 14px; min-height: 760px; font-size: 1.03em;">
+    <section style="border-right: 1px solid #888; padding-right: 10px;">
+      <h3 style="margin-top: 0;">Spells / Powers</h3>
+
+      <div style="display: grid; grid-template-columns: 80px 1fr; gap: 6px; align-items: center;">
+        <label for="spell-search">Search</label>
+        <input id="spell-search" type="text" placeholder="Spell name, class, college..." value="${escapeHtml(initialSearch)}" />
+
+        <label for="spell-filter">Filter</label>
+        <select id="spell-filter">
+          <option value="all" ${initialFilter === "all" ? "selected" : ""}>All spells / powers</option>
+          <option value="linked" ${initialFilter === "linked" ? "selected" : ""}>Has linked attack</option>
+          <option value="missile" ${initialFilter === "missile" ? "selected" : ""}>Class: Missile</option>
+          <option value="melee" ${initialFilter === "melee" ? "selected" : ""}>Class: Melee</option>
+          <option value="blocking" ${initialFilter === "blocking" ? "selected" : ""}>Class: Blocking</option>
+          <option value="healing" ${initialFilter === "healing" ? "selected" : ""}>College: Healing</option>
+          <option value="skills" ${initialFilter === "skills" ? "selected" : ""}>Power/RPM skills</option>
+        </select>
+      </div>
+
+      <select id="spell-index" size="32" style="width: 100%; margin-top: 8px; font-size: 1.06em; min-height: 620px;"></select>
+    </section>
+
+    <section>
+      <h3 style="margin-top: 0;">Casting Workflow</h3>
+
+      <div id="spell-details" style="border: 1px solid #999; border-radius: 6px; padding: 6px; margin-bottom: 8px; min-height: 92px;">
+        Select a spell.
+      </div>
+
+      <div style="display: grid; grid-template-columns: 170px 1fr; gap: 6px; align-items: center;">
+        <label for="entered-cost">Base cost / energy</label>
+        <input id="entered-cost" type="number" min="0" value="${defaultCost}" />
+
+        <label for="apply-reduction">Apply standard skill cost reduction</label>
+        <input id="apply-reduction" type="checkbox" ${defaultApplyReduction ? "checked" : ""} />
+
+        <label for="crit-free">Critical success makes cost free</label>
+        <input id="crit-free" type="checkbox" ${defaultCritFree ? "checked" : ""} />
+
+        <label for="failure-policy">Failure cost policy</label>
+        <select id="failure-policy">
+          <option value="none" ${defaultFailurePolicy === "none" ? "selected" : ""}>Spend nothing</option>
+          <option value="one" ${defaultFailurePolicy === "one" ? "selected" : ""}>Spend 1 point</option>
+          <option value="full" ${defaultFailurePolicy === "full" ? "selected" : ""}>Spend calculated cost</option>
+        </select>
+
+        <label for="critical-failure-policy">Critical failure cost policy</label>
+        <select id="critical-failure-policy">
+          <option value="none" ${defaultCriticalFailurePolicy === "none" ? "selected" : ""}>Spend nothing</option>
+          <option value="one" ${defaultCriticalFailurePolicy === "one" ? "selected" : ""}>Spend 1 point</option>
+          <option value="full" ${defaultCriticalFailurePolicy === "full" ? "selected" : ""}>Spend calculated cost</option>
+        </select>
+
+        <label for="attack-index">Linked attack</label>
+        <select id="attack-index">${attackOptionList(attacks, suggestedAttackIndex)}</select>
+
+        <label for="auto-roll-attack">Roll linked attack on cast success</label>
+        <input id="auto-roll-attack" type="checkbox" ${defaultAutoRollAttack ? "checked" : ""} />
+
+        <label for="auto-roll-damage">Roll damage follow-on on attack success</label>
+        <input id="auto-roll-damage" type="checkbox" ${defaultAutoRollDamage ? "checked" : ""} />
+
+        <label for="scale-damage">Scale damage from base energy when possible</label>
+        <input id="scale-damage" type="checkbox" ${defaultScaleDamage ? "checked" : ""} />
+
+        <label for="custom-damage-formula">Parsed/custom damage formula</label>
+        <input id="custom-damage-formula" type="text" placeholder="e.g. 4d+2 burn, 3d cr ex" value="${escapeHtml(defaultCustomDamageFormula)}" />
+      </div>
+
+      <h4>Healing / recovery output</h4>
+      <div style="display: grid; grid-template-columns: 170px 1fr; gap: 6px; align-items: center;">
+        <label for="create-effect-output">Create effect output on cast success</label>
+        <input id="create-effect-output" type="checkbox" ${defaultCreateEffect ? "checked" : ""} />
+
+        <label for="effect-type">Effect type</label>
+        <select id="effect-type">
+          <option value="none">None</option>
+          <option value="heal-hp">Heal HP</option>
+          <option value="restore-fp">Restore FP</option>
+        </select>
+
+        <label for="effect-amount">Effect amount</label>
+        <input id="effect-amount" type="number" min="0" value="0" data-auto-sync="true" />
+
+        <label for="auto-effect-amount">Auto amount from spell/base cost</label>
+        <input id="auto-effect-amount" type="checkbox" checked />
+
+        <label for="auto-apply-effect">Auto-apply to selected/targeted recipients</label>
+        <input id="auto-apply-effect" type="checkbox" ${defaultAutoApplyEffect ? "checked" : ""} />
+
+        <label for="allow-self-effect">Allow caster/self as recipient</label>
+        <input id="allow-self-effect" type="checkbox" ${defaultAllowSelfEffect ? "checked" : ""} />
+      </div>
+
+      <h4>Resource split</h4>
+      <div style="display: grid; grid-template-columns: 1fr 80px; gap: 6px; align-items: center;">
+        <select id="source-1">${sourceOptionList(sources, source1Index)}</select>
+        <input id="amount-1" type="number" min="0" value="${amount1Default}" data-auto-sync="true" />
+
+        <select id="source-2">${sourceOptionList(sources, source2Index)}</select>
+        <input id="amount-2" type="number" min="0" value="${amount2Default}" />
+
+        <select id="source-3">${sourceOptionList(sources, source3Index)}</select>
+        <input id="amount-3" type="number" min="0" value="${amount3Default}" />
+
+        <select id="source-4">${sourceOptionList(sources, source4Index)}</select>
+        <input id="amount-4" type="number" min="0" value="${amount4Default}" />
+      </div>
+
+      <h4>Optional roll tables</h4>
+      <div style="display: grid; grid-template-columns: 170px 1fr; gap: 6px; align-items: center;">
+        <label for="critical-success-table">Spell critical success</label>
+        <select id="critical-success-table">${tableOptionList(tables, defaultSpellCriticalSuccessTable)}</select>
+
+        <label for="critical-failure-table">Spell critical failure</label>
+        <select id="critical-failure-table">${tableOptionList(tables, defaultSpellCriticalFailureTable)}</select>
+
+        <label for="attack-critical-success-table">Attack critical success</label>
+        <select id="attack-critical-success-table">${tableOptionList(tables, defaultAttackCriticalSuccessTable)}</select>
+
+        <label for="attack-critical-failure-table">Attack critical failure</label>
+        <select id="attack-critical-failure-table">${tableOptionList(tables, defaultAttackCriticalFailureTable)}</select>
+
+        <label for="threshold-table">Threshold / calamity</label>
+        <select id="threshold-table">${tableOptionList(tables, defaultThresholdTable)}</select>
+      </div>
+
+      <h4>RPM / Power profile parser</h4>
+      <div style="display: grid; grid-template-columns: 1fr; gap: 6px; align-items: stretch;">
+        <textarea id="profile-parser-text" placeholder="Paste RPM or power text here, e.g. Typical Casting: ... 33 energy ... Damage, External Burning 4d+2 ..." style="width: 100%; min-height: 108px; font-family: monospace; font-size: 0.92em;">${escapeHtml(defaultParserText)}</textarea>
+        <div>
+          <button type="button" id="parse-profile" style="padding: 4px 8px;">Parse and apply profile</button>
+          <button type="button" id="copy-parsed-preconfig" style="padding: 4px 8px; margin-left: 6px;">Copy parsed PRECONFIG</button>
+          <button type="button" id="clear-parser" style="padding: 4px 8px; margin-left: 6px;">Clear parser</button>
+        </div>
+        <div id="parser-preview" style="border: 1px solid #aaa; border-radius: 6px; padding: 6px; min-height: 44px; font-size: 0.94em;">Paste an RPM or power profile, then parse it.</div>
+      </div>
+
+      <h4>Profile / favourite helper</h4>
+      <p style="margin: 4px 0 8px 0;">
+        <button type="button" id="copy-preconfig" style="padding: 4px 8px;">Copy current PRECONFIG block</button>
+        <span style="font-size: 0.92em; opacity: 0.8; margin-left: 6px;">Paste this over the macro's PRECONFIG block to make a favourite copy.</span>
+      </p>
+
+      <p id="cost-preview" style="margin-top: 8px; padding: 6px; border: 1px solid #aaa; border-radius: 6px;"></p>
+    </section>
+  </div>
+</form>
+`;
+
+function spellMatchesFilter(spell, filter) {
+  if (filter === "all") return true;
+
+  const cls = normalise(getSpellClass(spell));
+  const college = normalise(getSpellCollege(spell));
+  const linked = bestLinkedAttackIndex(spell, attacks) !== "";
+
+  if (filter === "linked") return linked;
+  if (filter === "missile") return cls.includes("missile");
+  if (filter === "melee") return cls.includes("melee");
+  if (filter === "blocking") return cls.includes("blocking");
+  if (filter === "healing") return college.includes("healing");
+  if (filter === "skills") return spell.sourceKind === "skill";
+
+  return true;
+}
+
+function spellSearchText(spell) {
+  return normalise([
+    spell.name,
+    getSpellClass(spell),
+    getSpellCollege(spell),
+    spell.object?.cost,
+    spell.object?.pageref,
+    spell.path,
+    spell.sourceKind
+  ].join(" "));
+}
+
+function renderSpellOption(spell, index) {
+  const level = getSpellLevel(spell);
+  const cls = getSpellClass(spell);
+  const college = getSpellCollege(spell);
+  const linked = bestLinkedAttackIndex(spell, attacks) !== "" ? "⚔ " : "";
+  const kindLabel = spell.sourceKind === "skill" ? "[Skill] " : "";
+  const path = CONFIG.showPaths ? ` [${spell.path}]` : "";
+  return `<option value="${index}">${escapeHtml(`${linked}${kindLabel}${spell.name} — ${level}${cls ? ` — ${cls}` : ""}${college ? ` — ${college}` : ""}${path}`)}</option>`;
+}
+
+function refreshSpellList(root) {
+  const q = normalise(root.querySelector("#spell-search")?.value ?? "");
+  const filter = root.querySelector("#spell-filter")?.value ?? "all";
+  const spellSelect = root.querySelector("#spell-index");
+
+  const current = spellSelect.value;
+
+  const options = spells
+    .map((spell, index) => ({ spell, index }))
+    .filter(row => !q || spellSearchText(row.spell).includes(q))
+    .filter(row => spellMatchesFilter(row.spell, filter))
+    .map(row => renderSpellOption(row.spell, row.index))
+    .join("");
+
+  spellSelect.innerHTML = options || `<option value="">No matching spells</option>`;
+
+  const preferred = current || (defaultSpellIndex === "" ? "" : String(defaultSpellIndex));
+
+  if (preferred && Array.from(spellSelect.options).some(o => o.value === preferred)) {
+    spellSelect.value = preferred;
+  } else if (spellSelect.options.length) {
+    spellSelect.selectedIndex = 0;
+  }
+
+  refreshSpellDetails(root);
+}
+
+function resourceSplitIsAuto(root) {
+  const amount1 = root.querySelector("#amount-1");
+  return amount1?.dataset.autoSync !== "false";
+}
+
+function markResourceSplitManual(root) {
+  const amount1 = root.querySelector("#amount-1");
+  if (amount1) amount1.dataset.autoSync = "false";
+}
+
+function selectedSpellFromRoot(root) {
+  return spells[Number(root.querySelector("#spell-index")?.value)];
+}
+
+function calculatedCostFromRoot(root, spell = selectedSpellFromRoot(root)) {
+  if (!spell) return { base: 0, reduction: 0, final: 0 };
+
+  return calculateBaseCost({
+    enteredCost: root.querySelector("#entered-cost")?.value,
+    applyReduction: !!root.querySelector("#apply-reduction")?.checked,
+    spell
+  });
+}
+
+function effectAmountIsAuto(root) {
+  const amount = root.querySelector("#effect-amount");
+  const checkbox = root.querySelector("#auto-effect-amount");
+  return !!checkbox?.checked && amount?.dataset.autoSync !== "false";
+}
+
+function refreshEffectDefaults(root, force = false) {
+  const spell = selectedSpellFromRoot(root);
+  if (!spell) return;
+
+  const typeSelect = root.querySelector("#effect-type");
+  const amountInput = root.querySelector("#effect-amount");
+  const createEffect = root.querySelector("#create-effect-output");
+
+  const inferredType = inferEffectType(spell);
+  const configuredEffectType = PRECONFIG.enabled && PRECONFIG.effectType && PRECONFIG.effectType !== "auto"
+    ? PRECONFIG.effectType
+    : inferredType;
+
+  if (typeSelect && (force || typeSelect.dataset.userSet !== "true")) {
+    typeSelect.value = configuredEffectType;
+    typeSelect.dataset.userSet = PRECONFIG.enabled && PRECONFIG.effectType && PRECONFIG.effectType !== "auto" ? "true" : "false";
+  }
+
+  if (createEffect && inferredType !== "none" && force) {
+    createEffect.checked = CONFIG.defaultCreateEffectOutput;
+  }
+
+  if (amountInput && (force || effectAmountIsAuto(root))) {
+    const calculated = calculatedCostFromRoot(root, spell);
+    if (PRECONFIG.enabled && PRECONFIG.effectAmount !== "" && PRECONFIG.effectAmount !== "auto") {
+      amountInput.value = Math.max(toNumber(PRECONFIG.effectAmount, 0), 0);
+      amountInput.dataset.autoSync = "false";
+    } else {
+      amountInput.value = inferEffectAmount(spell, calculated.base);
+      amountInput.dataset.autoSync = "true";
+    }
+  }
+}
+
+function syncFirstResourceToCalculatedCost(root, force = false) {
+  if (!force && !resourceSplitIsAuto(root)) return;
+
+  const amount1 = root.querySelector("#amount-1");
+  if (!amount1) return;
+
+  const calculated = calculatedCostFromRoot(root);
+  amount1.value = calculated.final;
+  amount1.dataset.autoSync = "true";
+}
+
+function refreshSpellDetails(root) {
+  const spellIndex = root.querySelector("#spell-index")?.value;
+  const spell = spells[Number(spellIndex)];
+  const details = root.querySelector("#spell-details");
+  const costInput = root.querySelector("#entered-cost");
+  const attackSelect = root.querySelector("#attack-index");
+
+  if (!spell) {
+    details.innerHTML = "Select a spell.";
+    return;
+  }
+
+  const suggested = bestLinkedAttackIndex(spell, attacks);
+
+  if (attackSelect && suggested !== "") attackSelect.value = String(suggested);
+
+  const costHint = parseCostHint(spell.object?.cost);
+  if (costInput) {
+    costInput.value = costHint;
+    costInput.dataset.lastAuto = "true";
+  }
+
+  syncFirstResourceToCalculatedCost(root, true);
+  refreshEffectDefaults(root, true);
+
+  const attack = suggested === "" ? null : attacks[Number(suggested)];
+  const bounds = parseCostBounds(spell.object?.cost);
+  const boundsText = bounds ? ` | <strong>Detected range:</strong> ${bounds.min}–${bounds.max}` : "";
+
+  details.innerHTML = `
+    <strong>${escapeHtml(spell.name)}</strong>${spell.sourceKind === "skill" ? " <em>[Skill / Power]</em>" : ""}<br>
+    <strong>Level:</strong> ${getSpellLevel(spell)} |
+    <strong>Class:</strong> ${escapeHtml(getSpellClass(spell) || "-")} |
+    <strong>College:</strong> ${escapeHtml(getSpellCollege(spell) || "-")}<br>
+    <strong>Cost:</strong> ${escapeHtml(spell.object?.cost ?? "-")}${boundsText} |
+    <strong>Maintain:</strong> ${escapeHtml(spell.object?.maintain ?? "-")} |
+    <strong>Cast:</strong> ${escapeHtml(spell.object?.casttime ?? "-")} |
+    <strong>Duration:</strong> ${escapeHtml(spell.object?.duration ?? "-")}<br>
+    <strong>Reference:</strong> ${referenceLinksHtml(spell.object?.pageref)}<br>
+    <strong>Suggested attack:</strong> ${attack ? escapeHtml(`${attack.kind} – ${attack.name} – ${damageCapability(attack)}`) : "None detected"}
+  `;
+
+  refreshCostPreview(root);
+}
+
+function refreshCostPreview(root) {
+  const spell = spells[Number(root.querySelector("#spell-index")?.value)];
+  const preview = root.querySelector("#cost-preview");
+  if (!spell || !preview) return;
+
+  const calculated = calculateBaseCost({
+    enteredCost: root.querySelector("#entered-cost")?.value,
+    applyReduction: !!root.querySelector("#apply-reduction")?.checked,
+    spell
+  });
+
+  const plan = collectSpendPlan({
+    source1: root.querySelector("#source-1")?.value ?? "",
+    amount1: root.querySelector("#amount-1")?.value ?? 0,
+    source2: root.querySelector("#source-2")?.value ?? "",
+    amount2: root.querySelector("#amount-2")?.value ?? 0,
+    source3: root.querySelector("#source-3")?.value ?? "",
+    amount3: root.querySelector("#amount-3")?.value ?? 0,
+    source4: root.querySelector("#source-4")?.value ?? "",
+    amount4: root.querySelector("#amount-4")?.value ?? 0
+  }, sources);
+
+  const total = planTotal(plan);
+  const bounds = parseCostBounds(spell.object?.cost);
+  const rangeWarning = bounds && (calculated.base < bounds.min || calculated.base > bounds.max)
+    ? ` <span style="color: #9a5b00;"><strong>Base cost outside detected range ${bounds.min}–${bounds.max}.</strong></span>`
+    : "";
+
+  let status = "ready";
+  let statusStyle = "";
+
+  if (total < calculated.final) {
+    status = `short by ${calculated.final - total}`;
+    statusStyle = "color: #b00020;";
+  } else if (total > calculated.final) {
+    status = `over-assigned by ${total - calculated.final}; only ${calculated.final} will be spent`;
+    statusStyle = "color: #9a5b00;";
+  }
+
+  const projectedThreshold = thresholdWillOverrun(plan, calculated.final);
+  const thresholdWarning = projectedThreshold
+    ? ` <span style="color: #9a5b00;"><strong>Threshold would be exceeded by ${projectedThreshold.maxOverBy}; table roll at +${projectedThreshold.modifier} if cast.</strong></span>`
+    : "";
+
+  preview.innerHTML = `
+    <strong>Cost preview:</strong>
+    base ${calculated.base}, reduction ${calculated.reduction}, final ${calculated.final}.
+    Resource split: ${total} assigned – <strong style="${statusStyle}">${status}</strong>.${rangeWarning}${thresholdWarning}
+  `;
+}
+
+
+function tableIdByName(name) {
+  if (!name) return "";
+  return tables.find(table => table.name === name)?.id ?? "";
+}
+
+function buildPreconfiguredValues() {
+  const spell = initialSpell;
+  const calculated = spell
+    ? calculateBaseCost({ enteredCost: defaultCost, applyReduction: defaultApplyReduction, spell })
+    : { base: 0, reduction: 0, final: 0 };
+
+  const effectType = PRECONFIG.enabled && PRECONFIG.effectType && PRECONFIG.effectType !== "auto"
+    ? PRECONFIG.effectType
+    : inferEffectType(spell);
+
+  const effectAmount = PRECONFIG.enabled && PRECONFIG.effectAmount !== "" && PRECONFIG.effectAmount !== "auto"
+    ? Math.max(toNumber(PRECONFIG.effectAmount, 0), 0)
+    : inferEffectAmount(spell, calculated.base);
+
+  return {
+    spellIndex: defaultSpellIndex === "" ? "" : String(defaultSpellIndex),
+    enteredCost: String(defaultCost),
+    applyReduction: defaultApplyReduction,
+    critFree: defaultCritFree,
+    failurePolicy: defaultFailurePolicy,
+    criticalFailurePolicy: defaultCriticalFailurePolicy,
+    attackIndex: suggestedAttackIndex === "" ? "" : String(suggestedAttackIndex),
+    autoRollAttack: defaultAutoRollAttack,
+    autoRollDamage: defaultAutoRollDamage,
+    scaleDamageFromEnergy: defaultScaleDamage,
+    customDamageFormula: defaultCustomDamageFormula,
+    parserText: defaultParserText,
+    createEffectOutput: defaultCreateEffect,
+    effectType,
+    effectAmount: String(effectAmount),
+    autoApplyEffectOutput: defaultAutoApplyEffect,
+    allowSelfEffectRecipient: defaultAllowSelfEffect,
+    source1: source1Index === "" || source1Index < 0 ? "" : String(source1Index),
+    amount1: String(amount1Default),
+    source2: source2Index === "" || source2Index < 0 ? "" : String(source2Index),
+    amount2: String(amount2Default),
+    source3: source3Index === "" || source3Index < 0 ? "" : String(source3Index),
+    amount3: String(amount3Default),
+    source4: source4Index === "" || source4Index < 0 ? "" : String(source4Index),
+    amount4: String(amount4Default),
+    criticalSuccessTable: tableIdByName(defaultSpellCriticalSuccessTable),
+    criticalFailureTable: tableIdByName(defaultSpellCriticalFailureTable),
+    attackCriticalSuccessTable: tableIdByName(defaultAttackCriticalSuccessTable),
+    attackCriticalFailureTable: tableIdByName(defaultAttackCriticalFailureTable),
+    thresholdTable: tableIdByName(defaultThresholdTable)
+  };
+}
+
+
+function sourceNameFromIndex(index) {
+  if (index === "" || index === null || typeof index === "undefined") return "";
+  return sources[Number(index)]?.name ?? "";
+}
+
+function tableNameFromId(id) {
+  if (!id) return "";
+  return tables.find(table => table.id === id)?.name ?? "";
+}
+
+function numberOrStringAmount(amount, preferAuto = false) {
+  if (preferAuto) return "auto";
+  const n = Number(amount);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function valuesFromDialogRoot(root) {
+  return {
+    spellIndex: root.querySelector("#spell-index")?.value ?? "",
+    enteredCost: root.querySelector("#entered-cost")?.value ?? "0",
+    applyReduction: !!root.querySelector("#apply-reduction")?.checked,
+    critFree: !!root.querySelector("#crit-free")?.checked,
+    failurePolicy: root.querySelector("#failure-policy")?.value ?? "none",
+    criticalFailurePolicy: root.querySelector("#critical-failure-policy")?.value ?? "full",
+    attackIndex: root.querySelector("#attack-index")?.value ?? "",
+    autoRollAttack: !!root.querySelector("#auto-roll-attack")?.checked,
+    autoRollDamage: !!root.querySelector("#auto-roll-damage")?.checked,
+    scaleDamageFromEnergy: !!root.querySelector("#scale-damage")?.checked,
+    customDamageFormula: root.querySelector("#custom-damage-formula")?.value ?? "",
+    parserText: root.querySelector("#profile-parser-text")?.value ?? "",
+    createEffectOutput: !!root.querySelector("#create-effect-output")?.checked,
+    effectType: root.querySelector("#effect-type")?.value ?? "none",
+    effectAmount: root.querySelector("#effect-amount")?.value ?? "0",
+    autoEffectAmount: !!root.querySelector("#auto-effect-amount")?.checked && root.querySelector("#effect-amount")?.dataset.autoSync !== "false",
+    autoApplyEffectOutput: !!root.querySelector("#auto-apply-effect")?.checked,
+    allowSelfEffectRecipient: !!root.querySelector("#allow-self-effect")?.checked,
+    source1: root.querySelector("#source-1")?.value ?? "",
+    amount1: root.querySelector("#amount-1")?.value ?? "0",
+    source1Auto: root.querySelector("#amount-1")?.dataset.autoSync !== "false",
+    source2: root.querySelector("#source-2")?.value ?? "",
+    amount2: root.querySelector("#amount-2")?.value ?? "0",
+    source3: root.querySelector("#source-3")?.value ?? "",
+    amount3: root.querySelector("#amount-3")?.value ?? "0",
+    source4: root.querySelector("#source-4")?.value ?? "",
+    amount4: root.querySelector("#amount-4")?.value ?? "0",
+    criticalSuccessTable: root.querySelector("#critical-success-table")?.value ?? "",
+    criticalFailureTable: root.querySelector("#critical-failure-table")?.value ?? "",
+    attackCriticalSuccessTable: root.querySelector("#attack-critical-success-table")?.value ?? "",
+    attackCriticalFailureTable: root.querySelector("#attack-critical-failure-table")?.value ?? "",
+    thresholdTable: root.querySelector("#threshold-table")?.value ?? ""
+  };
+}
+
+function valuesForWorkflow(values) {
+  const copy = { ...values };
+  delete copy.autoEffectAmount;
+  delete copy.source1Auto;
+  return copy;
+}
+
+function buildPreconfigBlockFromDialog(root) {
+  const values = valuesFromDialogRoot(root);
+  const spell = spells[Number(values.spellIndex)];
+  const attack = values.attackIndex === "" ? null : attacks[Number(values.attackIndex)];
+
+  const resourceDefaults = [
+    { name: sourceNameFromIndex(values.source1), amount: numberOrStringAmount(values.amount1, values.source1Auto) },
+    { name: sourceNameFromIndex(values.source2), amount: numberOrStringAmount(values.amount2) },
+    { name: sourceNameFromIndex(values.source3), amount: numberOrStringAmount(values.amount3) },
+    { name: sourceNameFromIndex(values.source4), amount: numberOrStringAmount(values.amount4) }
+  ];
+
+  const block = {
+    enabled: true,
+    title: spell ? `${spell.name} - Cast` : CONFIG.title,
+    showDialog: true,
+
+    spellName: spell?.name ?? "",
+    initialSearch: spell?.name ?? "",
+    initialFilter: "all",
+
+    baseCost: Number.isFinite(Number(values.enteredCost)) ? Number(values.enteredCost) : values.enteredCost,
+    applySkillReduction: values.applyReduction,
+    criticalSuccessMakesCostFree: values.critFree,
+    failureCostPolicy: values.failurePolicy,
+    criticalFailureCostPolicy: values.criticalFailurePolicy,
+
+    linkedAttackName: attack?.name ?? "",
+    rollLinkedAttack: values.autoRollAttack,
+    rollDamageFollowOn: values.autoRollDamage,
+    scaleDamageFromEnergy: values.scaleDamageFromEnergy,
+    customDamageFormula: values.customDamageFormula || "",
+    parserText: values.parserText || "",
+
+    createEffectOutput: values.createEffectOutput,
+    effectType: values.effectType,
+    effectAmount: values.autoEffectAmount ? "auto" : numberOrStringAmount(values.effectAmount),
+    autoApplyEffectOutput: values.autoApplyEffectOutput,
+    allowSelfEffectRecipient: values.allowSelfEffectRecipient,
+
+    resourceDefaults,
+
+    criticalSuccessTable: tableNameFromId(values.criticalSuccessTable),
+    criticalFailureTable: tableNameFromId(values.criticalFailureTable),
+    attackCriticalSuccessTable: tableNameFromId(values.attackCriticalSuccessTable),
+    attackCriticalFailureTable: tableNameFromId(values.attackCriticalFailureTable),
+    thresholdTable: tableNameFromId(values.thresholdTable)
+  };
+
+  return `const PRECONFIG = ${JSON.stringify(block, null, 2)};`;
+}
+
+async function copyTextToClipboard(text, title = "Copied") {
+  try {
+    await navigator.clipboard.writeText(text);
+    ui.notifications.info(title);
+  } catch (err) {
+    console.warn(`${CONFIG.title} clipboard copy failed, showing manual copy dialogue.`, err);
+    new Dialog({
+      title,
+      content: `<p>Clipboard access was blocked. Copy this manually:</p><textarea style="width:100%; min-height: 360px; font-family: monospace;">${escapeHtml(text)}</textarea>`,
+      buttons: { close: { label: "Close" } },
+      default: "close"
+    }, { width: 760, height: 540, resizable: true }).render(true);
+  }
+}
+
+async function copyCurrentPreconfig(root) {
+  const block = buildPreconfigBlockFromDialog(root);
+  await copyTextToClipboard(block, "PRECONFIG block copied.");
+}
+
+function preconfiguredSetupLooksValid() {
+  if (!PRECONFIG.enabled) return true;
+
+  if (PRECONFIG.spellName && findIndexByName(spells, PRECONFIG.spellName) === "") {
+    ui.notifications.warn(`Configured spell/power "${PRECONFIG.spellName}" was not found. Opening dialogue instead.`);
+    return false;
+  }
+
+  if (PRECONFIG.linkedAttackName && findIndexByName(attacks, PRECONFIG.linkedAttackName) === "") {
+    ui.notifications.warn(`Configured linked attack "${PRECONFIG.linkedAttackName}" was not found. Opening dialogue instead.`);
+    return false;
+  }
+
+  const rows = PRECONFIG.resourceDefaults ?? [];
+  for (const row of rows) {
+    if (!row?.name) continue;
+    if (resolveConfiguredSourceIndex(row) === "") {
+      ui.notifications.warn(`Configured resource source "${row.name}" was not found. Opening dialogue instead.`);
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function renderCastingDialog() {
+new Dialog({
+  title: CONFIG.title,
+  content,
+  buttons: {
+    cast: {
+      icon: '<i class="fas fa-wand-magic-sparkles"></i>',
+      label: "Cast / Resolve",
+      callback: html => {
+        const values = valuesForWorkflow(valuesFromDialogRoot(getFormElement(html)));
+        runCastWorkflow(values);
+      }
+    },
+    cancel: {
+      icon: '<i class="fas fa-times"></i>',
+      label: "Cancel"
+    }
+  },
+  default: "cast",
+  render: html => {
+    const root = html[0] ?? html;
+
+    refreshSpellList(root);
+
+    root.addEventListener("click", async event => {
+      const refButton = event.target.closest?.(".gga-spell-ref-link");
+      if (refButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        await openPageReference(refButton.dataset.refType, refButton.dataset.ref);
+        return;
+      }
+
+      const copyButton = event.target.closest?.("#copy-preconfig");
+      if (copyButton) {
+        event.preventDefault();
+        await copyCurrentPreconfig(root);
+        return;
+      }
+
+      const parseButton = event.target.closest?.("#parse-profile");
+      if (parseButton) {
+        event.preventDefault();
+        const parsed = parsedProfileFromDialog(root);
+        applyParsedProfileToDialog(root, parsed);
+        return;
+      }
+
+      const copyParsedButton = event.target.closest?.("#copy-parsed-preconfig");
+      if (copyParsedButton) {
+        event.preventDefault();
+        const parsed = parsedProfileFromDialog(root);
+        applyParsedProfileToDialog(root, parsed);
+        await copyCurrentPreconfig(root);
+        return;
+      }
+
+      const clearParserButton = event.target.closest?.("#clear-parser");
+      if (clearParserButton) {
+        event.preventDefault();
+        const parserText = root.querySelector("#profile-parser-text");
+        const customDamage = root.querySelector("#custom-damage-formula");
+        if (parserText) parserText.value = "";
+        if (customDamage) customDamage.value = "";
+        const preview = root.querySelector("#parser-preview");
+        if (preview) preview.innerHTML = profilePreviewHtml(null);
+        return;
+      }
+    });
+
+    root.addEventListener("keydown", async event => {
+      const refButton = event.target.closest?.(".gga-spell-ref-link");
+      if (!refButton || (event.key !== "Enter" && event.key !== " ")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      await openPageReference(refButton.dataset.refType, refButton.dataset.ref);
+    });
+
+
+    root.querySelector("#spell-search")?.addEventListener("input", () => refreshSpellList(root));
+    root.querySelector("#spell-filter")?.addEventListener("change", () => refreshSpellList(root));
+    root.querySelector("#spell-index")?.addEventListener("change", () => refreshSpellDetails(root));
+
+    root.querySelector("#entered-cost")?.addEventListener("input", event => {
+      event.currentTarget.dataset.lastAuto = "false";
+      syncFirstResourceToCalculatedCost(root, false);
+      refreshEffectDefaults(root, false);
+      refreshCostPreview(root);
+    });
+
+    root.querySelector("#apply-reduction")?.addEventListener("change", () => {
+      syncFirstResourceToCalculatedCost(root, false);
+      refreshCostPreview(root);
+    });
+
+    root.querySelector("#amount-1")?.addEventListener("input", () => {
+      markResourceSplitManual(root);
+      refreshCostPreview(root);
+    });
+
+    ["#amount-2", "#amount-3", "#amount-4"].forEach(selector => {
+      root.querySelector(selector)?.addEventListener("input", () => {
+        markResourceSplitManual(root);
+        refreshCostPreview(root);
+      });
+    });
+
+    ["#source-1", "#source-2", "#source-3", "#source-4"].forEach(selector => {
+      root.querySelector(selector)?.addEventListener("change", () => refreshCostPreview(root));
+    });
+
+    root.querySelector("#effect-type")?.addEventListener("change", event => {
+      event.currentTarget.dataset.userSet = "true";
+    });
+
+    root.querySelector("#effect-amount")?.addEventListener("input", event => {
+      event.currentTarget.dataset.autoSync = "false";
+    });
+
+    root.querySelector("#auto-effect-amount")?.addEventListener("change", event => {
+      const amount = root.querySelector("#effect-amount");
+      if (amount && event.currentTarget.checked) amount.dataset.autoSync = "true";
+      refreshEffectDefaults(root, false);
+    });
+
+    root.querySelector("#profile-parser-text")?.addEventListener("input", event => {
+      const preview = root.querySelector("#parser-preview");
+      if (!preview) return;
+      const parsed = parseProfileText(event.currentTarget.value);
+      preview.innerHTML = parsed.raw ? profilePreviewHtml(parsed) : profilePreviewHtml(null);
+    });
+  }
+}, {
+  width: 1380,
+  height: 1040,
+  resizable: true
+}).render(true);
+}
+
+if (PRECONFIG.enabled && !PRECONFIG.showDialog && preconfiguredSetupLooksValid()) {
+  await runCastWorkflow(buildPreconfiguredValues());
+} else {
+  renderCastingDialog();
+}
+```
+
+### Profile Examples
+
+ GGA Spell / Power Casting Assistant v1.2.5 Profile Examples
+
+ Browser mode
+
+```js
+const PRECONFIG = {
+  enabled: false,
+  title: "",
+  showDialog: true
+};
+```
+
+ RPM threshold profile with Innate Attack skill
+
+```js
+const PRECONFIG = {
+  enabled: true,
+  title: "RPM Burning Strike",
+  showDialog: true,
+
+  spellName: "Thaumatology",
+  initialSearch: "Thaumatology",
+  initialFilter: "skills",
+
+  baseCost: 33,
+  applySkillReduction: false,
+  criticalSuccessMakesCostFree: true,
+  failureCostPolicy: "none",
+  criticalFailureCostPolicy: "full",
+
+  linkedAttackName: "Innate Attack",
+  rollLinkedAttack: true,
+  rollDamageFollowOn: true,
+  scaleDamageFromEnergy: false,
+  customDamageFormula: "4d+2 burn",
+  parserText: "Power of Auri\nSpell Effects: Greater Destroy Matter.\nInherent Modifiers: Damage, External Burning.\nTypical Casting: Greater Destroy Matter (5) + Damage, External Burning 4d+2 (2). 33 energy (11×3).",
+
+  createEffectOutput: false,
+  effectType: "none",
+  effectAmount: "auto",
+  autoApplyEffectOutput: false,
+  allowSelfEffectRecipient: false,
+
+  resourceDefaults: [
+    { name: "Threshold", amount: "auto" },
+    { name: "", amount: 0 },
+    { name: "", amount: 0 },
+    { name: "", amount: 0 }
+  ],
+
+  criticalSuccessTable: "",
+  criticalFailureTable: "Critical Spell Failure Table",
+  attackCriticalSuccessTable: "Critical Hit Table",
+  attackCriticalFailureTable: "Critical Miss Table",
+  thresholdTable: "Threshold Calamity Table"
+};
+```
+
+ Native Lightning attack
+
+```js
+const PRECONFIG = {
+  enabled: true,
+  title: "Lightning",
+  showDialog: true,
+
+  spellName: "Lightning",
+  baseCost: 4,
+
+  applySkillReduction: true,
+  criticalSuccessMakesCostFree: true,
+  failureCostPolicy: "none",
+  criticalFailureCostPolicy: "full",
+
+  linkedAttackName: "Lightning",
+  rollLinkedAttack: true,
+  rollDamageFollowOn: true,
+  scaleDamageFromEnergy: true,
+  customDamageFormula: "",
+
+  createEffectOutput: false,
+  effectType: "none",
+  effectAmount: "auto",
+  autoApplyEffectOutput: false,
+  allowSelfEffectRecipient: false,
+
+  resourceDefaults: [
+    { name: "FP", amount: "auto" },
+    { name: "", amount: 0 },
+    { name: "", amount: 0 },
+    { name: "", amount: 0 }
+  ],
+
+  criticalFailureTable: "Critical Spell Failure Table",
+  attackCriticalSuccessTable: "Critical Hit Table",
+  attackCriticalFailureTable: "Critical Miss Table",
+  thresholdTable: "Threshold Calamity Table"
+};
+```
+
+ Major Healing
+
+```js
+const PRECONFIG = {
+  enabled: true,
+  title: "Major Healing",
+  showDialog: true,
+
+  spellName: "Major Healing",
+  baseCost: 4,
+
+  applySkillReduction: true,
+  criticalSuccessMakesCostFree: true,
+  failureCostPolicy: "none",
+  criticalFailureCostPolicy: "full",
+
+  linkedAttackName: "",
+  rollLinkedAttack: false,
+  rollDamageFollowOn: false,
+  scaleDamageFromEnergy: false,
+  customDamageFormula: "",
+
+  createEffectOutput: true,
+  effectType: "heal-hp",
+  effectAmount: "auto",
+  autoApplyEffectOutput: false,
+  allowSelfEffectRecipient: false,
+
+  resourceDefaults: [
+    { name: "FP", amount: "auto" },
+    { name: "", amount: 0 },
+    { name: "", amount: 0 },
+    { name: "", amount: 0 }
+  ],
+
+  criticalFailureTable: "Critical Spell Failure Table",
+  thresholdTable: "Threshold Calamity Table"
+};
+```
+
+
 ## Throwing
 
 Type: Script
