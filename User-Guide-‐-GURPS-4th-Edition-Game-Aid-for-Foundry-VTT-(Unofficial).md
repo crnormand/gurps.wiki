@@ -1,4 +1,4 @@
-Release Version 0.18.18 (05/27/2026) FVTT v13 and v14 compatible (also compatible with v12 currently but not thoroughly tested and some functionality may not be available)
+Release Version 0.18.20 (06/19/2026) FVTT v13 and v14 compatible (also compatible with v12 currently but not thoroughly tested and some functionality may not be available)
 
 Release Version 0.17.20 (05/06/2025) FVTT v12 compatible
 
