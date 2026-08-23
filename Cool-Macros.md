@@ -4534,7 +4534,7 @@ These helpers generate copy-paste configuration blocks for duplicate macros.
 
 ```js
 /*
-GGA Spell / Power Casting Assistant v1.2.5
+GGA Spell / Power Casting Assistant v1.2.6
 Type: Script Macro
 For: GURPS Game Aid for Foundry VTT
 
@@ -4555,6 +4555,7 @@ Design notes:
 - v1.2.1 prevents duplicate skill rolls when the same skill is selected as both activation and linked attack.
 - v1.2.3 fixes Threshold/Tally table modifiers so overage is added to the roll rather than subtracted.
 - v1.2.5 improves RPM/threshold parser resource preference so threshold-like profiles prefer a threshold/tally tracker even when FP was the default source.
+- v1.2.6 adds fixed and dice-based healing/recovery expressions from manual entry, PRECONFIG, parser text, or common sheet note/OtF fields, and fixes the auto-amount checkbox state.
 */
 
 // ==================================================
@@ -4562,7 +4563,7 @@ Design notes:
 // ==================================================
 
 const CONFIG = {
-  title: "GGA Spell / Power Casting Assistant v1.2.5",
+  title: "GGA Spell / Power Casting Assistant v1.2.6",
 
   defaultCost: 1,
   defaultApplySkillCostReduction: true,
@@ -4582,6 +4583,9 @@ const CONFIG = {
 
   // Healing/recovery output.  This is intentionally a lightweight helper, not a full healing rules engine.
   defaultCreateEffectOutput: true,
+  // When true, ordinary healing/recovery entries infer amount from spell/base cost.
+  // Explicit PRECONFIG, parser, manual, or sheet formulas turn this off automatically.
+  defaultAutoEffectAmount: true,
   defaultAutoApplyEffectOutput: false,
   // Default false because many healing/recovery spells should not affect the caster under RAW.
   // Enable in the dialogue for powers, house rules, or effects that can affect self.
@@ -4639,7 +4643,8 @@ Examples:
 Special values:
 - baseCost: "auto", "min", "max", number, or blank.
 - effectType: "auto", "none", "heal-hp", or "restore-fp".
-- effectAmount: "auto" or number.
+- effectAmount: "auto", number, dice formula such as "1d-3!", or a full
+  GGA-style recovery command such as "/hp +1d-3!" or "/fp +1d!".
 - resourceDefaults amount: "auto" means use the calculated final cost for the
   first matching row; later rows default to 0 unless given a number.
 */
@@ -5896,6 +5901,192 @@ function inferEffectAmount(spell, baseCost) {
   return amount;
 }
 
+function recoveryTypeFromResource(resource) {
+  const key = normalise(resource);
+  if (key === "hp") return "heal-hp";
+  if (key === "fp") return "restore-fp";
+  return "none";
+}
+
+function normaliseRecoveryCommand(text) {
+  const raw = String(text ?? "").replace(/[–—−]/g, "-").trim();
+  if (!raw) return "";
+
+  const match = raw.match(/\/(hp|fp)\s+([+]?\d+d\d*(?:[+-]\d+)?!?|[+]?\d+!?)/i);
+  if (!match) return "";
+
+  return `/${match[1].toLowerCase()} ${match[2].replace(/\s+/g, "")}`;
+}
+
+function stringsFromRecoveryField(value, depth = 0, seen = new WeakSet()) {
+  if (value === null || typeof value === "undefined") return [];
+  if (typeof value === "string" || typeof value === "number") return [String(value)];
+  if (typeof value !== "object" || depth > 3) return [];
+  if (seen.has(value)) return [];
+  seen.add(value);
+
+  if (Array.isArray(value)) {
+    return value.flatMap(item => stringsFromRecoveryField(item, depth + 1, seen));
+  }
+
+  return Object.values(value).flatMap(item => stringsFromRecoveryField(item, depth + 1, seen));
+}
+
+function recoveryCommandFromSpell(spell) {
+  const obj = spell?.object;
+  if (!obj || typeof obj !== "object") return "";
+
+  const likelyFields = [
+    "vtt_notes", "vttNotes", "notes", "note", "otf", "formula",
+    "effect", "effects", "description", "text", "usage", "usage_notes"
+  ];
+
+  for (const key of likelyFields) {
+    if (!Object.prototype.hasOwnProperty.call(obj, key)) continue;
+    for (const text of stringsFromRecoveryField(obj[key])) {
+      const command = normaliseRecoveryCommand(text);
+      if (command) return command;
+    }
+  }
+
+  return "";
+}
+
+function parseRecoveryExpression(rawValue, fallbackType = "none") {
+  const original = String(rawValue ?? "").replace(/[–—−]/g, "-").trim();
+  if (!original) return { valid: false, error: "No healing/recovery amount was entered." };
+
+  let text = original;
+  let effectType = fallbackType;
+
+  const commandMatch = text.match(/^\/(hp|fp)\b\s*(.*)$/i);
+  if (commandMatch) {
+    effectType = recoveryTypeFromResource(commandMatch[1]);
+    text = commandMatch[2].trim();
+  }
+
+  const minimumOne = /!\s*$/.test(text);
+  text = text.replace(/!\s*$/, "").replace(/\s+/g, "");
+
+  if (/^[+]?\d+$/.test(text)) {
+    const amount = Math.max(Number(text.replace(/^\+/, "")), minimumOne ? 1 : 0);
+    return {
+      valid: true,
+      kind: "fixed",
+      effectType,
+      amount,
+      minimumOne,
+      display: original
+    };
+  }
+
+  const diceMatch = text.match(/^\+?(\d+)d(\d*)([+-]\d+)?$/i);
+  if (diceMatch) {
+    const dice = Number(diceMatch[1]);
+    const faces = diceMatch[2] ? Number(diceMatch[2]) : 6;
+    const modifier = diceMatch[3] ? Number(diceMatch[3]) : 0;
+
+    if (!Number.isFinite(dice) || dice <= 0 || !Number.isFinite(faces) || faces <= 0) {
+      return { valid: false, error: `Invalid healing/recovery dice expression: ${original}` };
+    }
+
+    const formula = `${dice}d${faces}${modifier > 0 ? `+${modifier}` : modifier < 0 ? modifier : ""}`;
+    return {
+      valid: true,
+      kind: "roll",
+      effectType,
+      formula,
+      minimumOne,
+      display: original
+    };
+  }
+
+  return {
+    valid: false,
+    error: `Unrecognised healing/recovery amount: ${original}. Use a number, dice formula such as 1d-3!, or /hp /fp command.`
+  };
+}
+
+function effectDefaultsForSpell(spell, baseCost) {
+  const configuredRaw = PRECONFIG.enabled ? String(PRECONFIG.effectAmount ?? "auto").trim() : "auto";
+  const configuredExplicit = PRECONFIG.enabled && configuredRaw !== "" && normalise(configuredRaw) !== "auto";
+  const sheetCommand = recoveryCommandFromSpell(spell);
+
+  let type = PRECONFIG.enabled && PRECONFIG.effectType && PRECONFIG.effectType !== "auto"
+    ? PRECONFIG.effectType
+    : inferEffectType(spell);
+
+  if (configuredExplicit) {
+    const parsed = parseRecoveryExpression(configuredRaw, type);
+    if (parsed.valid && parsed.effectType !== "none") type = parsed.effectType;
+    return { type, amount: configuredRaw, auto: false, source: "preconfig" };
+  }
+
+  if (sheetCommand) {
+    const parsed = parseRecoveryExpression(sheetCommand, type);
+    if (parsed.valid && parsed.effectType !== "none") type = parsed.effectType;
+    return { type, amount: sheetCommand, auto: false, source: "sheet" };
+  }
+
+  return {
+    type,
+    amount: String(inferEffectAmount(spell, baseCost)),
+    auto: CONFIG.defaultAutoEffectAmount,
+    source: "inferred"
+  };
+}
+
+async function resolveRecoveryOutput({ rawAmount, autoAmount, selectedType, spell, baseCost }) {
+  if (autoAmount) {
+    const amount = inferEffectAmount(spell, baseCost);
+    return {
+      valid: amount > 0 && selectedType !== "none",
+      type: selectedType,
+      amount,
+      expression: "auto from spell/base cost",
+      rolled: false,
+      minimumOne: false
+    };
+  }
+
+  const parsed = parseRecoveryExpression(rawAmount, selectedType);
+  if (!parsed.valid) return parsed;
+  if (parsed.effectType === "none") {
+    return { valid: false, error: "Choose Heal HP or Restore FP, or enter a full /hp or /fp command." };
+  }
+
+  if (parsed.kind === "fixed") {
+    return {
+      valid: parsed.amount > 0,
+      type: parsed.effectType,
+      amount: parsed.amount,
+      expression: parsed.display,
+      rolled: false,
+      minimumOne: parsed.minimumOne
+    };
+  }
+
+  const roll = await new Roll(parsed.formula).evaluate();
+  let amount = Math.floor(Number(roll.total ?? 0));
+  if (parsed.minimumOne) amount = Math.max(amount, 1);
+  amount = Math.max(amount, 0);
+
+  await roll.toMessage({
+    speaker: ChatMessage.getSpeaker({ actor, token }),
+    flavor: `${effectTypeLabel(parsed.effectType)}: ${escapeHtml(parsed.display)}${parsed.minimumOne ? " (minimum 1)" : ""}`
+  });
+
+  return {
+    valid: amount > 0,
+    type: parsed.effectType,
+    amount,
+    expression: parsed.display,
+    rolled: true,
+    rollTotal: Number(roll.total ?? 0),
+    minimumOne: parsed.minimumOne
+  };
+}
+
 function effectTypeLabel(effectType) {
   if (effectType === "heal-hp") return "Heal HP";
   if (effectType === "restore-fp") return "Restore FP";
@@ -6126,6 +6317,7 @@ async function postSummary({
   const effectHtml = effectOutput?.enabled
     ? `<p>
          <strong>Healing / recovery output:</strong> ${escapeHtml(effectTypeLabel(effectOutput.type))} ${effectOutput.amount}<br>
+         <strong>Expression:</strong> <code>${escapeHtml(effectOutput.expression ?? String(effectOutput.amount))}</code>${effectOutput.rolled ? ` → ${effectOutput.amount}${effectOutput.minimumOne ? " (minimum 1)" : ""}` : ""}<br>
          <button type="button" class="gga-spell-effect-button" data-effect-type="${escapeHtml(effectOutput.type)}" data-effect-amount="${effectOutput.amount}" data-allow-self="${values.allowSelfEffectRecipient ? "true" : "false"}">Apply ${escapeHtml(effectTypeLabel(effectOutput.type))} ${effectOutput.amount} to selected/targeted recipient(s)</button><br>
          <em>Target recipient token(s), or select recipient token(s). ${values.allowSelfEffectRecipient ? "Caster/self is allowed for this effect." : "Caster/self is excluded unless enabled in the casting dialogue."}</em>
        </p>`
@@ -6312,18 +6504,33 @@ function parseProfileText(rawText) {
   let effectType = "none";
   let effectAmount = "auto";
   const lowered = normalise(text);
-  if (/\b(heal|healing|restore hp|cure|lend vitality)\b/.test(lowered)) {
-    effectType = "heal-hp";
-  }
-  if (/\b(restore fp|recover fp|recover fatigue|restore fatigue|lend energy|fatigue recovery)\b/.test(lowered)) {
-    effectType = "restore-fp";
-  }
 
-  const explicitEffectAmount = extractFirstNumber([
-    /(?:heal|healing|restore hp|restore fp|recover fp|lend energy)[^\d]{0,20}(\d+)\b/i,
-    /\beffect\s*amount\s*[:=]\s*(\d+)\b/i
-  ], text);
-  if (explicitEffectAmount !== null) effectAmount = explicitEffectAmount;
+  const explicitRecoveryCommand = normaliseRecoveryCommand(text);
+  if (explicitRecoveryCommand) {
+    const commandResource = explicitRecoveryCommand.match(/^\/(hp|fp)\b/i)?.[1] ?? "";
+    effectType = recoveryTypeFromResource(commandResource);
+    effectAmount = explicitRecoveryCommand;
+  } else {
+    if (/\b(heal|healing|restore hp|cure|lend vitality)\b/.test(lowered)) {
+      effectType = "heal-hp";
+    }
+    if (/\b(restore fp|recover fp|recover fatigue|restore fatigue|lend energy|fatigue recovery)\b/.test(lowered)) {
+      effectType = "restore-fp";
+    }
+
+    const recoveryLine = lines.find(line => /\b(heal|healing|restore hp|restore fp|recover fp|recover fatigue|lend energy|lend vitality|fatigue recovery)\b/i.test(line));
+    const formulaMatch = recoveryLine?.match(/([+]?\d+d\d*(?:[+-]\d+)?!?)/i);
+
+    if (formulaMatch) {
+      effectAmount = formulaMatch[1];
+    } else {
+      const explicitEffectAmount = extractFirstNumber([
+        /(?:heal|healing|restore hp|restore fp|recover fp|lend energy)[^\d]{0,20}(\d+)\b/i,
+        /\beffect\s*amount\s*[:=]\s*(\d+)\b/i
+      ], text);
+      if (explicitEffectAmount !== null) effectAmount = explicitEffectAmount;
+    }
+  }
 
   const greaterMatches = [...text.matchAll(/\bGreater\s+[A-Za-z]+\s+[A-Za-z]+/gi)].map(m => m[0]);
   const lesserMatches = [...text.matchAll(/\bLesser\s+[A-Za-z]+\s+[A-Za-z]+/gi)].map(m => m[0]);
@@ -6621,17 +6828,30 @@ async function runCastWorkflow(values) {
     damageRoll = await executeOtfAndCapture(damageOtfUsed, spell.name);
   }
 
-  if (castingSucceeded && values.createEffectOutput && values.effectType !== "none") {
-    const amount = Math.max(Math.floor(toNumber(values.effectAmount, 0)), 0);
-    if (amount > 0) {
+  if (castingSucceeded && values.createEffectOutput) {
+    const resolvedEffect = await resolveRecoveryOutput({
+      rawAmount: values.effectAmount,
+      autoAmount: !!values.autoEffectAmount,
+      selectedType: values.effectType,
+      spell,
+      baseCost: calculatedCost.base
+    });
+
+    if (!resolvedEffect.valid) {
+      if (resolvedEffect.error) ui.notifications.warn(resolvedEffect.error);
+    } else {
       effectOutput = {
         enabled: true,
-        type: values.effectType,
-        amount
+        type: resolvedEffect.type,
+        amount: resolvedEffect.amount,
+        expression: resolvedEffect.expression,
+        rolled: resolvedEffect.rolled,
+        rollTotal: resolvedEffect.rollTotal,
+        minimumOne: resolvedEffect.minimumOne
       };
 
       if (values.autoApplyEffectOutput) {
-        await applyEffectOutput(values.effectType, amount, { allowSelf: values.allowSelfEffectRecipient });
+        await applyEffectOutput(resolvedEffect.type, resolvedEffect.amount, { allowSelf: values.allowSelfEffectRecipient });
       }
     }
   }
@@ -6673,6 +6893,10 @@ const defaultParserText = PRECONFIG.enabled ? String(PRECONFIG.parserText ?? "")
 const defaultCreateEffect = configuredBool(PRECONFIG.createEffectOutput, CONFIG.defaultCreateEffectOutput);
 const defaultAutoApplyEffect = configuredBool(PRECONFIG.autoApplyEffectOutput, CONFIG.defaultAutoApplyEffectOutput);
 const defaultAllowSelfEffect = configuredBool(PRECONFIG.allowSelfEffectRecipient, CONFIG.defaultAllowSelfEffectRecipient);
+const initialEffectDefaults = effectDefaultsForSpell(initialSpell, defaultCost);
+const defaultEffectType = initialEffectDefaults.type;
+const defaultEffectAmount = initialEffectDefaults.amount;
+const defaultAutoEffectAmount = initialEffectDefaults.auto;
 const defaultCalculatedCost = initialSpell
   ? calculateBaseCost({
       enteredCost: defaultCost,
@@ -6775,16 +6999,16 @@ const content = `
 
         <label for="effect-type">Effect type</label>
         <select id="effect-type">
-          <option value="none">None</option>
-          <option value="heal-hp">Heal HP</option>
-          <option value="restore-fp">Restore FP</option>
+          <option value="none" ${defaultEffectType === "none" ? "selected" : ""}>None</option>
+          <option value="heal-hp" ${defaultEffectType === "heal-hp" ? "selected" : ""}>Heal HP</option>
+          <option value="restore-fp" ${defaultEffectType === "restore-fp" ? "selected" : ""}>Restore FP</option>
         </select>
 
-        <label for="effect-amount">Effect amount</label>
-        <input id="effect-amount" type="number" min="0" value="0" data-auto-sync="true" />
+        <label for="effect-amount">Effect amount / formula</label>
+        <input id="effect-amount" type="text" value="${escapeHtml(defaultEffectAmount)}" data-auto-sync="${defaultAutoEffectAmount ? "true" : "false"}" placeholder="e.g. 4, 1d-3!, /hp +1d-3!, /fp +1d!" />
 
         <label for="auto-effect-amount">Auto amount from spell/base cost</label>
-        <input id="auto-effect-amount" type="checkbox" checked />
+        <input id="auto-effect-amount" type="checkbox" ${defaultAutoEffectAmount ? "checked" : ""} />
 
         <label for="auto-apply-effect">Auto-apply to selected/targeted recipients</label>
         <input id="auto-apply-effect" type="checkbox" ${defaultAutoApplyEffect ? "checked" : ""} />
@@ -6951,31 +7175,32 @@ function refreshEffectDefaults(root, force = false) {
 
   const typeSelect = root.querySelector("#effect-type");
   const amountInput = root.querySelector("#effect-amount");
+  const autoCheckbox = root.querySelector("#auto-effect-amount");
   const createEffect = root.querySelector("#create-effect-output");
-
-  const inferredType = inferEffectType(spell);
-  const configuredEffectType = PRECONFIG.enabled && PRECONFIG.effectType && PRECONFIG.effectType !== "auto"
-    ? PRECONFIG.effectType
-    : inferredType;
+  const calculated = calculatedCostFromRoot(root, spell);
+  const defaults = effectDefaultsForSpell(spell, calculated.base);
 
   if (typeSelect && (force || typeSelect.dataset.userSet !== "true")) {
-    typeSelect.value = configuredEffectType;
-    typeSelect.dataset.userSet = PRECONFIG.enabled && PRECONFIG.effectType && PRECONFIG.effectType !== "auto" ? "true" : "false";
+    typeSelect.value = defaults.type;
+    typeSelect.dataset.userSet = defaults.source === "preconfig" ? "true" : "false";
   }
 
-  if (createEffect && inferredType !== "none" && force) {
+  if (createEffect && defaults.type !== "none" && force) {
     createEffect.checked = CONFIG.defaultCreateEffectOutput;
   }
 
-  if (amountInput && (force || effectAmountIsAuto(root))) {
-    const calculated = calculatedCostFromRoot(root, spell);
-    if (PRECONFIG.enabled && PRECONFIG.effectAmount !== "" && PRECONFIG.effectAmount !== "auto") {
-      amountInput.value = Math.max(toNumber(PRECONFIG.effectAmount, 0), 0);
-      amountInput.dataset.autoSync = "false";
-    } else {
-      amountInput.value = inferEffectAmount(spell, calculated.base);
-      amountInput.dataset.autoSync = "true";
+  if (force) {
+    if (autoCheckbox) autoCheckbox.checked = defaults.auto;
+    if (amountInput) {
+      amountInput.value = defaults.amount;
+      amountInput.dataset.autoSync = defaults.auto ? "true" : "false";
     }
+    return;
+  }
+
+  if (amountInput && effectAmountIsAuto(root)) {
+    amountInput.value = inferEffectAmount(spell, calculated.base);
+    amountInput.dataset.autoSync = "true";
   }
 }
 
@@ -7098,13 +7323,9 @@ function buildPreconfiguredValues() {
     ? calculateBaseCost({ enteredCost: defaultCost, applyReduction: defaultApplyReduction, spell })
     : { base: 0, reduction: 0, final: 0 };
 
-  const effectType = PRECONFIG.enabled && PRECONFIG.effectType && PRECONFIG.effectType !== "auto"
-    ? PRECONFIG.effectType
-    : inferEffectType(spell);
-
-  const effectAmount = PRECONFIG.enabled && PRECONFIG.effectAmount !== "" && PRECONFIG.effectAmount !== "auto"
-    ? Math.max(toNumber(PRECONFIG.effectAmount, 0), 0)
-    : inferEffectAmount(spell, calculated.base);
+  const effectDefaults = effectDefaultsForSpell(spell, calculated.base);
+  const effectType = effectDefaults.type;
+  const effectAmount = effectDefaults.amount;
 
   return {
     spellIndex: defaultSpellIndex === "" ? "" : String(defaultSpellIndex),
@@ -7122,6 +7343,7 @@ function buildPreconfiguredValues() {
     createEffectOutput: defaultCreateEffect,
     effectType,
     effectAmount: String(effectAmount),
+    autoEffectAmount: effectDefaults.auto,
     autoApplyEffectOutput: defaultAutoApplyEffect,
     allowSelfEffectRecipient: defaultAllowSelfEffect,
     source1: source1Index === "" || source1Index < 0 ? "" : String(source1Index),
@@ -7155,6 +7377,13 @@ function numberOrStringAmount(amount, preferAuto = false) {
   if (preferAuto) return "auto";
   const n = Number(amount);
   return Number.isFinite(n) ? n : 0;
+}
+
+function effectAmountForPreconfig(amount, preferAuto = false) {
+  if (preferAuto) return "auto";
+  const raw = String(amount ?? "").trim();
+  const n = Number(raw);
+  return raw !== "" && Number.isFinite(n) ? n : raw;
 }
 
 function valuesFromDialogRoot(root) {
@@ -7196,7 +7425,6 @@ function valuesFromDialogRoot(root) {
 
 function valuesForWorkflow(values) {
   const copy = { ...values };
-  delete copy.autoEffectAmount;
   delete copy.source1Auto;
   return copy;
 }
@@ -7237,7 +7465,7 @@ function buildPreconfigBlockFromDialog(root) {
 
     createEffectOutput: values.createEffectOutput,
     effectType: values.effectType,
-    effectAmount: values.autoEffectAmount ? "auto" : numberOrStringAmount(values.effectAmount),
+    effectAmount: effectAmountForPreconfig(values.effectAmount, values.autoEffectAmount),
     autoApplyEffectOutput: values.autoApplyEffectOutput,
     allowSelfEffectRecipient: values.allowSelfEffectRecipient,
 
@@ -7442,6 +7670,7 @@ if (PRECONFIG.enabled && !PRECONFIG.showDialog && preconfiguredSetupLooksValid()
 } else {
   renderCastingDialog();
 }
+
 ```
 
 ### Profile Examples
